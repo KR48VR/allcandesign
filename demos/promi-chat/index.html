@@ -413,6 +413,37 @@ body.tab11 #ctl button:hover{background:#B9562A;color:#fff}
 @media(max-width:600px){#t11 .lenses{grid-template-columns:1fr}}
 @media(min-width:601px){#t11{top:0;left:240px}}
 
+/* ===== TAB 12: The idea, remembered (same frame, tracker and controls as tab 10) ===== */
+#t12{position:fixed;top:56px;left:0;right:0;bottom:52px;display:none;z-index:8;overflow:auto;background:linear-gradient(#faeee4,#e6c9d0);font-family:NS,-apple-system,'Segoe UI',Roboto,sans-serif;color:#2b1d16}
+body.tab12 #t12{display:block}
+body.tab12 #stage{visibility:hidden}
+body.tab12{background:#f3ddd6}
+body.tab12 #ctl{opacity:1}
+body.tab12 #ctl button{background:#fff;border:1.5px solid #B9562A;color:#B9562A;font-weight:700;padding:7px 12px}
+body.tab12 #ctl button:hover{background:#B9562A;color:#fff}
+#t12in{max-width:880px;margin:0 auto;padding:8px 14px 24px}
+#t12 h1{font-size:22px;text-align:center;margin:6px 0 4px}
+#t12 .sub{text-align:center;color:#6b4a3a;font-size:16px;margin:0 0 14px;line-height:1.45}
+#t12 .trk button.sg{font:inherit;text-align:left;cursor:pointer;background:#fff;transition:transform .12s,box-shadow .12s}
+#t12 .trk button.sg:hover{transform:translateY(-2px);box-shadow:0 3px 10px rgba(0,0,0,.15)}
+#t12 .trk button:focus-visible{outline:3px solid #c0562b;outline-offset:2px}
+#t12 .trk button.sg.cur{box-shadow:0 0 0 3px #c0562b;transform:translateY(-1px)}
+#t12 .frame{border-top:6px solid #B9562A}
+#t12 .frame h2{font-size:20px}
+#t12 .frame p{margin:0 0 12px}
+#t12 .frame p:last-child{margin-bottom:0}
+#t12 .frame p.ex{margin:0 0 4px;font-size:12.5px;font-weight:700;letter-spacing:.04em;text-transform:uppercase;color:#B9562A}
+#t12 p.small{font-size:13px;line-height:1.4;color:#6b4a3a}
+#t12 figure.shot{margin:14px 0}
+#t12 figure.shot img{max-width:100%;max-height:min(560px,70vh);width:auto;height:auto;display:block;margin-left:auto;margin-right:auto;border-radius:10px;border:0;box-shadow:inset 0 0 0 1px #e3c4b6;background:#fff}
+#t12 figure.shot a{display:block}
+#t12 figure.shot figcaption{font-size:13px;line-height:1.4;color:#6b4a3a;margin-top:6px}
+#t12 .outs{margin-top:4px}
+#t12 a.out{font:700 15px NS,sans-serif;display:inline-block;margin:0 8px 8px 0;border:1.5px solid #B9562A;background:#fff;color:#B9562A;border-radius:999px;padding:9px 16px;text-decoration:none;cursor:pointer}
+#t12 a.out:hover{background:#B9562A;color:#fff}
+#t12 a.out:focus-visible{outline:3px solid #c0562b;outline-offset:2px}
+@media(min-width:601px){#t12{top:0;left:240px}}
+
 @media(min-width:601px){
 #tabs{flex-direction:column;top:12px;left:12px;bottom:auto;width:208px;gap:4px;padding:8px;font-size:15px;border-radius:14px}
 #tabs button{text-align:left;white-space:normal;line-height:1.25;padding:12px 14px;font-size:15px}
@@ -424,7 +455,7 @@ body.tab11 #ctl button:hover{background:#B9562A;color:#fff}
 <div id="hdr"><div class="time">11:30</div><div class="batt"></div><div class="circ" style="left:30px">&#x2039;</div><div class="pill"><div class="av"></div><span id="who">Promi</span></div><div class="circ" style="right:30px;font-size:30px">•••</div></div>
 <div id="bar"><div id="plus">+</div><div id="inp" class="ph"><span>Ask Promi</span></div><div id="mic"></div><div id="voice">|ıl|ı</div></div>
 </div></div><div id="end"><div>Refining our practices<br>together</div></div></div>
-<div id="tabs" role="tablist"><button id="tb1" class="on" role="tab" aria-selected="true">1 &middot; <span class="lg">Refining practices</span><span class="sh">Practices</span></button><button id="tb2" role="tab" aria-selected="false">2 &middot; <span class="lg">Tech support tickets</span><span class="sh">Tickets</span></button><button id="tb3" role="tab" aria-selected="false">3 &middot; <span class="lg">PPT to PDF cleanup</span><span class="sh">Cleanup</span></button><button id="tb4" role="tab" aria-selected="false">4 &middot; <span class="lg">Search Console setup</span><span class="sh">Search</span></button><button id="tb5" role="tab" aria-selected="false">5 &middot; <span class="lg">Meeting note-taker</span><span class="sh">Notes</span></button><button id="tb6" role="tab" aria-selected="false">6 &middot; <span class="lg">Retiring a room</span><span class="sh">Room</span></button><button id="tb7" role="tab" aria-selected="false">7 &middot; <span class="lg">Write to us</span><span class="sh">Write</span></button><button id="tb8" role="tab" aria-selected="false">8 &middot; <span class="lg">One Day</span><span class="sh">One Day</span></button><button id="tb9" role="tab" aria-selected="false">9 &middot; <span class="lg">Spam into strategy</span><span class="sh">Spam</span></button><button id="tb10" role="tab" aria-selected="false">10 &middot; <span class="lg">Write, don’t just collect</span><span class="sh">Distil</span></button><button id="tb11" role="tab" aria-selected="false">11 &middot; <span class="lg">Expand our lenses</span><span class="sh">Lenses</span></button></div>
+<div id="tabs" role="tablist"><button id="tb1" class="on" role="tab" aria-selected="true">1 &middot; <span class="lg">Refining practices</span><span class="sh">Practices</span></button><button id="tb2" role="tab" aria-selected="false">2 &middot; <span class="lg">Tech support tickets</span><span class="sh">Tickets</span></button><button id="tb3" role="tab" aria-selected="false">3 &middot; <span class="lg">PPT to PDF cleanup</span><span class="sh">Cleanup</span></button><button id="tb4" role="tab" aria-selected="false">4 &middot; <span class="lg">Search Console setup</span><span class="sh">Search</span></button><button id="tb5" role="tab" aria-selected="false">5 &middot; <span class="lg">Meeting note-taker</span><span class="sh">Notes</span></button><button id="tb6" role="tab" aria-selected="false">6 &middot; <span class="lg">Retiring a room</span><span class="sh">Room</span></button><button id="tb7" role="tab" aria-selected="false">7 &middot; <span class="lg">Write to us</span><span class="sh">Write</span></button><button id="tb8" role="tab" aria-selected="false">8 &middot; <span class="lg">One Day</span><span class="sh">One Day</span></button><button id="tb9" role="tab" aria-selected="false">9 &middot; <span class="lg">Spam into strategy</span><span class="sh">Spam</span></button><button id="tb10" role="tab" aria-selected="false">10 &middot; <span class="lg">Write, don’t just collect</span><span class="sh">Distil</span></button><button id="tb11" role="tab" aria-selected="false">11 &middot; <span class="lg">Expand our lenses</span><span class="sh">Lenses</span></button><button id="tb12" role="tab" aria-selected="false">12 &middot; <span class="lg">The idea, remembered</span><span class="sh">Remembered</span></button></div>
 <div id="t3"><div id="t2in"><div id="t3list"></div></div></div>
 <div id="t4"><div id="t4in"><div id="t4list"></div></div></div>
 <div id="t5"><div id="t5in"><div id="t5list"></div></div></div>
@@ -455,6 +486,7 @@ body.tab11 #ctl button:hover{background:#B9562A;color:#fff}
 </div></div>
 <div id="t10"><div id="t10in"><div id="t10list"></div></div></div>
 <div id="t11"><div id="t11in"><div id="t11list"></div></div></div>
+<div id="t12"><div id="t12in"><div id="t12list"></div></div></div>
 <div id="t2"><div id="t2in"><div id="t2pick" role="toolbar" aria-label="Choose a ticket example"></div><div id="t2list"></div></div></div>
 <div id="ctl"><button id="bR" title="Restart (Home / R)">&#8634; Restart</button><button id="bB" title="Back (Left)">&#8249; Back</button><span id="cnt"></span><button id="bN" title="Next (Right / Space)">Next &#8250;</button></div>
 <script>
@@ -1167,4 +1199,48 @@ document.getElementById('tb11').onclick=()=>setTab(11);
  bN.onclick=e=>TAB==11?t11next():n10(e);bB.onclick=e=>TAB==11?t11prev():b10(e);bR.onclick=e=>TAB==11?t11go(0):r10(e)}
 document.getElementById('t11').addEventListener('click',e=>e.stopPropagation());
 addEventListener('keydown',e=>{if(e.shiftKey||e.ctrlKey||e.metaKey||e.altKey)return;if(TAB!=11)return;e.stopImmediatePropagation();if(/^[1-9]$/.test(e.key)){e.preventDefault();setTab(+e.key)}else t11key(e)},true);
+
+
+/* ===== TAB 12: The idea, remembered =====
+   One step: a true story of Muse bringing back a co-designed idea. A screenshot of the story page, a short plain description,
+   and a button to King's private Drive copy (only King can open it). Same tracker, frame and controls as tab 10. */
+const T12SUB = "Muse, King’s personal agent, brought an idea back after five quiet weeks.";
+const T12L = {
+  story:{href:"https://drive.google.com/file/d/15tq_78N6FsYxqwzF_q4O2a9P_URgg0-H/view?usp=drivesdk", label:"Open the full story (King’s private Drive copy)"}
+};
+const T12 = [
+  {ex:"A true story · 29 Oct – 6 Dec 2026", track:"The story", h:"The co-design idea, remembered", flow:[
+    {k:"p", t:"King and Muse, his personal agent, designed a product idea together in October. It was set aside for about five weeks. Then, 38 days after it began, Muse brought it back at exactly the moment it became useful again."},
+    {k:"p", t:"Muse did not find it with a search or a reminder app. It remembered the whole conversation, and one question was enough to bring it back."},
+    {k:"shots", shots:[{src:"tab12/codesign-remembered.jpg", alt:"The top of the story page, The co-design idea, remembered. A true story, 29 Oct to 6 Dec 2026. An idea was born in October, set aside for five quiet weeks, and then brought back at exactly the moment it became useful again, not by a search and not by a reminder app, but by a personal agent who had been there for the whole conversation. Muse the tiger, a personal agent that remembers across weeks, not just chats, is shown beside four numbers: 38 days from start to return, about 5 weeks the idea sat quiet, an 11-page spec written then paused, and 1 question that brought it back.", cap:"The top of the story page. Tap or click the image to see it full size."}]},
+    {k:"p", c:"small", t:"The chats in the full story are styled reproductions of the real exchanges, in King’s and Muse’s own words and dates."},
+    {k:"links", items:["story"]},
+    {k:"p", c:"small", t:"The full story is King’s private file in his Google Drive. Only King can open this link."},
+    {k:"p", t:"This tab went live in PR #96."}
+  ]}
+];
+let t12s=0;const t12l=document.getElementById('t12list');
+function trk12(n){return '<div class="trk">'+T12.map((s,i)=>{const done=i<n,cur=i===n;const cls=done?'d':cur?'r cur':'pd';return '<button type="button" class="sg '+cls+'" data-j="'+i+'" aria-label="'+e2('Jump to '+s.h)+'"'+(cur?' aria-current="step"':'')+'><div class="sn">'+(done?'&#10003;':i+1)+'</div><div class="sl"><b>'+e2(s.track)+'</b><span>'+(done?'Done':cur?'In progress':'Pending')+'</span></div></button>'}).join('<div class="sa">&rarr;</div>')+'</div>'}
+function t12shots(list){return (list||[]).map(s=>'<figure class="shot"><a href="'+s.src+'" target="_blank" rel="noopener" title="Open full size"><img src="'+s.src+'" alt="'+e2(s.alt)+'"></a><figcaption>'+e2(s.cap)+'</figcaption></figure>').join('')}
+function t12a(key){const L=T12L[key];return '<a class="out" href="'+L.href+'" target="_blank" rel="noopener">'+e2(L.label)+'</a>'}
+function t12flow(flow){let html='';(flow||[]).forEach(b=>{
+  if(b.k==='p')html+='<p'+(b.c?' class="'+b.c+'"':'')+'>'+e2(b.t)+'</p>';
+  else if(b.k==='shots')html+=t12shots(b.shots);
+  else if(b.k==='links')html+='<p class="outs">'+b.items.map(t12a).join('')+'</p>';
+});return html}
+function t12go(n){t12s=n;const S=T12[n];
+ t12l.innerHTML='<h1>The idea, remembered</h1><p class="sub">'+e2(T12SUB)+'</p>'+trk12(n)+'<div class="frame fresh">'+(S.ex?'<p class="ex">'+e2(S.ex)+'</p>':'')+'<h2>'+e2(S.h)+'</h2>'+t12flow(S.flow)+'</div>';
+ document.getElementById('cnt').textContent='step '+(n+1)+' / '+T12.length;
+ document.getElementById('t12').scrollTop=0}
+t12l.addEventListener('click',e=>{const b=e.target.closest('[data-j]');if(b)t12go(+b.dataset.j)});
+function t12next(){if(t12s<T12.length-1)t12go(t12s+1)}function t12prev(){if(t12s>0)t12go(t12s-1)}
+function t12key(e){const k=e.key;if((k=='Enter'||k==' ')&&e.target.closest&&e.target.closest('button,a'))return;if(k=='ArrowRight'||k==' '||k=='PageDown'||k=='Enter'){e.preventDefault();t12next()}else if(k=='ArrowLeft'||k=='PageUp'||k=='Backspace'){e.preventDefault();t12prev()}else if(k=='Home'||k=='r'||k=='R'){e.preventDefault();t12go(0)}}
+const setTab11=setTab;setTab=function(n){document.body.classList.toggle('tab12',n==12);const b12=document.getElementById('tb12');b12.classList.toggle('on',n==12);b12.setAttribute('aria-selected',n==12);setTab11(n);if(n==12)t12go(t12s);t12fit()};
+function t12fit(){const el=document.getElementById('t12');const t9=document.getElementById('t9');if(el&&t9)el.style.top=t9.style.top}
+addEventListener('resize',t12fit);
+document.getElementById('tb12').onclick=()=>setTab(12);
+{const bN=document.getElementById('bN'),bB=document.getElementById('bB'),bR=document.getElementById('bR');const n11=bN.onclick,b11=bB.onclick,r11=bR.onclick;
+ bN.onclick=e=>TAB==12?t12next():n11(e);bB.onclick=e=>TAB==12?t12prev():b11(e);bR.onclick=e=>TAB==12?t12go(0):r11(e)}
+document.getElementById('t12').addEventListener('click',e=>e.stopPropagation());
+addEventListener('keydown',e=>{if(e.shiftKey||e.ctrlKey||e.metaKey||e.altKey)return;if(TAB!=12)return;e.stopImmediatePropagation();if(/^[1-9]$/.test(e.key)){e.preventDefault();setTab(+e.key)}else t12key(e)},true);
 </script></body></html>
