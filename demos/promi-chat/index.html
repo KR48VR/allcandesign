@@ -444,6 +444,48 @@ body.tab12 #ctl button:hover{background:#B9562A;color:#fff}
 #t12 a.out:focus-visible{outline:3px solid #c0562b;outline-offset:2px}
 @media(min-width:601px){#t12{top:0;left:240px}}
 
+/* ===== TAB 13: Downloading 10 years of CPF statements (same frame, tracker, chat bubbles and controls as tab 12) ===== */
+#t13{position:fixed;top:56px;left:0;right:0;bottom:52px;display:none;z-index:8;overflow:auto;background:linear-gradient(#faeee4,#e6c9d0);font-family:NS,-apple-system,'Segoe UI',Roboto,sans-serif;color:#2b1d16}
+body.tab13 #t13{display:block}
+body.tab13 #stage{visibility:hidden}
+body.tab13{background:#f3ddd6}
+body.tab13 #ctl{opacity:1}
+body.tab13 #ctl button{background:#fff;border:1.5px solid #B9562A;color:#B9562A;font-weight:700;padding:7px 12px}
+body.tab13 #ctl button:hover{background:#B9562A;color:#fff}
+#t13in{max-width:880px;margin:0 auto;padding:8px 14px 24px}
+#t13 h1{font-size:22px;text-align:center;margin:6px 0 4px}
+#t13 .sub{text-align:center;color:#6b4a3a;font-size:16px;margin:0 0 14px;line-height:1.45}
+#t13 .trk button.sg{font:inherit;text-align:left;cursor:pointer;background:#fff;transition:transform .12s,box-shadow .12s}
+#t13 .trk button.sg:hover{transform:translateY(-2px);box-shadow:0 3px 10px rgba(0,0,0,.15)}
+#t13 .trk button:focus-visible{outline:3px solid #c0562b;outline-offset:2px}
+#t13 .trk button.sg.cur{box-shadow:0 0 0 3px #c0562b;transform:translateY(-1px)}
+#t13 .frame{border-top:6px solid #B9562A}
+#t13 .frame h2{font-size:20px}
+#t13 .frame h3{font-size:16px;margin:16px 0 8px;color:#B9562A}
+#t13 .frame p{margin:0 0 12px}
+#t13 .frame p:last-child{margin-bottom:0}
+#t13 .frame p.ex{margin:0 0 4px;font-size:12.5px;font-weight:700;letter-spacing:.04em;text-transform:uppercase;color:#B9562A}
+#t13 p.small{font-size:13px;line-height:1.4;color:#6b4a3a}
+#t13 p.note{border:1.5px dashed #B9562A;border-radius:12px;padding:10px 14px;background:#fffaf6;font-size:14.5px;line-height:1.5}
+#t13 ol.lessons{margin:4px 0 12px;padding-left:1.4em}
+#t13 ol.lessons li{margin:0 0 10px;line-height:1.55}
+#t13 .chatbit{margin:4px 0 14px;display:flex;flex-direction:column;gap:8px}
+#t13 .chatnote{font-size:13px;line-height:1.4;color:#6b4a3a;margin:0}
+#t13 .line{max-width:92%;display:flex;flex-direction:column;gap:3px}
+#t13 .line.king{align-self:flex-end;align-items:flex-end}
+#t13 .line.bot{align-self:flex-start;align-items:flex-start}
+#t13 .line .nm{font-size:11px;font-weight:700;letter-spacing:.03em;color:#8a6558}
+#t13 .line .bub{border-radius:16px;padding:10px 14px;font-size:15px;line-height:1.45}
+#t13 .line.king .bub{background:#B9562A;color:#fff}
+#t13 .line.bot .bub{background:#f2f2f2;color:#141414}
+#t13 figure.shot{margin:14px 0}
+#t13 figure.shot img{max-width:100%;max-height:min(560px,70vh);width:auto;height:auto;display:block;margin-left:auto;margin-right:auto;border-radius:10px;border:0;box-shadow:inset 0 0 0 1px #e3c4b6;background:#fff}
+#t13 figure.shot a{display:block}
+#t13 figure.shot figcaption,#t13 figure.vid figcaption{font-size:13px;line-height:1.4;color:#6b4a3a;margin-top:6px}
+#t13 figure.vid{margin:14px 0}
+#t13 figure.vid video{display:block;max-width:100%;max-height:min(560px,70vh);width:auto;height:auto;margin:0 auto;border-radius:10px;background:#111}
+@media(min-width:601px){#t13{top:0;left:240px}}
+
 @media(min-width:601px){
 #tabs{flex-direction:column;top:12px;left:12px;bottom:auto;width:208px;gap:4px;padding:8px;font-size:15px;border-radius:14px}
 #tabs button{text-align:left;white-space:normal;line-height:1.25;padding:12px 14px;font-size:15px}
@@ -455,7 +497,7 @@ body.tab12 #ctl button:hover{background:#B9562A;color:#fff}
 <div id="hdr"><div class="time">11:30</div><div class="batt"></div><div class="circ" style="left:30px">&#x2039;</div><div class="pill"><div class="av"></div><span id="who">Promi</span></div><div class="circ" style="right:30px;font-size:30px">•••</div></div>
 <div id="bar"><div id="plus">+</div><div id="inp" class="ph"><span>Ask Promi</span></div><div id="mic"></div><div id="voice">|ıl|ı</div></div>
 </div></div><div id="end"><div>Refining our practices<br>together</div></div></div>
-<div id="tabs" role="tablist"><button id="tb1" class="on" role="tab" aria-selected="true">1 &middot; <span class="lg">Refining practices</span><span class="sh">Practices</span></button><button id="tb2" role="tab" aria-selected="false">2 &middot; <span class="lg">Tech support tickets</span><span class="sh">Tickets</span></button><button id="tb3" role="tab" aria-selected="false">3 &middot; <span class="lg">PPT to PDF cleanup</span><span class="sh">Cleanup</span></button><button id="tb4" role="tab" aria-selected="false">4 &middot; <span class="lg">Search Console setup</span><span class="sh">Search</span></button><button id="tb5" role="tab" aria-selected="false">5 &middot; <span class="lg">Meeting note-taker</span><span class="sh">Notes</span></button><button id="tb6" role="tab" aria-selected="false">6 &middot; <span class="lg">Retiring a room</span><span class="sh">Room</span></button><button id="tb7" role="tab" aria-selected="false">7 &middot; <span class="lg">Write to us</span><span class="sh">Write</span></button><button id="tb8" role="tab" aria-selected="false">8 &middot; <span class="lg">One Day</span><span class="sh">One Day</span></button><button id="tb9" role="tab" aria-selected="false">9 &middot; <span class="lg">Spam into strategy</span><span class="sh">Spam</span></button><button id="tb10" role="tab" aria-selected="false">10 &middot; <span class="lg">Write, don’t just collect</span><span class="sh">Distil</span></button><button id="tb11" role="tab" aria-selected="false">11 &middot; <span class="lg">Expand our lenses</span><span class="sh">Lenses</span></button><button id="tb12" role="tab" aria-selected="false">12 &middot; <span class="lg">The idea, remembered</span><span class="sh">Remembered</span></button></div>
+<div id="tabs" role="tablist"><button id="tb1" class="on" role="tab" aria-selected="true">1 &middot; <span class="lg">Refining practices</span><span class="sh">Practices</span></button><button id="tb2" role="tab" aria-selected="false">2 &middot; <span class="lg">Tech support tickets</span><span class="sh">Tickets</span></button><button id="tb3" role="tab" aria-selected="false">3 &middot; <span class="lg">PPT to PDF cleanup</span><span class="sh">Cleanup</span></button><button id="tb4" role="tab" aria-selected="false">4 &middot; <span class="lg">Search Console setup</span><span class="sh">Search</span></button><button id="tb5" role="tab" aria-selected="false">5 &middot; <span class="lg">Meeting note-taker</span><span class="sh">Notes</span></button><button id="tb6" role="tab" aria-selected="false">6 &middot; <span class="lg">Retiring a room</span><span class="sh">Room</span></button><button id="tb7" role="tab" aria-selected="false">7 &middot; <span class="lg">Write to us</span><span class="sh">Write</span></button><button id="tb8" role="tab" aria-selected="false">8 &middot; <span class="lg">One Day</span><span class="sh">One Day</span></button><button id="tb9" role="tab" aria-selected="false">9 &middot; <span class="lg">Spam into strategy</span><span class="sh">Spam</span></button><button id="tb10" role="tab" aria-selected="false">10 &middot; <span class="lg">Write, don’t just collect</span><span class="sh">Distil</span></button><button id="tb11" role="tab" aria-selected="false">11 &middot; <span class="lg">Expand our lenses</span><span class="sh">Lenses</span></button><button id="tb12" role="tab" aria-selected="false">12 &middot; <span class="lg">The idea, remembered</span><span class="sh">Remembered</span></button><button id="tb13" role="tab" aria-selected="false">13 &middot; <span class="lg">Downloading 10 years of CPF statements</span><span class="sh">CPF</span></button></div>
 <div id="t3"><div id="t2in"><div id="t3list"></div></div></div>
 <div id="t4"><div id="t4in"><div id="t4list"></div></div></div>
 <div id="t5"><div id="t5in"><div id="t5list"></div></div></div>
@@ -487,6 +529,7 @@ body.tab12 #ctl button:hover{background:#B9562A;color:#fff}
 <div id="t10"><div id="t10in"><div id="t10list"></div></div></div>
 <div id="t11"><div id="t11in"><div id="t11list"></div></div></div>
 <div id="t12"><div id="t12in"><div id="t12list"></div></div></div>
+<div id="t13"><div id="t13in"><div id="t13list"></div></div></div>
 <div id="t2"><div id="t2in"><div id="t2pick" role="toolbar" aria-label="Choose a ticket example"></div><div id="t2list"></div></div></div>
 <div id="ctl"><button id="bR" title="Restart (Home / R)">&#8634; Restart</button><button id="bB" title="Back (Left)">&#8249; Back</button><span id="cnt"></span><button id="bN" title="Next (Right / Space)">Next &#8250;</button></div>
 <script>
@@ -1243,4 +1286,106 @@ document.getElementById('tb12').onclick=()=>setTab(12);
  bN.onclick=e=>TAB==12?t12next():n11(e);bB.onclick=e=>TAB==12?t12prev():b11(e);bR.onclick=e=>TAB==12?t12go(0):r11(e)}
 document.getElementById('t12').addEventListener('click',e=>e.stopPropagation());
 addEventListener('keydown',e=>{if(e.shiftKey||e.ctrlKey||e.metaKey||e.altKey)return;if(TAB!=12)return;e.stopImmediatePropagation();if(/^[1-9]$/.test(e.key)){e.preventDefault();setTab(+e.key)}else t12key(e)},true);
+
+/* ===== TAB 13: Downloading 10 years of CPF statements =====
+   Eight steps, one per step of the real chat on Sunday 6 December 2026: King asks, the risk is flagged once, King approves the sign-in, the downloads, the site's limit, the checks and the log-out, the report, King's reply and the five practices.
+   Chat lines are word for word. The 63-second video and every screenshot have the private text blurred (name, ID number, address, amounts, employer, coded file names). Same tracker, frame, chat bubbles and controls as tab 12. */
+const T13SUB = "King asked his bot to download 10 years of his CPF statements. The bot did all the clicking. King kept the key.";
+const T13CAP = {
+  s01:"The CPF Yearly Statement of Account page while the bot downloads each year. Private text is blurred. The label says the downloading is sped up 8 times.",
+  s02:"The transaction history page. The earliest month the site allows is Oct 2025, and earlier months are greyed out. Amounts are blurred.",
+  s03:"The widest range the site allows: Oct 2025 to Dec 2026. Amounts are blurred.",
+  s04:"The bot opens the menu on the CPF home page to log out. Name and balances are blurred.",
+  s05:"CPF confirms: Successfully logged out, 9:42pm. The name is blurred.",
+  s06:"Back in the chat with Invest Thor: the bot checks each file, reports, and sends the zip.",
+  s07:"The browser’s downloads list during the yearly downloads: plain file names and sizes.",
+  s08:"A later look at the downloads list. The renamed files that carry a CPF code are blurred."
+};
+const T13 = [
+  {ex:"A true story · Sunday 6 Dec 2026, 9:36pm to 9:48pm (Singapore time)", track:"King asks", h:"1. King asks", flow:[
+    {k:"chat", note:"King’s words exactly as he typed them, Singapore time (SGT).", bot:"Invest Thor", lines:[
+      {who:"king", at:"9:36pm SGT", t:"can you use the cloud computer to log into my CPF account to download my statements and transactions for the past 10 years?"}
+    ]},
+    {k:"p", t:"King and Invest Thor, his investing bot (a Grok Bot), worked on this. CPF is Singapore’s national retirement savings scheme. Singpass is the government sign-in app on your phone."},
+    {k:"p", t:"King asked his bot to sign in to his CPF account on its own cloud computer (a computer the bot runs on, not King’s laptop) and download 10 years of statements. CPF only lets you in through Singpass, and only King can approve a Singpass sign-in. So the bot did all the clicking, but stopped at the one step that needs King: it handed its screen to him, he scanned the code with his phone, and handed it back."},
+    {k:"p", t:"The bot then downloaded a yearly statement for every year from 2016 to 2025. The site would only give transaction history back to Oct 2025 (about 14 months). The bot said so plainly and explained why that still covers 10 years: each yearly statement already lists that year’s transactions. It opened every file to check the year matched, gave the files clear names, zipped them, sent the zip in chat, and logged out right away. It only read things and changed nothing in the account. The whole job took about 6 minutes."},
+    {k:"p", c:"note", t:"Presenting this? Start with a live demo of the bot logging into a website, then play the video below. LTA OneMotoring is a good one to use. Unlike CPF or IRAS, it doesn’t show financial details straight after you log in."},
+    {k:"video"}
+  ]},
+  {track:"The risk", h:"2. The bot flags the risk once, then starts", flow:[
+    {k:"chat", note:"Invest Thor’s replies, word for word.", bot:"Invest Thor", lines:[
+      {who:"bot", t:"Checked: CPF sign-in goes through Singpass, so you’ll need to approve it on your phone. Yes, I can do this. I’ll open the CPF site on my computer and hand the Singpass step to you, then download the statements myself. One thing to know first: once you’re signed in, that session sits in a browser my other bots share, so I’ll sign out as soon as I’m done. Setting it up now. It’ll take a few minutes."},
+      {who:"bot", t:"The CPF page is opening on my computer now. When it gets to the Singpass step, I’ll hand it over so you can approve the sign-in on your phone."}
+    ]},
+    {k:"p", t:"What happened: the bot opened the CPF member page and stopped at the Singpass page. That page only offers a QR code, or a password plus a one-time code. It has no “send to my phone” link. So the bot handed its screen to King with one instruction: scan the QR code with the Singpass app, then hand back."}
+  ]},
+  {track:"Singpass", h:"3. King approves, the bot takes over", flow:[
+    {k:"p", t:"King scanned the code on his phone and handed the screen back. The bot took a screenshot to check it was really signed in before going on."},
+    {k:"chat", note:"Invest Thor, word for word.", bot:"Invest Thor", lines:[
+      {who:"bot", t:"Checked: the screen shows you’re signed in to CPF. I’m downloading the yearly statements and the transaction history now, going back as far as 2016 if the site allows it. I’ll sign out once it’s done, and I’ll tell you if the site doesn’t go back the full 10 years."}
+    ]},
+    {k:"shots", ids:["01-yearly-statements-downloading.png:s01:CPF Yearly Statement of Account page with the year picker and the label Downloading yearly statements 2016-2025, sped up 8x. Private text is blurred."]}
+  ]},
+  {track:"Download", h:"4. Downloading the yearly statements", flow:[
+    {k:"p", t:"The bot picked each year from 2016 to 2025 and saved the “Yearly Statement of Account” for it. The site says “You can view up to 10 years of records”. The 2026 statement doesn’t exist yet because the year isn’t over. (In the video this part is sped up 8 times.)"},
+    {k:"shots", ids:["07-downloads-plain-names.png:s07:The browser downloads list showing four files named Yearly Statement of Account with their sizes, all marked Done.","08-downloads-mixed-coded-blurred.png:s08:The browser downloads list with the year picker on 2016. The top four file names, which carry a CPF code, are blurred. Three plain Yearly Statement of Account files are readable below them."]}
+  ]},
+  {track:"The limit", h:"5. Hitting the site’s limit", flow:[
+    {k:"p", t:"For transaction history, the earliest month the site allows is Oct 2025, about 14 months back, and only as a PDF. Earlier months are greyed out. The bot set the widest range allowed (Oct 2025 to Dec 2026) and downloaded it. It didn’t pretend it could go further back."},
+    {k:"shots", ids:["02-transaction-history-limit-oct-2025.png:s02:Transaction history page with the From date open on 10/2026 and a month picker. The label says the site only allows transaction history from Oct 2025. Amounts are blurred.","03-range-set-oct2025-dec2026.png:s03:Transaction history page with the custom range set from Oct 2025 to Dec 2026. Amounts are blurred."]}
+  ]},
+  {track:"Check, log out", h:"6. Checking the work, then logging out (9:42pm)", flow:[
+    {k:"p", t:"The bot opened every PDF to make sure each one was the right year. It renamed them the same way (CPF_YSOA_2016.pdf to CPF_YSOA_2025.pdf, plus the transaction history), zipped them, and kept a copy on its computer. Then it logged out, and CPF showed “Successfully logged out”."},
+    {k:"shots", ids:["04-bot-logs-out.png:s04:The CPF home page with the account menu open and its Log out button. Name and balances are blurred. The label says the bot logs out straight away.","05-successfully-logged-out.png:s05:The CPF page that says Successfully logged out. The label says CPF confirms it at 9:42pm. The name is blurred."]}
+  ]},
+  {track:"Report", h:"7. Reporting back", flow:[
+    {k:"chat", note:"Invest Thor, word for word.", bot:"Invest Thor", lines:[
+      {who:"bot", t:"Checked: I opened every file and matched it to its year. I’m signed out of CPF (“Successfully logged out” at 9:42pm SGT)."},
+      {who:"bot", t:"You’ve got the 10 yearly statements, 2016 to 2025, plus the transaction history from 1 Oct 2025 to today, all in the zip above. CPF’s transaction history only goes back to Oct 2025. For earlier years, each yearly statement lists that year’s transactions, so all 10 years are still covered. The 2026 yearly statement will come out after the year ends. I’ve also kept a copy on my computer in /workspace/cpf-statements/."}
+    ]},
+    {k:"shots", ids:["06-back-in-chat-zip-sent.png:s06:The chat with Invest Thor, with King’s first message and the bot’s first replies. The label says the bot checks each file, reports, and sends the zip."]}
+  ]},
+  {track:"King, and the practices", h:"8. King replies, and five practices worth copying", flow:[
+    {k:"chat", note:"King’s words exactly as he typed them, Singapore time (SGT).", bot:"Invest Thor", lines:[
+      {who:"king", at:"9:48pm SGT", t:"that’s great."}
+    ]},
+    {k:"h3", t:"What this shows"},
+    {k:"ol", items:[
+      "The bot clicks, the human keeps the key. The bot did all the work, but the Singpass approval stayed on King’s phone. It never asked for a password or a code.",
+      "Say the risk once, then do the job. The bot warned once that the signed-in browser was shared with other bots, promised to sign out, and got on with it.",
+      "Check the result before saying “done”. The bot opened every file to confirm its year before reporting.",
+      "Be honest about limits. The site only gives about 14 months of transaction history. The bot said so and explained how the yearly statements fill the gap.",
+      "Sign out of sensitive accounts straight away, and read only. Nothing in the account was changed."
+    ]},
+    {k:"p", t:"This tab went live in PR #PR_NUMBER."}
+  ]}
+];
+let t13s=0;const t13l=document.getElementById('t13list');
+function trk13(n){return '<div class="trk">'+T13.map((s,i)=>{const done=i<n,cur=i===n;const cls=done?'d':cur?'r cur':'pd';return '<button type="button" class="sg '+cls+'" data-j="'+i+'" aria-label="'+e2('Jump to '+s.h)+'"'+(cur?' aria-current="step"':'')+'><div class="sn">'+(done?'&#10003;':i+1)+'</div><div class="sl"><b>'+e2(s.track)+'</b><span>'+(done?'Done':cur?'In progress':'Pending')+'</span></div></button>'}).join('<div class="sa">&rarr;</div>')+'</div>'}
+function t13chat(b){const lines=(b.lines||[]).map(l=>{const side=l.who==='king'?'king':'bot';const nm=(l.who==='king'?'King':(b.bot||'Grok Bot'))+(l.at?' · '+l.at:'');return '<div class="line '+side+'"><div class="nm">'+e2(nm)+'</div><div class="bub">'+e2(l.t)+'</div></div>'}).join('');return '<div class="chatbit"><p class="chatnote">'+e2(b.note||'')+'</p>'+lines+'</div>'}
+function t13shots(ids){return (ids||[]).map(x=>{const a=x.split(':');const f='tab13/'+a[0],cap=T13CAP[a[1]],alt=a.slice(2).join(':');return '<figure class="shot"><a href="'+f+'" target="_blank" rel="noopener" title="Open full size"><img src="'+f+'" alt="'+e2(alt)+'" loading="lazy"></a><figcaption>'+e2(cap)+' Tap or click the image to see it full size.</figcaption></figure>'}).join('')}
+function t13video(){return '<figure class="vid"><video id="t13v" controls playsinline preload="metadata" poster="tab13/01-yearly-statements-downloading.png" src="tab13/cpf-download-redacted.mp4" aria-label="63-second screen recording of the bot downloading 10 years of CPF statements. It starts just after King approved the Singpass sign-in. Private text is blurred."></video><figcaption>63 seconds. King’s own screen recording of watching the bot work. It starts just after the Singpass approval, so that step is told in the captions, not shown. Only the private text is blurred: his name, ID number, address, dollar amounts and balances, employer, and the code-bearing file names. The plain downloading parts are sped up (2 to 8 times) and labelled.</figcaption></figure>'}
+function t13flow(flow){let html='';(flow||[]).forEach(b=>{
+  if(b.k==='p')html+='<p'+(b.c?' class="'+b.c+'"':'')+'>'+e2(b.t)+'</p>';
+  else if(b.k==='h3')html+='<h3>'+e2(b.t)+'</h3>';
+  else if(b.k==='ol')html+='<ol class="lessons">'+b.items.map(t=>'<li>'+e2(t)+'</li>').join('')+'</ol>';
+  else if(b.k==='chat')html+=t13chat(b);
+  else if(b.k==='shots')html+=t13shots(b.ids);
+  else if(b.k==='video')html+=t13video();
+});return html}
+function t13go(n){t13s=n;const S=T13[n];
+ t13l.innerHTML='<h1>Downloading 10 years of CPF statements</h1><p class="sub">'+e2(T13SUB)+'</p>'+trk13(n)+'<div class="frame fresh">'+(S.ex?'<p class="ex">'+e2(S.ex)+'</p>':'')+'<h2>'+e2(S.h)+'</h2>'+t13flow(S.flow)+'</div>';
+ document.getElementById('cnt').textContent='step '+(n+1)+' / '+T13.length;
+ document.getElementById('t13').scrollTop=0}
+t13l.addEventListener('click',e=>{const b=e.target.closest('[data-j]');if(b)t13go(+b.dataset.j)});
+function t13next(){if(t13s<T13.length-1)t13go(t13s+1)}function t13prev(){if(t13s>0)t13go(t13s-1)}
+function t13key(e){const k=e.key;if((k=='Enter'||k==' ')&&e.target.closest&&e.target.closest('button,a,video'))return;if(k=='ArrowRight'||k==' '||k=='PageDown'||k=='Enter'){e.preventDefault();t13next()}else if(k=='ArrowLeft'||k=='PageUp'||k=='Backspace'){e.preventDefault();t13prev()}else if(k=='Home'||k=='r'||k=='R'){e.preventDefault();t13go(0)}}
+const setTab12=setTab;setTab=function(n){document.body.classList.toggle('tab13',n==13);const b13=document.getElementById('tb13');b13.classList.toggle('on',n==13);b13.setAttribute('aria-selected',n==13);if(n!=13){const v=document.getElementById('t13v');if(v)v.pause()}setTab12(n);if(n==13)t13go(t13s);t13fit()};
+function t13fit(){const el=document.getElementById('t13');const t9=document.getElementById('t9');if(el&&t9)el.style.top=t9.style.top}
+addEventListener('resize',t13fit);
+document.getElementById('tb13').onclick=()=>setTab(13);
+{const bN=document.getElementById('bN'),bB=document.getElementById('bB'),bR=document.getElementById('bR');const n12=bN.onclick,b12=bB.onclick,r12=bR.onclick;
+ bN.onclick=e=>TAB==13?t13next():n12(e);bB.onclick=e=>TAB==13?t13prev():b12(e);bR.onclick=e=>TAB==13?t13go(0):r12(e)}
+document.getElementById('t13').addEventListener('click',e=>e.stopPropagation());
+addEventListener('keydown',e=>{if(e.shiftKey||e.ctrlKey||e.metaKey||e.altKey)return;if(TAB!=13)return;e.stopImmediatePropagation();if(/^[1-9]$/.test(e.key)){e.preventDefault();setTab(+e.key)}else t13key(e)},true);
 </script></body></html>
