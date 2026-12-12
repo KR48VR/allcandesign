@@ -1,0 +1,458 @@
+<!DOCTYPE html>
+<html lang="en" class="scroll-smooth">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Two Ways of Seeing · 两种观看之道 · 兩種觀看之道 — Portal</title>
+  <!-- Tailwind CSS -->
+  <script src="https://cdn.tailwindcss.com"></script>
+  <!-- Editorial Fonts covering English, Simplified Chinese, and Traditional Chinese -->
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,400;0,500;0,600;0,700;1,400&family=Inter:wght@300;400;500;600&family=JetBrains+Mono:wght@400;500&family=Noto+Sans+SC:wght@300;400;500&family=Noto+Sans+TC:wght@300;400;500&family=Noto+Serif+SC:wght@500;600;700&family=Noto+Serif+TC:wght@500;600;700&display=swap" rel="stylesheet" />
+
+  <script>
+    tailwind.config = {
+      theme: {
+        extend: {
+          fontFamily: {
+            sans: ['Inter', '"Noto Sans SC"', '"Noto Sans TC"', 'system-ui', 'sans-serif'],
+            serif: ['"Cormorant Garamond"', '"Noto Serif SC"', '"Noto Serif TC"', 'Georgia', 'serif'],
+            mono: ['"JetBrains Mono"', 'monospace'],
+            sc: ['"Noto Serif SC"', 'serif'],
+            tc: ['"Noto Serif TC"', 'serif'],
+          },
+          colors: {
+            paper: '#F5F1E8',
+            mist: '#EAE4D7',
+            charcoal: '#121316',
+            ink: '#171614',
+            seal: '#B83827',
+            ultramarine: '#22427C',
+            gold: '#FDE6A8',
+          }
+        }
+      }
+    };
+  </script>
+
+  <style>
+    body {
+      background-color: #F5F1E8;
+      color: #171614;
+      transition: background-color 0.45s ease, color 0.45s ease;
+    }
+
+    /* Archival Xuan paper subtle warm grain */
+    .paper-surface {
+      background-image:
+        radial-gradient(circle at 16% 10%, rgba(255, 255, 255, 0.55), transparent 52%),
+        radial-gradient(circle at 86% 78%, rgba(212, 200, 178, 0.28), transparent 55%);
+    }
+
+    /* Dark gallery theme mode */
+    body.gallery-dark {
+      background-color: #0E0F12;
+      color: #F5F1E8;
+      background-image:
+        radial-gradient(circle at 18% 12%, rgba(253, 230, 168, 0.06), transparent 48%),
+        radial-gradient(circle at 82% 80%, rgba(184, 56, 39, 0.08), transparent 52%);
+    }
+
+    /* Calligraphic reversed-S "SEE" hover mark */
+    .see-mark .rev-s {
+      transition: fill 0.35s ease;
+    }
+    .see-mark-trigger:hover .see-mark .rev-s {
+      fill: #C83E2B;
+    }
+
+    /* Tactile edition card lift & hairline border reveal */
+    .edition-card {
+      position: relative;
+      transition: transform 0.35s cubic-bezier(0.22, 1, 0.36, 1), border-color 0.35s ease, box-shadow 0.35s ease, background-color 0.35s ease;
+    }
+    .edition-card:hover {
+      transform: translateY(-6px);
+      box-shadow: 0 22px 44px -18px rgba(18, 19, 22, 0.18);
+    }
+    body.gallery-dark .edition-card:hover {
+      box-shadow: 0 24px 48px -18px rgba(0, 0, 0, 0.7);
+    }
+
+    /* Subtle vermilion stamp seal */
+    .seal-stamp {
+      border: 1.5px solid #B83827;
+      color: #B83827;
+      transition: background-color 0.25s ease, color 0.25s ease;
+    }
+    .edition-card:hover .seal-stamp {
+      background-color: #B83827;
+      color: #F5F1E8;
+    }
+  </style>
+</head>
+
+<body class="paper-surface min-h-screen flex flex-col antialiased selection:bg-seal selection:text-white">
+
+  <!-- =========================================================
+       TOP GALLERY HEADER
+       ========================================================= -->
+  <header class="w-full border-b border-ink/12 dark-border bg-[#0D0E10] text-paper">
+    <div class="max-w-6xl mx-auto px-5 sm:px-10 h-16 flex items-center justify-between gap-4">
+      <!-- Square-Word "SEE" Mark -->
+      <div class="see-mark-trigger flex items-center gap-3.5">
+        <svg viewBox="0 0 64 64" class="see-mark w-9 h-9 text-paper shrink-0" role="img" aria-label="Calligraphic SEE mark">
+          <path class="rev-s" fill="currentColor" d="M10.5 13.0 C15.8 12.2, 22.8 11.0, 27.6 10.2 C29.6 9.9, 30.6 11.6, 30.1 13.6 L28.6 28.4 C28.4 30.2, 27.2 31.0, 25.4 31.2 L15.4 32.2 L14.6 50.4 L27.4 49.0 C29.4 48.8, 30.0 51.6, 28.0 52.4 C22.8 53.6, 16.4 54.4, 11.4 54.8 C9.8 54.9, 9.4 53.5, 9.6 51.6 L10.6 30.4 C10.8 28.6, 12.0 27.8, 13.8 27.6 L24.4 26.6 L25.6 14.4 C21.2 15.1, 15.6 15.9, 11.0 16.4 C9.0 16.6, 8.6 13.3, 10.5 13.0 Z" />
+          <path fill="currentColor" d="M35.2 12.8 C40.5 12.2, 48.2 10.8, 54.4 9.6 C56.2 9.3, 57.2 11.6, 55.4 12.6 C50.4 14.0, 42.6 14.9, 38.8 15.3 L38.5 20.1 C42.4 19.6, 47.0 18.9, 51.0 18.2 C52.6 17.9, 53.4 20.1, 51.6 20.9 C47.6 21.8, 42.6 22.4, 38.4 22.8 L38.1 27.4 C43.2 27.0, 49.4 26.1, 54.8 25.0 C56.6 24.7, 57.6 27.2, 55.6 28.0 C49.4 29.4, 41.6 30.3, 35.6 30.6 C34.0 30.7, 33.6 29.3, 33.8 27.6 L34.6 15.0 C34.7 13.7, 34.0 12.9, 35.2 12.8 Z" />
+          <path fill="currentColor" d="M34.4 36.6 C40.2 36.0, 48.6 34.6, 55.6 33.2 C57.4 32.8, 58.6 35.3, 56.6 36.2 C51.2 37.6, 42.6 38.6, 38.4 39.0 L38.0 44.2 C42.4 43.7, 47.8 42.9, 52.2 42.1 C53.8 41.8, 54.6 44.1, 52.8 44.8 C48.4 45.7, 42.4 46.4, 37.9 46.8 L37.6 52.0 C43.6 51.6, 50.8 50.6, 57.2 49.4 C59.2 49.0, 60.2 52.0, 58.0 52.8 C51.0 54.4, 41.8 55.3, 34.8 55.6 C33.0 55.7, 32.8 54.2, 33.0 52.4 L33.8 38.8 C33.9 37.6, 33.2 36.7, 34.4 36.6 Z" />
+          <circle cx="57.2" cy="57.6" r="2.4" fill="#C83E2B" />
+        </svg>
+        <div class="leading-tight">
+          <span class="font-serif text-lg sm:text-xl font-semibold tracking-wide text-paper block">Two Ways of Seeing</span>
+          <span class="font-mono text-[9px] uppercase tracking-[0.22em] text-paper/45">Interactive Visual Guide Portal</span>
+        </div>
+      </div>
+
+      <!-- Ambient Atmosphere Switcher (Xuan Paper vs. Dark Gallery) -->
+      <button id="themeToggleBtn" type="button" aria-pressed="false" class="px-3.5 py-1.5 rounded-full border border-white/20 hover:border-gold text-paper/80 hover:text-gold font-mono text-[10px] uppercase tracking-[0.18em] transition">
+        Gallery Mode
+      </button>
+    </div>
+  </header>
+
+  <!-- =========================================================
+       MAIN EXHIBITION PORTAL
+       ========================================================= -->
+  <main class="flex-1 w-full">
+
+    <!-- Curated Diptych Banner: Raphael x Guo Xi -->
+    <section class="relative w-full bg-[#0C0D0F] overflow-hidden border-b border-white/10">
+      <div class="grid grid-cols-2 h-56 sm:h-72 lg:h-80 opacity-85">
+        <div class="relative overflow-hidden bg-[#171513]">
+          <img
+            src="https://commons.wikimedia.org/wiki/Special:FilePath/%22The_School_of_Athens%22_by_Raffaello_Sanzio_da_Urbino.jpg?width=1000"
+            onerror="this.onerror=null;this.src='https://placehold.co/900x450/1E293B/F5F1E8?text=Raphael+-+The+School+of+Athens';"
+            alt="Raphael, The School of Athens (1509–1511)"
+            class="w-full h-full object-cover object-center scale-[1.02]" />
+          <div class="absolute inset-0 bg-gradient-to-t from-[#0C0D0F] via-[#0C0D0F]/35 to-black/30"></div>
+          <span class="absolute top-4 left-5 sm:left-10 font-mono text-[9px] uppercase tracking-[0.2em] text-gold/80">West &middot; Linear Window</span>
+        </div>
+        <div class="relative overflow-hidden bg-[#1C1B18] border-l border-white/20">
+          <img
+            src="https://commons.wikimedia.org/wiki/Special:FilePath/Guo_Xi_Early_Spring.jpg?width=900"
+            onerror="this.onerror=null;this.src='https://placehold.co/900x450/2C2D2A/F5F1E8?text=Guo+Xi+-+Early+Spring';"
+            alt="Guo Xi, Early Spring (1072)"
+            class="w-full h-full object-cover object-center scale-[1.02]" />
+          <div class="absolute inset-0 bg-gradient-to-t from-[#0C0D0F] via-[#0C0D0F]/35 to-black/30"></div>
+          <span class="absolute top-4 right-5 sm:right-10 font-mono text-[9px] uppercase tracking-[0.2em] text-paper/80">East &middot; Living Scroll</span>
+        </div>
+      </div>
+
+      <!-- Centered Exhibition Title Overlay -->
+      <div class="absolute inset-0 flex flex-col items-center justify-end pb-7 sm:pb-10 px-5 text-center pointer-events-none">
+        <p class="font-mono text-[10px] uppercase tracking-[0.28em] text-gold mb-2">
+          Select Your Language Edition &middot; 选择语言版本 &middot; 選擇語言版本
+        </p>
+        <h1 class="font-serif text-3xl sm:text-5xl lg:text-6xl font-semibold text-white tracking-tight leading-tight drop-shadow">
+          Two Ways of Seeing
+        </h1>
+        <p class="font-sc text-base sm:text-xl text-paper/85 tracking-[0.18em] mt-1.5">
+          中西绘画视觉导览 &nbsp;&middot;&nbsp; <span class="font-tc">中西繪畫視覺導覽</span>
+        </p>
+        <p class="text-xs sm:text-sm text-paper/75 max-w-2xl mt-2.5 leading-relaxed font-light">
+          Not just art history—a lens for the 3D games you play, the minimalist apps you use, the films you watch, and how you create today.
+        </p>
+      </div>
+    </section>
+
+    <!-- =========================================================
+         THREE EDITION CARDS
+         ========================================================= -->
+    <section class="max-w-6xl mx-auto px-5 sm:px-10 py-14 sm:py-20 space-y-16">
+      <div class="grid md:grid-cols-3 gap-7 lg:gap-8">
+
+        <!-- Edition 01: English -->
+        <a href="chinese_vs_western_painting_a_visual_guide.html"
+           class="edition-card group flex flex-col justify-between rounded-2xl border border-ink/15 bg-paper/85 p-7 sm:p-8 focus:outline-none focus:ring-2 focus:ring-seal"
+           data-card-surface>
+          <div class="space-y-5">
+            <div class="flex items-center justify-between gap-2">
+              <span class="font-mono text-[10px] uppercase tracking-[0.22em] text-ultramarine font-semibold">Edition 01 &middot; EN</span>
+              <span class="seal-stamp px-2.5 py-0.5 rounded-full font-mono text-[10px] uppercase tracking-wider">English</span>
+            </div>
+
+            <div class="space-y-2">
+              <h2 class="font-serif text-3xl font-semibold leading-tight group-hover:text-seal transition">
+                Two Ways of Seeing
+              </h2>
+              <p class="font-mono text-[10px] uppercase tracking-[0.16em] opacity-60">
+                Chinese vs. Western Painting
+              </p>
+            </div>
+
+            <p class="text-sm opacity-80 leading-relaxed">
+              An interactive visual essay comparing Renaissance optics with Song–Qing brushwork—and tracing their influence on 3D games, minimalist UI, cinema, and creative flow.
+            </p>
+          </div>
+
+          <div class="pt-7 mt-7 border-t border-current/12 flex items-center justify-between font-mono text-[11px] uppercase tracking-[0.16em]">
+            <span class="group-hover:text-seal transition font-medium">Enter Exhibition</span>
+            <span class="text-seal transform group-hover:translate-x-1.5 transition">&rarr;</span>
+          </div>
+        </a>
+
+        <!-- Edition 02: Simplified Chinese -->
+        <a href="chinese_vs_western_painting_zh_cn.html"
+           class="edition-card group flex flex-col justify-between rounded-2xl border border-ink/15 bg-paper/85 p-7 sm:p-8 focus:outline-none focus:ring-2 focus:ring-seal"
+           data-card-surface>
+          <div class="space-y-5">
+            <div class="flex items-center justify-between gap-2">
+              <span class="font-mono text-[10px] uppercase tracking-[0.22em] text-seal font-semibold">Edition 02 &middot; ZH-CN</span>
+              <span class="seal-stamp px-2.5 py-0.5 rounded-full text-[11px] tracking-wider font-medium">简体中文</span>
+            </div>
+
+            <div class="space-y-2">
+              <h2 class="font-sc text-3xl font-semibold leading-snug group-hover:text-seal transition">
+                两种观看之道
+              </h2>
+              <p class="text-xs tracking-[0.14em] opacity-65">
+                中西绘画视觉导览（简体版）
+              </p>
+            </div>
+
+            <p class="text-sm opacity-80 leading-[1.85]">
+              完整简体中文译本：涵盖三远法与焦点透视互动实验、水墨与油画双画板、名画结构透视，以及留白与光影在现代游戏、极简设计与影视中的延续。
+            </p>
+          </div>
+
+          <div class="pt-7 mt-7 border-t border-current/12 flex items-center justify-between text-xs tracking-[0.14em]">
+            <span class="group-hover:text-seal transition font-medium">进入简体中文展厅</span>
+            <span class="text-seal font-mono transform group-hover:translate-x-1.5 transition">&rarr;</span>
+          </div>
+        </a>
+
+        <!-- Edition 03: Traditional Chinese -->
+        <a href="chinese_vs_western_painting_zh_tw.html"
+           class="edition-card group flex flex-col justify-between rounded-2xl border border-ink/15 bg-paper/85 p-7 sm:p-8 focus:outline-none focus:ring-2 focus:ring-seal"
+           data-card-surface>
+          <div class="space-y-5">
+            <div class="flex items-center justify-between gap-2">
+              <span class="font-mono text-[10px] uppercase tracking-[0.22em] text-seal font-semibold">Edition 03 &middot; ZH-TW</span>
+              <span class="seal-stamp px-2.5 py-0.5 rounded-full text-[11px] tracking-wider font-medium">繁體中文</span>
+            </div>
+
+            <div class="space-y-2">
+              <h2 class="font-tc text-3xl font-semibold leading-snug group-hover:text-seal transition">
+                兩種觀看之道
+              </h2>
+              <p class="text-xs tracking-[0.14em] opacity-65">
+                中西繪畫視覺導覽（繁體版）
+              </p>
+            </div>
+
+            <p class="text-sm opacity-80 leading-[1.85]">
+              完整繁體中文譯本：收錄三遠法與焦點透視互動實驗、生宣水墨與油畫雙畫板、名畫結構 X 光對讀，並串聯當代遊戲、極簡介面與攝影美學。
+            </p>
+          </div>
+
+          <div class="pt-7 mt-7 border-t border-current/12 flex items-center justify-between text-xs tracking-[0.14em]">
+            <span class="group-hover:text-seal transition font-medium">進入繁體中文展廳</span>
+            <span class="text-seal font-mono transform group-hover:translate-x-1.5 transition">&rarr;</span>
+          </div>
+        </a>
+
+      </div>
+
+      <!-- =========================================================
+           LIVING INSIGHTS: ANCIENT EYE -> MODERN LIFE VISUAL BRIDGE
+           ========================================================= -->
+      <div class="pt-12 border-t border-current/12 space-y-8">
+        <div class="flex flex-col md:flex-row md:items-end justify-between gap-4">
+          <div class="space-y-2 max-w-2xl">
+            <p class="font-mono text-[10px] uppercase tracking-[0.24em] text-seal">
+              Why It Matters Today &middot; 照见现代生活 &middot; 照見現代生活
+            </p>
+            <h2 class="font-serif text-3xl sm:text-4xl font-semibold leading-tight">
+              Centuries-Old Painting Ideas, Alive on Your Screen
+            </h2>
+          </div>
+          <p class="text-xs sm:text-sm opacity-70 max-w-md leading-relaxed">
+            Every edition connects classical brushwork and Renaissance optics straight to everyday visual culture—plus an in-browser scanner for your own photos.
+          </p>
+        </div>
+
+        <!-- 3-Panel Visual Echoes (Ancient Painting <-> Modern Life) -->
+        <div class="grid md:grid-cols-3 gap-7">
+          <!-- Insight 01: Liubai -> Minimalist Design -->
+          <article class="rounded-2xl overflow-hidden border border-ink/15 bg-paper/85 flex flex-col transition-colors duration-300" data-card-surface>
+            <div class="grid grid-cols-2 h-36 bg-[#181816] relative">
+              <div class="relative overflow-hidden">
+                <img
+                  src="https://commons.wikimedia.org/wiki/Special:FilePath/Ma_Yuan_Walking_on_Path_in_Spring.jpg?width=500"
+                  onerror="this.onerror=null;this.src='https://placehold.co/320x240/DFD7C5/171614?text=Song+Liubai';"
+                  alt="Ma Yuan, Walking on a Mountain Path in Spring"
+                  loading="lazy"
+                  class="w-full h-full object-cover" />
+                <span class="absolute bottom-2 left-2 px-1.5 py-0.5 bg-charcoal/80 text-paper font-mono text-[8px] uppercase tracking-wider">1190 &middot; Liubai</span>
+              </div>
+              <div class="relative overflow-hidden border-l border-paper/35">
+                <img
+                  src="https://commons.wikimedia.org/wiki/Special:FilePath/Apple_Store,_Michigan_Avenue,_Streeterville,_Chicago,_IL.jpg?width=500"
+                  onerror="this.onerror=null;this.src='https://placehold.co/320x240/FFFFFF/171614?text=Minimalist+UI';"
+                  alt="Minimalist Apple Store glass architecture"
+                  loading="lazy"
+                  class="w-full h-full object-cover" />
+                <span class="absolute bottom-2 right-2 px-1.5 py-0.5 bg-seal/90 text-white font-mono text-[8px] uppercase tracking-wider">Today &middot; UI</span>
+              </div>
+              <span class="absolute left-1/2 top-1/2 -translate-x-1/2 -translate-y-1/2 w-6 h-6 rounded-full bg-charcoal text-gold border border-gold/60 flex items-center justify-center font-mono text-[10px]">&rarr;</span>
+            </div>
+            <div class="p-5 space-y-2 flex-1">
+              <div class="font-mono text-[10px] uppercase tracking-[0.18em] text-seal">Whitespace &amp; Calm Design</div>
+              <h3 class="font-serif text-xl font-semibold leading-snug">Song <em>Liubai</em> &rarr; Apple &amp; Minimalist UI</h3>
+              <p class="text-xs opacity-75 leading-relaxed">
+                Why clean apps leave ~70% breathing room: Song painters proved empty space isn’t missing content—it’s what gives the focal point clarity and calm.
+              </p>
+            </div>
+          </article>
+
+          <!-- Insight 02: Renaissance Optics -> 3D Games & Cinema -->
+          <article class="rounded-2xl overflow-hidden border border-ink/15 bg-paper/85 flex flex-col transition-colors duration-300" data-card-surface>
+            <div class="grid grid-cols-2 h-36 bg-[#181816] relative">
+              <div class="relative overflow-hidden">
+                <img
+                  src="https://commons.wikimedia.org/wiki/Special:FilePath/The_Calling_of_Saint_Matthew_by_Carvaggio.jpg?width=500"
+                  onerror="this.onerror=null;this.src='https://placehold.co/320x240/181816/FDE6A8?text=Chiaroscuro';"
+                  alt="Caravaggio, The Calling of Saint Matthew"
+                  loading="lazy"
+                  class="w-full h-full object-cover" />
+                <span class="absolute bottom-2 left-2 px-1.5 py-0.5 bg-charcoal/80 text-paper font-mono text-[8px] uppercase tracking-wider">1600 &middot; Light</span>
+              </div>
+              <div class="relative overflow-hidden border-l border-paper/35">
+                <img
+                  src="https://commons.wikimedia.org/wiki/Special:FilePath/Rendering_techniques_example,_path_tracing,_realistic,_Blender_Cycles.jpg?width=500"
+                  onerror="this.onerror=null;this.src='https://placehold.co/320x240/121722/60A5FA?text=3D+Ray-Tracing';"
+                  alt="Realistic 3D path-traced render"
+                  loading="lazy"
+                  class="w-full h-full object-cover" />
+                <span class="absolute bottom-2 right-2 px-1.5 py-0.5 bg-ultramarine/95 text-white font-mono text-[8px] uppercase tracking-wider">Today &middot; 3D</span>
+              </div>
+              <span class="absolute left-1/2 top-1/2 -translate-x-1/2 -translate-y-1/2 w-6 h-6 rounded-full bg-charcoal text-gold border border-gold/60 flex items-center justify-center font-mono text-[10px]">&rarr;</span>
+            </div>
+            <div class="p-5 space-y-2 flex-1">
+              <div class="font-mono text-[10px] uppercase tracking-[0.18em] text-ultramarine">Gaming, Film &amp; Photography</div>
+              <h3 class="font-serif text-xl font-semibold leading-snug">Chiaroscuro &rarr; Ray-Tracing &amp; Portrait Mode</h3>
+              <p class="text-xs opacity-75 leading-relaxed">
+                From 3D game engines and Hollywood noir to smartphone Portrait Mode, modern cameras still run on Renaissance geometry and Baroque spotlight physics.
+              </p>
+            </div>
+          </article>
+
+          <!-- Insight 03: Scrolls & Ink -> Social Feeds & Creative Flow -->
+          <article class="rounded-2xl overflow-hidden border border-ink/15 bg-paper/85 flex flex-col transition-colors duration-300" data-card-surface>
+            <div class="grid grid-cols-2 h-36 bg-[#181816] relative">
+              <div class="relative overflow-hidden">
+                <img
+                  src="https://commons.wikimedia.org/wiki/Special:FilePath/Dwelling_in_the_Fuchun_Mountains_(first_half).JPG?width=500"
+                  onerror="this.onerror=null;this.src='https://placehold.co/320x240/F2ECE0/171614?text=Handscroll';"
+                  alt="Huang Gongwang handscroll with red seals"
+                  loading="lazy"
+                  class="w-full h-full object-cover" />
+                <span class="absolute bottom-2 left-2 px-1.5 py-0.5 bg-charcoal/80 text-paper font-mono text-[8px] uppercase tracking-wider">1350 &middot; Scroll</span>
+              </div>
+              <div class="relative overflow-hidden border-l border-paper/35">
+                <img
+                  src="https://commons.wikimedia.org/wiki/Special:FilePath/Scrolling_on_phone.jpg?width=500"
+                  onerror="this.onerror=null;this.src='https://placehold.co/320x240/181816/94A3B8?text=Social+Scroll';"
+                  alt="Person scrolling a smartphone feed"
+                  loading="lazy"
+                  class="w-full h-full object-cover" />
+                <span class="absolute bottom-2 right-2 px-1.5 py-0.5 bg-seal/90 text-white font-mono text-[8px] uppercase tracking-wider">Today &middot; Feed</span>
+              </div>
+              <span class="absolute left-1/2 top-1/2 -translate-x-1/2 -translate-y-1/2 w-6 h-6 rounded-full bg-charcoal text-gold border border-gold/60 flex items-center justify-center font-mono text-[10px]">&rarr;</span>
+            </div>
+            <div class="p-5 space-y-2 flex-1">
+              <div class="font-mono text-[10px] uppercase tracking-[0.18em] text-seal">Social Culture &amp; Flow State</div>
+              <h3 class="font-serif text-xl font-semibold leading-snug">Handscrolls &rarr; Social Feeds &amp; No-Undo Flow</h3>
+              <p class="text-xs opacity-75 leading-relaxed">
+                Unfolding scrolls stamped with collector seals anticipated social feeds—while no-undo Xuan paper offers a cure for modern creative perfectionism.
+              </p>
+            </div>
+          </article>
+        </div>
+
+        <!-- Quiet Exhibition Contents Strip -->
+        <div class="pt-8 border-t border-current/10 space-y-5">
+          <div class="flex flex-wrap items-baseline justify-between gap-2">
+            <p class="font-mono text-[10px] uppercase tracking-[0.24em] opacity-60">Inside Every Edition &middot; 展厅内容一览 &middot; 展廳內容一覽</p>
+            <p class="font-mono text-[10px] uppercase tracking-[0.16em] opacity-50">7 Interactive Chapters &middot; 100% Browser-Native</p>
+          </div>
+
+          <div class="grid sm:grid-cols-2 lg:grid-cols-4 gap-6 text-xs sm:text-sm">
+            <div class="space-y-1 border-l border-ultramarine/45 pl-4">
+              <div class="font-mono text-[10px] uppercase tracking-wider text-ultramarine">01–02 &middot; Space &amp; Light</div>
+              <p class="opacity-80 leading-relaxed">Morph linear perspective into Song <em>San Yuan</em>, steer a Baroque spotlight, and test dry-to-wet ink brushwork.</p>
+            </div>
+            <div class="space-y-1 border-l border-seal/45 pl-4">
+              <div class="font-mono text-[10px] uppercase tracking-wider text-seal">03–04 &middot; Medium &amp; Scrolls</div>
+              <p class="opacity-80 leading-relaxed">Draw on no-undo Xuan paper vs. layered oil canvas, and inspect real masterpieces with X-Ray overlays.</p>
+            </div>
+            <div class="space-y-1 border-l border-ultramarine/45 pl-4">
+              <div class="font-mono text-[10px] uppercase tracking-wider text-ultramarine">05 &middot; Everyday Culture</div>
+              <p class="opacity-80 leading-relaxed">Trace East &times; West visual DNA across 3D games, minimalist UI, cinema noir, anime, and phone photography.</p>
+            </div>
+            <div class="space-y-1 border-l border-seal/45 pl-4">
+              <div class="font-mono text-[10px] uppercase tracking-wider text-seal">06–07 &middot; Scanner &amp; Quiz</div>
+              <p class="opacity-80 leading-relaxed">Analyze your own photos privately in-browser on the East–West spectrum and take the 4-question instinct quiz.</p>
+            </div>
+          </div>
+        </div>
+      </div>
+
+    </section>
+  </main>
+
+  <!-- =========================================================
+       FOOTER
+       ========================================================= -->
+  <footer class="py-8 bg-[#0D0E10] text-paper/65 border-t border-white/10">
+    <div class="max-w-6xl mx-auto px-5 sm:px-10 flex flex-col sm:flex-row items-center justify-between gap-3 text-center sm:text-left">
+      <p class="font-serif text-lg text-paper">Two Ways of Seeing &middot; 两种观看之道 &middot; 兩種觀看之道</p>
+      <p class="font-mono text-[10px] uppercase tracking-[0.2em] text-paper/45">
+        English &middot; 简体中文 &middot; 繁體中文
+      </p>
+    </div>
+  </footer>
+
+  <script>
+    (function () {
+      'use strict';
+      const toggleBtn = document.getElementById('themeToggleBtn');
+      const cards = document.querySelectorAll('[data-card-surface]');
+
+      function applyTheme(isDark) {
+        document.body.classList.toggle('gallery-dark', isDark);
+        if (toggleBtn) {
+          toggleBtn.setAttribute('aria-pressed', String(isDark));
+          toggleBtn.textContent = isDark ? 'Paper Mode' : 'Gallery Mode';
+        }
+        cards.forEach(card => {
+          if (isDark) {
+            card.classList.remove('bg-paper/85', 'border-ink/15');
+            card.classList.add('bg-[#16181D]/90', 'border-white/15');
+          } else {
+            card.classList.remove('bg-[#16181D]/90', 'border-white/15');
+            card.classList.add('bg-paper/85', 'border-ink/15');
+          }
+        });
+      }
+
+      if (toggleBtn) {
+        toggleBtn.addEventListener('click', () => {
+          applyTheme(!document.body.classList.contains('gallery-dark'));
+        });
+      }
+    })();
+  </script>
+</body>
+</html>

@@ -1,0 +1,2965 @@
+<!DOCTYPE html>
+<html lang="zh-CN" class="scroll-smooth">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>两种观看之道 — 中西绘画视觉导览</title>
+  <!-- Tailwind CSS -->
+  <script src="https://cdn.tailwindcss.com"></script>
+  <!-- 简体中文编辑级排版字体：思源宋体 (Noto Serif SC)、思源黑体 (Noto Sans SC)、JetBrains Mono -->
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,500;0,600;1,400&family=JetBrains+Mono:wght@400;500&family=Noto+Sans+SC:wght@300;400;500;600&family=Noto+Serif+SC:wght@400;500;600;700&display=swap" rel="stylesheet" />
+
+  <script>
+    tailwind.config = {
+      theme: {
+        extend: {
+          fontFamily: {
+            sans: ['"Noto Sans SC"', 'system-ui', '-apple-system', 'sans-serif'],
+            serif: ['"Noto Serif SC"', '"Cormorant Garamond"', 'Georgia', 'serif'],
+            mono: ['"JetBrains Mono"', '"Noto Sans SC"', 'monospace'],
+            sc: ['"Noto Serif SC"', 'serif'],
+          },
+          colors: {
+            paper: '#F5F1E8',
+            mist: '#EAE4D7',
+            charcoal: '#121316',
+            ink: '#171614',
+            seal: '#B83827',
+            ultramarine: '#22427C',
+            ochre: '#C8963E',
+          }
+        }
+      }
+    };
+  </script>
+
+  <style>
+    body {
+      background-color: #F5F1E8;
+      color: #171614;
+      font-family: 'Noto Sans SC', system-ui, -apple-system, sans-serif;
+    }
+
+    /* 柔和的宣纸肌理光感 */
+    .paper-surface {
+      background-color: #F5F1E8;
+      background-image:
+        radial-gradient(circle at 18% 12%, rgba(255, 255, 255, 0.45), transparent 55%),
+        radial-gradient(circle at 82% 68%, rgba(212, 200, 178, 0.24), transparent 55%);
+    }
+
+    /* 宣纸与暗色展厅之间的水墨晕染过渡 */
+    .wash-to-dark {
+      background: linear-gradient(180deg, #F5F1E8 0%, #DFD8C8 26%, #2A2C30 68%, #121316 100%);
+    }
+    .wash-to-light {
+      background: linear-gradient(180deg, #121316 0%, #2B2D31 32%, #DED7C8 74%, #F5F1E8 100%);
+    }
+
+    /* 方块字 "SEE" 印记悬停变色 */
+    .see-mark .rev-s {
+      transition: fill 0.35s ease;
+    }
+    .see-mark-trigger:hover .see-mark .rev-s {
+      fill: #C83E2B;
+    }
+
+    /* 带有实时进度填色的触感滑块 */
+    input[type="range"] {
+      -webkit-appearance: none;
+      appearance: none;
+      background: transparent;
+      cursor: pointer;
+      height: 26px;
+      --fill: 0%;
+    }
+    input[type="range"]::-webkit-slider-runnable-track {
+      height: 6px;
+      background: linear-gradient(
+        to right,
+        #B83827 0%,
+        #B83827 var(--fill),
+        rgba(23, 22, 20, 0.22) var(--fill),
+        rgba(23, 22, 20, 0.22) 100%
+      );
+      border-radius: 9999px;
+    }
+    input[type="range"]::-moz-range-track {
+      height: 6px;
+      background: rgba(23, 22, 20, 0.22);
+      border-radius: 9999px;
+    }
+    input[type="range"]::-moz-range-progress {
+      height: 6px;
+      background: #B83827;
+      border-radius: 9999px;
+    }
+    input[type="range"]::-webkit-slider-thumb {
+      -webkit-appearance: none;
+      appearance: none;
+      width: 22px;
+      height: 22px;
+      border-radius: 9999px;
+      background: #B83827;
+      border: 3px solid #F5F1E8;
+      box-shadow: 0 2px 8px rgba(23, 22, 20, 0.35), 0 0 0 1px rgba(184, 56, 39, 0.45);
+      margin-top: -8px;
+      transition: transform 0.16s ease, box-shadow 0.16s ease;
+    }
+    input[type="range"]::-moz-range-thumb {
+      width: 22px;
+      height: 22px;
+      border-radius: 9999px;
+      background: #B83827;
+      border: 3px solid #F5F1E8;
+      box-shadow: 0 2px 8px rgba(23, 22, 20, 0.35), 0 0 0 1px rgba(184, 56, 39, 0.45);
+    }
+    input[type="range"]::-webkit-slider-thumb:hover {
+      transform: scale(1.16);
+      box-shadow: 0 3px 12px rgba(184, 56, 39, 0.5), 0 0 0 3px rgba(184, 56, 39, 0.18);
+    }
+
+    /* 暗色展厅滑块变体（暖金色填色） */
+    .dark-slider::-webkit-slider-runnable-track {
+      background: linear-gradient(
+        to right,
+        #FDE6A8 0%,
+        #FDE6A8 var(--fill),
+        rgba(255, 255, 255, 0.24) var(--fill),
+        rgba(255, 255, 255, 0.24) 100%
+      );
+    }
+    .dark-slider::-moz-range-track {
+      background: rgba(255, 255, 255, 0.24);
+    }
+    .dark-slider::-moz-range-progress {
+      background: #FDE6A8;
+    }
+    .dark-slider::-webkit-slider-thumb {
+      background: #FDE6A8;
+      border: 3px solid #121316;
+      box-shadow: 0 2px 10px rgba(0, 0, 0, 0.6), 0 0 0 1px rgba(253, 230, 168, 0.75);
+    }
+    .dark-slider::-moz-range-thumb {
+      background: #FDE6A8;
+      border: 3px solid #121316;
+      box-shadow: 0 2px 10px rgba(0, 0, 0, 0.6), 0 0 0 1px rgba(253, 230, 168, 0.75);
+    }
+    .dark-slider::-webkit-slider-thumb:hover {
+      transform: scale(1.16);
+      box-shadow: 0 3px 14px rgba(253, 230, 168, 0.45), 0 0 0 3px rgba(253, 230, 168, 0.22);
+    }
+
+    /* 滑块控制坞，确保交互控件清晰可辨 */
+    .slider-dock {
+      background: rgba(23, 22, 20, 0.045);
+      border-left: 3px solid #B83827;
+      padding: 12px 16px;
+    }
+    .slider-dock-dark {
+      background: rgba(255, 255, 255, 0.06);
+      border-left: 3px solid #FDE6A8;
+      padding: 12px 16px;
+    }
+
+    /* 全宽主视觉拉幕舞台 */
+    .hero-curtain-stage {
+      user-select: none;
+      touch-action: pan-y;
+    }
+    .curtain-handle {
+      box-shadow: 0 0 0 1px rgba(255, 255, 255, 0.35), 0 12px 28px rgba(0, 0, 0, 0.65);
+    }
+
+    /* 响应式画布容器 */
+    .canvas-box {
+      position: relative;
+      width: 100%;
+      overflow: hidden;
+      touch-action: none;
+    }
+
+    /* SVG 热点脉冲光环 */
+    @keyframes pulseRing {
+      0% { transform: scale(0.92); opacity: 0.85; }
+      70% { transform: scale(1.65); opacity: 0; }
+      100% { transform: scale(1.65); opacity: 0; }
+    }
+    .hotspot-ring {
+      animation: pulseRing 2.3s infinite cubic-bezier(0.4, 0, 0.6, 1);
+      transform-origin: center;
+    }
+    .scroll-hotspot:focus {
+      outline: none;
+    }
+    .scroll-hotspot.is-active .hotspot-core {
+      stroke: #FDE6A8;
+      stroke-width: 3;
+    }
+
+    /* 简约下划线导航链接 */
+    .nav-link {
+      position: relative;
+      padding-bottom: 2px;
+    }
+    .nav-link::after {
+      content: '';
+      position: absolute;
+      left: 0;
+      bottom: -2px;
+      width: 0;
+      height: 1px;
+      background-color: #FDE6A8;
+      transition: width 0.25s ease;
+    }
+    .nav-link:hover::after {
+      width: 100%;
+    }
+
+    /* 文内学术角标链接与目标高亮 */
+    .cite-link {
+      font-family: 'JetBrains Mono', monospace;
+      font-size: 0.72em;
+      vertical-align: super;
+      color: #B83827;
+      padding: 0 2px;
+      text-decoration: none;
+      transition: color 0.2s ease, background-color 0.2s ease;
+    }
+    .cite-link:hover {
+      color: #F5F1E8;
+      background-color: #B83827;
+    }
+    .ref-item {
+      scroll-margin-top: 96px;
+      padding: 6px 8px;
+      margin: -6px -8px;
+      transition: background-color 0.4s ease;
+    }
+    .ref-item:target {
+      background-color: rgba(184, 56, 39, 0.11);
+      border-left: 2px solid #B83827;
+      padding-left: 10px;
+    }
+  </style>
+</head>
+
+<body class="paper-surface text-ink font-sans antialiased selection:bg-seal selection:text-white">
+
+  <!-- =========================================================
+       顶部粘性半透明展厅导航栏
+       ========================================================= -->
+  <header class="sticky top-0 z-50 bg-[#0D0E10]/95 backdrop-blur-md text-paper border-b border-white/15">
+    <div class="max-w-7xl mx-auto px-5 sm:px-10 h-16 flex items-center justify-between gap-4">
+      <!-- 方块字 "SEE" 印记标志 -->
+      <a href="#top" class="see-mark-trigger flex items-center gap-3.5 focus:outline-none" title="细看印记：反向 S + E + E 组成方块字 SEE">
+        <svg viewBox="0 0 64 64" class="see-mark w-9 h-9 text-paper shrink-0" role="img" aria-label="书法方块字 SEE 印记">
+          <!-- 左侧偏旁：无钩反向 S（远看似“弓”，近看为反向 S） -->
+          <path class="rev-s" fill="currentColor" d="M10.5 13.0 C15.8 12.2, 22.8 11.0, 27.6 10.2 C29.6 9.9, 30.6 11.6, 30.1 13.6 L28.6 28.4 C28.4 30.2, 27.2 31.0, 25.4 31.2 L15.4 32.2 L14.6 50.4 L27.4 49.0 C29.4 48.8, 30.0 51.6, 28.0 52.4 C22.8 53.6, 16.4 54.4, 11.4 54.8 C9.8 54.9, 9.4 53.5, 9.6 51.6 L10.6 30.4 C10.8 28.6, 12.0 27.8, 13.8 27.6 L24.4 26.6 L25.6 14.4 C21.2 15.1, 15.6 15.9, 11.0 16.4 C9.0 16.6, 8.6 13.3, 10.5 13.0 Z" />
+          <!-- 右上：楷书结构 E -->
+          <path fill="currentColor" d="M35.2 12.8 C40.5 12.2, 48.2 10.8, 54.4 9.6 C56.2 9.3, 57.2 11.6, 55.4 12.6 C50.4 14.0, 42.6 14.9, 38.8 15.3 L38.5 20.1 C42.4 19.6, 47.0 18.9, 51.0 18.2 C52.6 17.9, 53.4 20.1, 51.6 20.9 C47.6 21.8, 42.6 22.4, 38.4 22.8 L38.1 27.4 C43.2 27.0, 49.4 26.1, 54.8 25.0 C56.6 24.7, 57.6 27.2, 55.6 28.0 C49.4 29.4, 41.6 30.3, 35.6 30.6 C34.0 30.7, 33.6 29.3, 33.8 27.6 L34.6 15.0 C34.7 13.7, 34.0 12.9, 35.2 12.8 Z" />
+          <!-- 右下：稳重楷书 E -->
+          <path fill="currentColor" d="M34.4 36.6 C40.2 36.0, 48.6 34.6, 55.6 33.2 C57.4 32.8, 58.6 35.3, 56.6 36.2 C51.2 37.6, 42.6 38.6, 38.4 39.0 L38.0 44.2 C42.4 43.7, 47.8 42.9, 52.2 42.1 C53.8 41.8, 54.6 44.1, 52.8 44.8 C48.4 45.7, 42.4 46.4, 37.9 46.8 L37.6 52.0 C43.6 51.6, 50.8 50.6, 57.2 49.4 C59.2 49.0, 60.2 52.0, 58.0 52.8 C51.0 54.4, 41.8 55.3, 34.8 55.6 C33.0 55.7, 32.8 54.2, 33.0 52.4 L33.8 38.8 C33.9 37.6, 33.2 36.7, 34.4 36.6 Z" />
+          <!-- 朱砂印点 -->
+          <circle cx="57.2" cy="57.6" r="2.4" fill="#C83E2B" />
+        </svg>
+        <div class="leading-tight">
+          <span class="font-serif text-xl sm:text-2xl font-semibold tracking-wide text-paper block">两种观看之道</span>
+          <span class="font-mono text-[10px] tracking-[0.18em] text-paper/50 hidden sm:block">中西绘画视觉导览</span>
+        </div>
+      </a>
+
+      <!-- 导航链接 -->
+      <nav class="hidden lg:flex items-center gap-6 text-xs tracking-[0.12em] text-paper/75">
+        <a href="#perspective" class="nav-link hover:text-paper transition">空间透视</a>
+        <a href="#light" class="nav-link hover:text-paper transition">光影笔墨</a>
+        <a href="#materials" class="nav-link hover:text-paper transition">媒材心境</a>
+        <a href="#culture" class="nav-link hover:text-paper transition">文化格局</a>
+        <a href="#modern" class="nav-link hover:text-paper transition">现代生活</a>
+        <a href="#analyzer" class="nav-link hover:text-paper transition">作品分析</a>
+        <a href="#quiz" class="nav-link hover:text-paper transition">直觉测试</a>
+        <a href="#sources" class="nav-link hover:text-paper transition">文献来源</a>
+      </nav>
+
+      <!-- 移动端菜单按钮 -->
+      <button id="mobileMenuBtn" type="button" aria-label="展开导航菜单" class="lg:hidden px-3 py-1.5 border border-paper/25 text-xs tracking-widest text-paper/85 hover:text-paper transition">
+        菜单
+      </button>
+    </div>
+
+    <!-- 移动端下拉菜单 -->
+    <div id="mobileMenu" class="hidden lg:hidden border-t border-white/10 bg-[#0D0E10] px-6 py-4 space-y-2.5 text-xs tracking-widest">
+      <a href="#perspective" class="block py-1.5 text-paper/75 hover:text-[#FDE6A8]">01 &mdash; 空间与透视</a>
+      <a href="#light" class="block py-1.5 text-paper/75 hover:text-[#FDE6A8]">02 &mdash; 光影与笔墨</a>
+      <a href="#materials" class="block py-1.5 text-paper/75 hover:text-[#FDE6A8]">03 &mdash; 水墨与油画媒材</a>
+      <a href="#culture" class="block py-1.5 text-paper/75 hover:text-[#FDE6A8]">04 &mdash; 文化与画幅解剖</a>
+      <a href="#modern" class="block py-1.5 text-paper/75 hover:text-[#FDE6A8]">05 &mdash; 现代日常生活</a>
+      <a href="#analyzer" class="block py-1.5 text-paper/75 hover:text-[#FDE6A8]">06 &mdash; 分析你的作品</a>
+      <a href="#quiz" class="block py-1.5 text-paper/75 hover:text-[#FDE6A8]">07 &mdash; 视觉直觉测试</a>
+      <a href="#sources" class="block py-1.5 text-paper/75 hover:text-[#FDE6A8]">文献与数字典藏</a>
+    </div>
+  </header>
+
+  <!-- =========================================================
+       全宽轮播主视觉：可拖拽拉幕 X 光透视舞台
+       ========================================================= -->
+  <section id="top" class="relative w-full bg-[#0C0D0F] text-paper overflow-hidden">
+    <!-- 图版切换栏 -->
+    <div class="max-w-7xl mx-auto px-5 sm:px-10 py-3 flex flex-wrap items-center justify-between gap-3 border-b border-white/10">
+      <div class="text-[11px] tracking-[0.16em] text-paper/55">
+        宋清中国 &nbsp;&middot;&nbsp; 文艺复兴至巴洛克欧洲
+      </div>
+      <div class="flex items-center gap-2 text-[11px]">
+        <button type="button" data-hero-idx="0" class="hero-dot px-2.5 py-1 border border-white/35 text-white bg-white/10 transition">01 空间</button>
+        <button type="button" data-hero-idx="1" class="hero-dot px-2.5 py-1 border border-white/15 text-white/55 hover:text-white transition">02 光影</button>
+        <button type="button" data-hero-idx="2" class="hero-dot px-2.5 py-1 border border-white/15 text-white/55 hover:text-white transition">03 留白</button>
+        <button id="heroPauseBtn" type="button" class="ml-1 px-3 py-1 border border-[#FDE6A8]/45 text-[#FDE6A8] hover:bg-[#FDE6A8] hover:text-ink transition">
+          &#10074;&#10074; 暂停
+        </button>
+      </div>
+    </div>
+
+    <!-- 全宽可拖拽拉幕舞台 -->
+    <div id="heroStage" class="hero-curtain-stage relative w-full h-[70vh] min-h-[450px] max-h-[680px] cursor-ew-resize overflow-hidden">
+      <!-- 表层：传世名画原作 -->
+      <div class="absolute inset-0 grid grid-cols-2">
+        <div class="relative overflow-hidden bg-[#161513]">
+          <img id="heroLeftImg" src="" alt="" class="w-full h-full object-cover object-center transition-opacity duration-500" />
+          <div class="absolute inset-0 bg-gradient-to-t from-black/85 via-black/20 to-black/35"></div>
+        </div>
+        <div class="relative overflow-hidden bg-[#1D1B18] border-l border-white/20">
+          <img id="heroRightImg" src="" alt="" class="w-full h-full object-cover object-center transition-opacity duration-500" />
+          <div class="absolute inset-0 bg-gradient-to-t from-black/85 via-black/20 to-black/35"></div>
+        </div>
+      </div>
+
+      <!-- 底层：极简建筑透视 X 光层 -->
+      <div id="heroRevealLayer" class="absolute inset-0 pointer-events-none" style="clip-path: inset(0 58% 0 0);">
+        <div class="absolute inset-0 bg-[#0A101D]/60 backdrop-blur-[1px]"></div>
+        <svg id="heroRevealSvg" viewBox="0 0 1200 560" preserveAspectRatio="none" class="absolute inset-0 w-full h-full"></svg>
+      </div>
+
+      <!-- 垂直可拖拽拉幕分割线 -->
+      <div id="heroDivider" class="absolute top-0 bottom-0 w-[1.5px] bg-[#FDE6A8]/90 pointer-events-none z-20" style="left: 42%;">
+        <div class="curtain-handle absolute top-1/2 -translate-y-1/2 -translate-x-1/2 w-11 h-11 rounded-full bg-[#0C0D0F]/95 border border-[#FDE6A8] text-[#FDE6A8] flex items-center justify-center text-sm font-mono">
+          &harr;
+        </div>
+        <div class="absolute top-6 -translate-x-1/2 whitespace-nowrap px-3 py-1 bg-[#0C0D0F]/85 border border-[#FDE6A8]/40 text-[#FDE6A8] text-[11px] tracking-[0.16em]">
+          左右拖动揭开结构
+        </div>
+      </div>
+
+      <!-- 极简诗意主标题与引导按钮 -->
+      <div class="pointer-events-none absolute inset-x-0 bottom-0 z-10 max-w-7xl mx-auto px-5 sm:px-10 pb-9 flex flex-col md:flex-row md:items-end justify-between gap-6">
+        <div class="max-w-2xl space-y-2.5">
+          <div id="heroEyebrow" class="text-[11px] tracking-[0.2em] text-[#FDE6A8]"></div>
+          <h1 id="heroHeadline" class="font-serif text-3xl sm:text-5xl lg:text-[3.5rem] font-semibold text-white leading-[1.15] tracking-tight drop-shadow"></h1>
+          <p id="heroWhisper" class="text-xs sm:text-sm text-white/85 max-w-xl leading-relaxed font-light"></p>
+        </div>
+
+        <div class="pointer-events-auto flex flex-wrap items-center gap-4 shrink-0">
+          <span id="heroCaptionPair" class="hidden xl:inline text-[11px] tracking-wider text-white/60"></span>
+          <a href="#perspective" class="px-5 py-2.5 bg-paper text-ink hover:bg-[#FDE6A8] text-xs tracking-[0.14em] font-medium transition">
+            展开画卷 &darr;
+          </a>
+          <a href="#analyzer" class="px-5 py-2.5 border border-white/35 text-paper hover:border-paper hover:bg-white/10 text-xs tracking-[0.14em] transition">
+            分析你的画作
+          </a>
+        </div>
+      </div>
+
+      <!-- 底部自动轮播细进度条 -->
+      <div class="absolute bottom-0 inset-x-0 h-[2px] bg-white/10 z-20">
+        <div id="heroProgressBar" class="h-full bg-seal transition-all duration-100" style="width: 0%;"></div>
+      </div>
+    </div>
+  </section>
+
+  <!-- =========================================================
+       序章：核心问题与中西美学分野
+       ========================================================= -->
+  <section id="prologue" class="py-16 sm:py-24">
+    <div class="max-w-6xl mx-auto px-5 sm:px-10 space-y-12">
+
+      <!-- 启发之问与核心论点 -->
+      <div class="grid lg:grid-cols-12 gap-10 items-start">
+        <div class="lg:col-span-5 space-y-3">
+          <p class="text-[11px] tracking-[0.2em] text-seal">序章 &mdash; 核心追问</p>
+          <h2 class="font-serif text-3xl sm:text-4xl lg:text-[2.65rem] font-semibold leading-[1.22] text-ink">
+            为什么同一时期的中国画与西方画，看起来如此截然不同？
+          </h2>
+          <p class="text-[11px] tracking-[0.1em] text-ink/55 pt-2">
+            点击文中角标 <span class="text-seal font-mono">[1–8]</span> 即可跳转至对应原始典籍与学术文献
+          </p>
+        </div>
+
+        <div class="lg:col-span-7 space-y-5 pt-1">
+          <p class="font-serif text-xl sm:text-2xl leading-[1.7] text-ink/95">
+            传统中国画与西方画之所以面貌迥异，源于两者截然相反的哲学追求：
+            <strong class="font-semibold text-ultramarine">西方绘画力求再现人眼所见的物理世界</strong><a href="#ref-alberti" class="cite-link" title="阿尔贝蒂《论绘画》(1435)">[1]</a><a href="#ref-gombrich" class="cite-link" title="贡布里希《艺术与错觉》">[8]</a>，
+            而<strong class="font-semibold text-seal">中国绘画则重在抒发自然万物的内在生机与画家的心境</strong><a href="#ref-xiehe" class="cite-link" title="谢赫《古画品录》(约公元550年)">[2]</a><a href="#ref-sushi" class="cite-link" title="苏轼画论题跋 (约1080年代)">[4]</a>。
+          </p>
+          <p class="text-sm sm:text-base text-ink/80 leading-[1.85]">
+            自宋代至清代（大体对应欧洲中世纪至十八世纪），这一根本分野塑造了绘画中的每一项技术抉择——从空间如何构筑<a href="#ref-guoxi" class="cite-link" title="郭熙《林泉高致》(约1072年)">[3]</a>，直到画家手中握持的画笔与颜料<a href="#ref-sullivan" class="cite-link" title="苏立文《东西方艺术的交会》">[5]</a><a href="#ref-fong" class="cite-link" title="方闻《心印》">[6]</a>。
+          </p>
+        </div>
+      </div>
+
+      <!-- 两条美学脉络概览 -->
+      <div class="grid sm:grid-cols-2 gap-8 pt-8 border-t border-ink/12">
+        <div class="space-y-2.5 border-l-2 border-ultramarine/45 pl-5">
+          <div class="text-xs tracking-[0.14em] text-ultramarine font-medium">西方传统 &middot; 光学的窗口</div>
+          <p class="text-sm text-ink/80 leading-[1.8]">
+            自意大利文艺复兴起，欧洲画家将画布视作一扇透明的玻璃窗<a href="#ref-alberti" class="cite-link" title="阿尔贝蒂《论绘画》(1435)">[1]</a>——借由数学几何透视、定向光影与层层油彩罩染，凝固住时间中精确的一瞬。
+          </p>
+        </div>
+        <div class="space-y-2.5 border-l-2 border-seal/45 pl-5">
+          <div class="text-xs tracking-[0.14em] text-seal font-medium">中国传统 &middot; 流动的卧游</div>
+          <p class="text-sm text-ink/80 leading-[1.8]">
+            自宋至清，中国画家将画卷视作一条穿越时空的路径<a href="#ref-guoxi" class="cite-link" title="郭熙《林泉高致》(约1072年)">[3]</a>——以游动的视点、写意的笔墨与空灵的留白，捕捉天地万物生生不息的“气韵”<a href="#ref-xiehe" class="cite-link" title="谢赫《古画品录》(约公元550年)">[2]</a><a href="#ref-bush" class="cite-link" title="卜寿珊、施晓燕《中国早期画论》">[7]</a>。
+          </p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- =========================================================
+       第一章：空间与透视（流动的宣纸质感）
+       ========================================================= -->
+  <section id="perspective" class="py-12 sm:py-20">
+    <div class="max-w-6xl mx-auto px-5 sm:px-10 space-y-16">
+
+      <!-- 非对称编辑风章节头 -->
+      <div class="grid lg:grid-cols-12 gap-8 items-end">
+        <div class="lg:col-span-8 space-y-3">
+          <p class="text-[11px] tracking-[0.2em] text-ultramarine">01 &mdash; 空间与透视</p>
+          <h2 class="font-serif text-4xl sm:text-5xl lg:text-[3.4rem] font-semibold leading-[1.15] tracking-tight">
+            固定的机位。<br /><em class="not-italic font-normal text-seal">可游可居的长卷。</em>
+          </h2>
+        </div>
+        <p class="lg:col-span-4 text-sm text-ink/75 leading-[1.8] pb-1">
+          文艺复兴画家发明了<strong>焦点透视</strong>（如同架在三脚架上的相机）。宋代画家则创立了<strong>散点与三远透视</strong>（宛如一架无人机，在同一幅画中掠过山巅、停驻古寺、再穿行云雾）。
+        </p>
+      </div>
+
+      <!-- 交互透视实验室 -->
+      <div class="grid lg:grid-cols-12 gap-10 items-center">
+        <div class="lg:col-span-8 space-y-4">
+          <div class="flex flex-wrap items-center justify-between gap-3">
+            <span class="text-[11px] tracking-[0.14em] text-ink/55">交互实验 01 &mdash; 拖动滑块变形空间</span>
+            <div class="flex items-center gap-5 text-xs tracking-wider">
+              <button id="btnWestPersp" type="button" class="pb-1 border-b border-ultramarine text-ultramarine font-medium transition">西方焦点透视</button>
+              <button id="btnEastPersp" type="button" class="pb-1 border-b border-transparent text-ink/50 hover:text-ink transition">中国三远法</button>
+            </div>
+          </div>
+
+          <div class="canvas-box bg-[#E8E2D4] aspect-[16/10] shadow-sm">
+            <canvas id="perspectiveCanvas" class="w-full h-full block"></canvas>
+          </div>
+
+          <div class="slider-dock space-y-2">
+            <div class="flex items-center justify-between gap-2 text-[11px] tracking-wider">
+              <span class="text-seal font-semibold">&harr; 拖动变形空间</span>
+              <span class="px-2 py-0.5 bg-ink/10 text-ink/75">控制上方实验画布</span>
+            </div>
+            <div class="flex items-center gap-4">
+              <span class="text-[11px] text-ultramarine font-medium whitespace-nowrap">单点透视窗</span>
+              <input id="perspMorphSlider" type="range" min="0" max="100" value="0" class="w-full" aria-label="在西方焦点透视与中国三远透视之间切换" />
+              <span class="text-[11px] text-seal font-medium whitespace-nowrap">三远山水卷</span>
+            </div>
+          </div>
+        </div>
+
+        <div class="lg:col-span-4 space-y-6 lg:pl-4">
+          <div id="perspInfoBox" class="space-y-4"></div>
+          <p class="text-xs text-ink/50 leading-relaxed pt-4 border-t border-ink/12">
+            提示：在画布上移动鼠标或手指，可实时调整西方灭点位置，或高亮探索中国山水的不同视域层级。
+          </p>
+        </div>
+      </div>
+
+      <!-- 郭熙“三远法”三栏解读 -->
+      <div class="grid md:grid-cols-3 gap-10 pt-6 border-t border-ink/12">
+        <div class="space-y-2">
+          <div class="flex items-baseline gap-3">
+            <span class="font-sc text-2xl font-semibold text-seal">高远</span>
+            <span class="font-mono text-[10px] uppercase tracking-[0.16em] text-ink/50">High Distance</span>
+          </div>
+          <h4 class="font-serif text-xl font-semibold">自山下而仰山巅</h4>
+          <p class="text-xs sm:text-sm text-ink/75 leading-[1.8]">
+            公元 1072 年，北宋大家<strong>郭熙</strong>提出：从山脚仰望巍峨峭壁，能营造出崇高与敬畏之感——宛如伫立在摩天大楼之下抬头仰望。
+          </p>
+        </div>
+
+        <div class="space-y-2">
+          <div class="flex items-baseline gap-3">
+            <span class="font-sc text-2xl font-semibold text-seal">深远</span>
+            <span class="font-mono text-[10px] uppercase tracking-[0.16em] text-ink/50">Deep Distance</span>
+          </div>
+          <h4 class="font-serif text-xl font-semibold">自山前而窥山后</h4>
+          <p class="text-xs sm:text-sm text-ink/75 leading-[1.8]">
+            透过前山的重重峦嶂，窥探藏匿其后的幽深谷地。未着墨的云雾<strong>留白</strong>隔开山脊，令空间显得深邃无尽。
+          </p>
+        </div>
+
+        <div class="space-y-2">
+          <div class="flex items-baseline gap-3">
+            <span class="font-sc text-2xl font-semibold text-seal">平远</span>
+            <span class="font-mono text-[10px] uppercase tracking-[0.16em] text-ink/50">Level Distance</span>
+          </div>
+          <h4 class="font-serif text-xl font-semibold">自近山而望远山</h4>
+          <p class="text-xs sm:text-sm text-ink/75 leading-[1.8]">
+            从近处山丘平视天际隐约的远峰，意境冲淡悠远。郭熙将这<em>三种视角</em>融于一轴，使观者的目光如同在时间中穿山越岭。
+          </p>
+        </div>
+      </div>
+
+      <!-- 传世名画图版 01：拉斐尔 vs 郭熙 -->
+      <div class="space-y-6 pt-6">
+        <div class="space-y-1">
+          <span class="text-[11px] tracking-[0.2em] text-ultramarine">图版 01 &mdash; 传世名画对读</span>
+          <h3 class="font-serif text-3xl sm:text-4xl font-semibold">透视笔墨之下的空间骨架</h3>
+        </div>
+
+        <!-- 共享 X 光透视滑块 -->
+        <div class="slider-dock space-y-2.5">
+          <div class="flex flex-wrap items-center justify-between gap-2 text-[11px] tracking-wider">
+            <div class="flex flex-wrap items-center gap-2.5">
+              <span class="px-2 py-0.5 bg-seal text-white font-semibold">&rlarr; 同步控制下方两幅名画</span>
+              <span class="text-ink/70">结构 X 光叠加层</span>
+            </div>
+            <span id="xrayLabel1" class="text-seal font-semibold">35% 部分透视</span>
+          </div>
+          <div class="flex items-center gap-4">
+            <span class="text-[11px] text-ink/60 whitespace-nowrap">纯粹原作</span>
+            <input type="range" min="0" max="100" value="35" data-xray-group="1" class="xray-slider w-full" aria-label="显示拉斐尔与郭熙画作上的空间结构线" />
+            <span class="text-[11px] text-seal font-medium whitespace-nowrap">完全透视</span>
+          </div>
+          <p id="xrayInsight1" class="text-xs sm:text-sm text-ink/80 leading-relaxed"></p>
+        </div>
+
+        <!-- 非对称 7/5 悬浮图版 -->
+        <div class="grid lg:grid-cols-12 gap-10 items-start">
+          <!-- 西方：拉斐尔（宽 7 栏） -->
+          <figure class="lg:col-span-7 group space-y-3.5">
+            <div class="relative aspect-[16/10] bg-[#DFD8C8] overflow-hidden cursor-zoom-in lightbox-trigger"
+                 data-title="《雅典学院》（1509–1511）— 拉斐尔"
+                 data-caption="藏于梵蒂冈宗座宫。画面中每一道建筑拱顶与地砖线条，都精确汇聚于柏拉图与亚里士多德之间的唯一数学灭点。">
+              <img
+                src="https://commons.wikimedia.org/wiki/Special:FilePath/%22The_School_of_Athens%22_by_Raffaello_Sanzio_da_Urbino.jpg?width=1000"
+                onerror="this.onerror=null;this.src='https://commons.wikimedia.org/wiki/Special:FilePath/The_School_of_Athens_by_Raphael.jpg?width=900';"
+                alt="拉斐尔《雅典学院》（1509–1511）"
+                loading="lazy"
+                class="w-full h-full object-cover object-center group-hover:scale-[1.02] transition duration-700" />
+              <svg viewBox="0 0 400 250" preserveAspectRatio="none" class="xray-overlay pointer-events-none absolute inset-0 w-full h-full transition-opacity duration-150" data-xray-group="1" style="opacity: 0.35">
+                <rect x="0" y="0" width="400" height="250" fill="#0E1729" opacity="0.28" />
+                <line x1="0" y1="135" x2="400" y2="135" stroke="#FDE6A8" stroke-width="1.4" stroke-dasharray="6 4" />
+                <g stroke="#FDE6A8" stroke-width="1.3" opacity="0.9">
+                  <line x1="200" y1="135" x2="0" y2="8" /><line x1="200" y1="135" x2="400" y2="8" />
+                  <line x1="200" y1="135" x2="0" y2="74" /><line x1="200" y1="135" x2="400" y2="74" />
+                  <line x1="200" y1="135" x2="0" y2="245" /><line x1="200" y1="135" x2="400" y2="245" />
+                  <line x1="200" y1="135" x2="95" y2="250" /><line x1="200" y1="135" x2="305" y2="250" />
+                </g>
+                <circle cx="200" cy="135" r="13" fill="none" stroke="#C83E2B" stroke-width="2.2" />
+                <circle cx="200" cy="135" r="4.5" fill="#C83E2B" stroke="#FFFFFF" stroke-width="1.2" />
+                <rect x="132" y="100" width="136" height="20" fill="#121316" opacity="0.9" />
+                <text x="200" y="114" text-anchor="middle" fill="#FDE6A8" font-size="10" font-family="Noto Sans SC, sans-serif">单一固定灭点</text>
+              </svg>
+              <span class="absolute bottom-3 right-3 px-2.5 py-1 bg-[#121316]/75 text-paper text-[10px] tracking-widest opacity-0 group-hover:opacity-100 transition">点击放大</span>
+            </div>
+            <figcaption class="space-y-1.5">
+              <div class="flex flex-wrap items-baseline justify-between gap-2">
+                <h4 class="font-serif text-2xl font-semibold">拉斐尔 &mdash; 《雅典学院》</h4>
+                <span class="font-mono text-[11px] text-ultramarine">1509–1511 &middot; 梵蒂冈</span>
+              </div>
+              <p class="text-xs sm:text-sm text-ink/75 leading-[1.8]">
+                所有筒形拱顶与地砖线都严密锁定在柏拉图与亚里士多德之间的唯一数学焦点上，将观者的视线锚定在一个固定站位。
+              </p>
+            </figcaption>
+          </figure>
+
+          <!-- 中国：郭熙（竖 5 栏） -->
+          <figure class="lg:col-span-5 group space-y-3.5">
+            <div class="relative aspect-[4/5] bg-[#DFD8C8] overflow-hidden cursor-zoom-in lightbox-trigger"
+                 data-title="《早春图》（1072）— 郭熙"
+                 data-caption="藏于台北故宫博物院。绢本设色。郭熙在竖幅中纵向叠置了高远、深远与平远三种视点，引领观者自画底小舟拾级而上，穿过云雾抵达主峰。">
+              <img
+                src="https://commons.wikimedia.org/wiki/Special:FilePath/Guo_Xi_Early_Spring.jpg?width=800"
+                onerror="this.onerror=null;this.src='https://placehold.co/640x800/30322E/F5F1E8?text=%E9%83%AD%E7%86%99%E3%80%8A%E6%97%A9%E6%98%A5%E5%9B%BE%E3%80%8B(1072)';"
+                alt="北宋 郭熙《早春图》（1072）"
+                loading="lazy"
+                class="w-full h-full object-cover group-hover:scale-[1.02] transition duration-700" />
+              <svg viewBox="0 0 320 400" preserveAspectRatio="none" class="xray-overlay pointer-events-none absolute inset-0 w-full h-full transition-opacity duration-150" data-xray-group="1" style="opacity: 0.35">
+                <line x1="24" y1="135" x2="296" y2="135" stroke="#B83827" stroke-width="1.2" stroke-dasharray="5 4" />
+                <line x1="24" y1="272" x2="296" y2="272" stroke="#B83827" stroke-width="1.2" stroke-dasharray="5 4" />
+                <path d="M148 372 C108 318, 224 282, 182 212 C136 150, 206 112, 168 48" fill="none" stroke="#B83827" stroke-width="2.8" stroke-linecap="round" stroke-dasharray="7 5" />
+                <polygon points="168,36 161,52 175,52" fill="#B83827" />
+                <rect x="176" y="34" width="124" height="20" fill="#B83827" opacity="0.92" />
+                <text x="238" y="48" text-anchor="middle" fill="#FFFFFF" font-size="9.5" font-family="Noto Sans SC, sans-serif">01 高远（仰视主峰）</text>
+                <rect x="16" y="188" width="132" height="20" fill="#121316" opacity="0.9" />
+                <text x="82" y="202" text-anchor="middle" fill="#F5F1E8" font-size="9.5" font-family="Noto Sans SC, sans-serif">02 深远（云雾层叠）</text>
+                <rect x="16" y="334" width="132" height="20" fill="#B83827" opacity="0.92" />
+                <text x="82" y="348" text-anchor="middle" fill="#FFFFFF" font-size="9.5" font-family="Noto Sans SC, sans-serif">03 平远（步入画境）</text>
+              </svg>
+              <span class="absolute bottom-3 right-3 px-2.5 py-1 bg-[#121316]/75 text-paper text-[10px] tracking-widest opacity-0 group-hover:opacity-100 transition">点击放大</span>
+            </div>
+            <figcaption class="space-y-1.5">
+              <div class="flex flex-wrap items-baseline justify-between gap-2">
+                <h4 class="font-serif text-2xl font-semibold">郭熙 &mdash; 《早春图》</h4>
+                <span class="font-mono text-[11px] text-seal">北宋 1072 &middot; 台北故宫</span>
+              </div>
+              <p class="text-xs sm:text-sm text-ink/75 leading-[1.8]">
+                从画底渔舟启程，绕过虬曲古松，探入雾气缭绕的深山古寺，再仰望如云头翻涌的主峰——多重视点共存于一轴之中。
+              </p>
+            </figcaption>
+          </figure>
+        </div>
+      </div>
+
+      <!-- 互鉴丝带：几何射线化作水墨一笔 -->
+      <div class="pt-10 pb-4 flex flex-col items-center text-center space-y-4">
+        <svg viewBox="0 0 600 44" class="w-full max-w-xl h-11 overflow-visible" aria-hidden="true">
+          <line x1="0" y1="22" x2="275" y2="22" stroke="#22427C" stroke-width="1" />
+          <line x1="160" y1="8" x2="275" y2="22" stroke="#22427C" stroke-width="0.7" opacity="0.45" />
+          <line x1="160" y1="36" x2="275" y2="22" stroke="#22427C" stroke-width="0.7" opacity="0.45" />
+          <circle cx="275" cy="22" r="3.5" fill="#B83827" />
+          <path d="M275 22 C335 22, 370 10, 440 18 C500 25, 545 20, 600 22" fill="none" stroke="#171614" stroke-width="3" stroke-linecap="round" opacity="0.72" />
+          <path d="M295 22 C355 24, 395 14, 465 21" fill="none" stroke="#171614" stroke-width="8" stroke-linecap="round" opacity="0.1" />
+        </svg>
+        <p class="font-serif text-lg sm:text-xl text-ink/75 max-w-2xl leading-relaxed">
+          “它们并非彼此隔绝的对手，而是两种相互交融的视觉语言——至今仍在悄然塑造着现代电影、极简设计与开放世界游戏。”
+        </p>
+      </div>
+    </div>
+  </section>
+
+  <!-- 水墨晕染过渡：宣纸 -> 暗色展厅 -->
+  <div class="wash-to-dark h-28 sm:h-40 w-full" aria-hidden="true"></div>
+
+  <!-- =========================================================
+       第二章：光影与笔墨（暗色展厅氛围）
+       ========================================================= -->
+  <section id="light" class="py-12 sm:py-20 bg-charcoal text-paper">
+    <div class="max-w-6xl mx-auto px-5 sm:px-10 space-y-16">
+
+      <!-- 暗色展厅章节头 -->
+      <div class="grid lg:grid-cols-12 gap-8 items-end">
+        <div class="lg:col-span-8 space-y-3">
+          <p class="text-[11px] tracking-[0.2em] text-[#FDE6A8]/85">02 &mdash; 光影与气韵</p>
+          <h2 class="font-serif text-4xl sm:text-5xl lg:text-[3.4rem] font-semibold leading-[1.15] text-white">
+            以聚光灯雕刻。<br /><em class="not-italic font-normal text-[#FDE6A8]">以一息笔墨写意。</em>
+          </h2>
+        </div>
+        <p class="lg:col-span-4 text-sm text-paper/75 leading-[1.8] pb-1">
+          西方画家如同电影灯光师，在黑暗中用强光雕刻出三维体积（<strong>明暗对照法 Chiaroscuro</strong>）。中国画家几乎不画投影，而是依靠干湿浓淡的<strong>书法笔触</strong>赋予万物骨力与呼吸。
+        </p>
+      </div>
+
+      <!-- 双交互模拟器 -->
+      <div class="grid lg:grid-cols-2 gap-12 items-start">
+        <!-- 西方明暗对照法模拟器 -->
+        <div class="space-y-4">
+          <div class="flex items-baseline justify-between gap-2">
+            <div>
+              <span class="text-[11px] tracking-[0.14em] text-[#FDE6A8]/80">西方明暗对照法（Chiaroscuro）</span>
+              <h3 class="font-serif text-2xl sm:text-3xl font-semibold text-white">拖动巴洛克聚光灯</h3>
+            </div>
+            <span id="lightAngleLabel" class="font-mono text-xs text-[#FDE6A8]">-35° 左侧光</span>
+          </div>
+
+          <div class="canvas-box bg-black aspect-[16/10]">
+            <canvas id="chiaroscuroCanvas" class="w-full h-full block"></canvas>
+          </div>
+
+          <div class="slider-dock-dark space-y-2">
+            <div class="flex items-center justify-between gap-2 text-[11px] tracking-wider">
+              <span class="text-[#FDE6A8] font-semibold">&harr; 调整光源角度</span>
+              <span class="px-2 py-0.5 bg-white/10 text-paper/80">仅控制此模拟器</span>
+            </div>
+            <div class="flex items-center gap-3 text-[11px] text-paper/75">
+              <span>左侧</span>
+              <input id="lightAngleSlider" type="range" min="-65" max="65" value="-35" class="dark-slider w-full" aria-label="调节西方聚光灯照射角度" />
+              <span>右侧</span>
+            </div>
+          </div>
+          <p class="text-xs sm:text-sm text-paper/75 leading-[1.8]">
+            观察<strong>投影</strong>如何随光源反方向摆动，而高光如何塑出球体的圆润质感——这正是现代摄影与三维计算机渲染背后的光学逻辑。
+          </p>
+        </div>
+
+        <!-- 中国骨法用笔模拟器 -->
+        <div class="space-y-4">
+          <div class="flex items-baseline justify-between gap-2">
+            <div>
+              <span class="text-[11px] tracking-[0.14em] text-seal">中国骨法用笔</span>
+              <h3 class="font-serif text-2xl sm:text-3xl font-semibold text-white">调节墨色干湿与节奏</h3>
+            </div>
+            <span id="inkStyleLabel" class="font-mono text-xs text-[#FDE6A8]">润笔中和</span>
+          </div>
+
+          <div class="canvas-box bg-[#EFECE3] aspect-[16/10]">
+            <canvas id="brushworkCanvas" class="w-full h-full block"></canvas>
+          </div>
+
+          <div class="slider-dock-dark space-y-2">
+            <div class="flex items-center justify-between gap-2 text-[11px] tracking-wider">
+              <span class="text-[#FDE6A8] font-semibold">&harr; 调节墨韵干湿</span>
+              <span class="px-2 py-0.5 bg-white/10 text-paper/80">仅控制此模拟器</span>
+            </div>
+            <div class="flex items-center gap-3 text-[11px] text-paper/75">
+              <span>枯笔</span>
+              <input id="inkStyleSlider" type="range" min="0" max="100" value="45" class="dark-slider w-full" aria-label="调节中国画墨色干湿" />
+              <span>泼墨</span>
+            </div>
+          </div>
+          <p class="text-xs sm:text-sm text-paper/75 leading-[1.8]">
+            书画同源，中国画最重<strong>“气韵生动”</strong>。枯笔飞白可写苍劲古石，湿墨渲染可化迷蒙云烟——无需任何一束物理聚光灯。
+          </p>
+        </div>
+      </div>
+
+      <!-- 传世名画图版 02：卡拉瓦乔 vs 梁楷 -->
+      <div class="space-y-6 pt-10 border-t border-white/15">
+        <div class="space-y-1">
+          <span class="text-[11px] tracking-[0.2em] text-[#FDE6A8]/80">图版 02 &mdash; 传世名画对读</span>
+          <h3 class="font-serif text-3xl sm:text-4xl font-semibold text-white">暗室聚光 vs. 减笔泼墨</h3>
+        </div>
+
+        <div class="slider-dock-dark space-y-2.5">
+          <div class="flex flex-wrap items-center justify-between gap-2 text-[11px] tracking-wider">
+            <div class="flex flex-wrap items-center gap-2.5">
+              <span class="px-2 py-0.5 bg-[#FDE6A8] text-ink font-semibold">&rlarr; 同步控制下方两幅名画</span>
+              <span class="text-paper/75">光影 / 笔势 X 光层</span>
+            </div>
+            <span id="xrayLabel2" class="text-[#FDE6A8] font-semibold">35% 部分透视</span>
+          </div>
+          <div class="flex items-center gap-4">
+            <span class="text-[11px] text-paper/60 whitespace-nowrap">纯粹原作</span>
+            <input type="range" min="0" max="100" value="35" data-xray-group="2" class="xray-slider dark-slider w-full" aria-label="显示卡拉瓦乔与梁楷画作的光影与笔势分析" />
+            <span class="text-[11px] text-[#FDE6A8] font-medium whitespace-nowrap">完全透视</span>
+          </div>
+          <p id="xrayInsight2" class="text-xs sm:text-sm text-paper/75 leading-relaxed"></p>
+        </div>
+
+        <div class="grid lg:grid-cols-12 gap-10 items-start">
+          <!-- 西方：卡拉瓦乔（7 栏） -->
+          <figure class="lg:col-span-7 group space-y-3.5">
+            <div class="relative aspect-[16/11] bg-black overflow-hidden cursor-zoom-in lightbox-trigger"
+                 data-title="《圣马太蒙召》（1599–1600）— 卡拉瓦乔"
+                 data-caption="藏于罗马圣王路易堂。布面油画。一道斜向光束划破漆黑室内，精准雕刻出人物神态、手势与戏剧张力。">
+              <img
+                src="https://commons.wikimedia.org/wiki/Special:FilePath/The_Calling_of_Saint_Matthew_by_Carvaggio.jpg?width=900"
+                onerror="this.onerror=null;this.src='https://placehold.co/800x600/181816/C8963E?text=%E5%8D%A1%E6%8B%89%E7%93%A6%E4%B9%94+(1600)';"
+                alt="卡拉瓦乔《圣马太蒙召》（1599–1600）"
+                loading="lazy"
+                class="w-full h-full object-cover group-hover:scale-[1.02] transition duration-700" />
+              <svg viewBox="0 0 400 275" preserveAspectRatio="none" class="xray-overlay pointer-events-none absolute inset-0 w-full h-full transition-opacity duration-150" data-xray-group="2" style="opacity: 0.35">
+                <defs>
+                  <linearGradient id="caravaggioBeam" x1="1" y1="0" x2="0" y2="1">
+                    <stop offset="0%" stop-color="#FDE6A8" stop-opacity="0.5" />
+                    <stop offset="100%" stop-color="#FDE6A8" stop-opacity="0.05" />
+                  </linearGradient>
+                </defs>
+                <polygon points="395,10 400,88 140,242 45,180" fill="url(#caravaggioBeam)" />
+                <line x1="388" y1="20" x2="88" y2="195" stroke="#FDE6A8" stroke-width="1.8" stroke-dasharray="6 4" />
+                <polygon points="82,200 97,196 90,186" fill="#FDE6A8" />
+                <circle cx="155" cy="168" r="22" fill="none" stroke="#FDE6A8" stroke-width="1.8" />
+                <rect x="226" y="26" width="154" height="20" fill="#FDE6A8" opacity="0.92" />
+                <text x="303" y="40" text-anchor="middle" fill="#121316" font-size="10" font-family="Noto Sans SC, sans-serif" font-weight="600">单一斜向聚光束</text>
+              </svg>
+              <span class="absolute bottom-3 right-3 px-2.5 py-1 bg-black/75 text-paper text-[10px] tracking-widest opacity-0 group-hover:opacity-100 transition">点击放大</span>
+            </div>
+            <figcaption class="space-y-1.5">
+              <div class="flex flex-wrap items-baseline justify-between gap-2">
+                <h4 class="font-serif text-2xl font-semibold text-white">卡拉瓦乔 &mdash; 《圣马太蒙召》</h4>
+                <span class="font-mono text-[11px] text-[#FDE6A8]/80">1599–1600 &middot; 罗马</span>
+              </div>
+              <p class="text-xs sm:text-sm text-paper/75 leading-[1.8]">
+                极致的暗色调主义（Tenebrism）：一束充满戏剧性的斜光劈开黑夜，宛如现代黑色电影般从阴影中雕琢出立体的面庞与丝绒衣袖。
+              </p>
+            </figcaption>
+          </figure>
+
+          <!-- 中国：梁楷（5 栏） -->
+          <figure class="lg:col-span-5 group space-y-3.5">
+            <div class="relative aspect-[4/5] bg-[#E5DEC9] overflow-hidden cursor-zoom-in lightbox-trigger"
+                 data-title="《泼墨仙人图》（约 1200 年）— 梁楷"
+                 data-caption="藏于台北故宫博物院。纸本水墨。梁楷仅凭寥寥十余笔豪放湿墨——且全无投影——便勾勒出仙人微醺蹒跚、逍遥自在的神采。">
+              <img
+                src="https://commons.wikimedia.org/wiki/Special:FilePath/Immortal_in_Splashed_Ink.jpg?width=800"
+                onerror="this.onerror=null;this.src='https://placehold.co/640x800/EFECE3/171614?text=%E6%A2%81%E6%A5%B7%E3%80%8A%E6%B3%BC%E5%A2%A8%E4%BB%99%E4%BA%BA%E5%9B%BE%E3%80%8B';"
+                alt="南宋 梁楷《泼墨仙人图》（约 1200 年）"
+                loading="lazy"
+                class="w-full h-full object-contain bg-[#E5DEC9] group-hover:scale-[1.02] transition duration-700" />
+              <svg viewBox="0 0 320 400" preserveAspectRatio="none" class="xray-overlay pointer-events-none absolute inset-0 w-full h-full transition-opacity duration-150" data-xray-group="2" style="opacity: 0.35">
+                <path d="M128 148 Q106 232 142 312" fill="none" stroke="#B83827" stroke-width="2.6" stroke-dasharray="6 4" />
+                <polygon points="145,322 135,308 148,306" fill="#B83827" />
+                <path d="M196 150 Q218 228 184 306" fill="none" stroke="#B83827" stroke-width="2.6" stroke-dasharray="6 4" />
+                <polygon points="181,316 178,302 191,305" fill="#B83827" />
+                <rect x="14" y="210" width="124" height="20" fill="#B83827" opacity="0.92" />
+                <text x="76" y="224" text-anchor="middle" fill="#FFFFFF" font-size="9.5" font-family="Noto Sans SC, sans-serif">一气呵成泼墨</text>
+                <rect x="14" y="346" width="124" height="20" fill="#121316" opacity="0.9" />
+                <text x="76" y="360" text-anchor="middle" fill="#F5F1E8" font-size="9.5" font-family="Noto Sans SC, sans-serif">全画无投影光影</text>
+              </svg>
+              <span class="absolute bottom-3 right-3 px-2.5 py-1 bg-black/75 text-paper text-[10px] tracking-widest opacity-0 group-hover:opacity-100 transition">点击放大</span>
+            </div>
+            <figcaption class="space-y-1.5">
+              <div class="flex flex-wrap items-baseline justify-between gap-2">
+                <h4 class="font-serif text-2xl font-semibold text-white">梁楷 &mdash; 《泼墨仙人图》</h4>
+                <span class="font-mono text-[11px] text-seal">南宋 约 1200 &middot; 台北故宫</span>
+              </div>
+              <p class="text-xs sm:text-sm text-paper/75 leading-[1.8]">
+                没有定向光源，也不拘泥解剖比例，唯有纯粹的墨韵节奏。十余笔挥洒之间，一位步履微醺、超然物外的仙人跃然纸上。
+              </p>
+            </figcaption>
+          </figure>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- 过渡：暗色展厅 -> 宣纸 -->
+  <div class="wash-to-light h-28 sm:h-40 w-full" aria-hidden="true"></div>
+
+  <!-- =========================================================
+       第三章：媒材与心境（双画板互动体验）
+       ========================================================= -->
+  <section id="materials" class="py-12 sm:py-20">
+    <div class="max-w-6xl mx-auto px-5 sm:px-10 space-y-14">
+
+      <div class="grid lg:grid-cols-12 gap-8 items-end">
+        <div class="lg:col-span-8 space-y-3">
+          <p class="text-[11px] tracking-[0.2em] text-ultramarine">03 &mdash; 媒材与心流</p>
+          <h2 class="font-serif text-4xl sm:text-5xl lg:text-[3.4rem] font-semibold leading-[1.15]">
+            油画的“撤销键”。<br /><em class="not-italic font-normal text-seal">水墨的一镜到底。</em>
+          </h2>
+        </div>
+        <p class="lg:col-span-4 text-sm text-ink/75 leading-[1.8] pb-1">
+          工具会悄然重塑创作者的思维。请在下方两块画布上亲手试画：生宣纸吸墨极快（<strong>落笔无悔</strong>，稍有迟疑便晕染开来）；而油画颜料覆盖力强，可以反复叠涂、随时撤销。
+        </p>
+      </div>
+
+      <div class="grid lg:grid-cols-2 gap-12 items-start">
+        <!-- 宣纸水墨画板 -->
+        <div class="space-y-4">
+          <div class="flex items-baseline justify-between gap-2">
+            <div>
+              <span class="text-[11px] tracking-[0.16em] text-seal">落笔无悔（无撤销键）</span>
+              <h3 class="font-serif text-2xl sm:text-3xl font-semibold">生宣纸与松烟墨</h3>
+            </div>
+            <button id="clearInkBtn" type="button" class="text-xs tracking-wider text-ink/60 hover:text-seal underline underline-offset-4 transition">
+              另换新纸
+            </button>
+          </div>
+
+          <div class="flex items-center gap-3 min-h-[24px]">
+            <span class="text-[11px] text-ink/50">墨料</span>
+            <span class="w-5 h-5 rounded-full bg-ink inline-block ring-2 ring-offset-2 ring-offset-paper ring-ink/40" aria-hidden="true"></span>
+            <span class="text-xs text-ink/55">松烟墨 &middot; 行笔快慢决定粗细与洇染</span>
+          </div>
+
+          <div class="canvas-box bg-[#EFE9DA] aspect-[4/3] shadow-inner">
+            <canvas id="inkDrawCanvas" class="w-full h-full block cursor-crosshair"></canvas>
+            <div id="inkHint" class="pointer-events-none absolute inset-0 flex items-center justify-center text-xs tracking-widest text-ink/45">
+              慢行晕墨 &middot; 疾行飞白
+            </div>
+          </div>
+
+          <p class="text-xs sm:text-sm text-ink/75 border-l-2 border-seal/50 pl-4 leading-[1.8]">
+            <strong>创作心境：</strong>果决而静观的心流。宛如即兴爵士独奏——你无法抹去上一个音符，只能顺势而为、与之呼应。
+          </p>
+        </div>
+
+        <!-- 油画布画板 -->
+        <div class="space-y-4">
+          <div class="flex flex-wrap items-baseline justify-between gap-2">
+            <div>
+              <span class="text-[11px] tracking-[0.16em] text-ultramarine">厚涂覆盖 &middot; 可反复修改</span>
+              <h3 class="font-serif text-2xl sm:text-3xl font-semibold">亚麻画布与油画颜料</h3>
+            </div>
+            <div class="flex items-center gap-4 text-xs tracking-wider">
+              <button id="undoOilBtn" type="button" class="text-ultramarine hover:text-ink font-medium underline underline-offset-4 transition">&larr; 撤销</button>
+              <button id="clearOilBtn" type="button" class="text-ink/55 hover:text-ink underline underline-offset-4 transition">清空</button>
+            </div>
+          </div>
+
+          <!-- 颜料色板 -->
+          <div class="flex items-center gap-3 min-h-[24px]">
+            <span class="text-[11px] text-ink/50">颜料</span>
+            <button type="button" data-oil-color="#22427C" class="oil-swatch w-5 h-5 rounded-full bg-[#22427C] ring-2 ring-offset-2 ring-offset-paper ring-ink transition" aria-label="群青"></button>
+            <button type="button" data-oil-color="#C8963E" class="oil-swatch w-5 h-5 rounded-full bg-[#C8963E] transition" aria-label="赭黄"></button>
+            <button type="button" data-oil-color="#9E2A2B" class="oil-swatch w-5 h-5 rounded-full bg-[#9E2A2B] transition" aria-label="威尼斯红"></button>
+            <button type="button" data-oil-color="#F7F4EC" class="oil-swatch w-5 h-5 rounded-full bg-[#F7F4EC] border border-ink/20 transition" aria-label="铅白"></button>
+            <button type="button" data-oil-color="#3B5249" class="oil-swatch w-5 h-5 rounded-full bg-[#3B5249] transition" aria-label="翠绿"></button>
+          </div>
+
+          <div class="canvas-box bg-[#27231F] aspect-[4/3] shadow-inner">
+            <canvas id="oilDrawCanvas" class="w-full h-full block cursor-crosshair"></canvas>
+            <div id="oilHint" class="pointer-events-none absolute inset-0 flex items-center justify-center text-xs tracking-widest text-paper/50">
+              层层厚涂 &middot; 可直接覆盖修改
+            </div>
+          </div>
+
+          <p class="text-xs sm:text-sm text-ink/75 border-l-2 border-ultramarine/50 pl-4 leading-[1.8]">
+            <strong>创作心境：</strong>层层推敲的工程思维。干燥缓慢的油彩让文艺复兴大师得以历经数月反复罩染、刮擦、精雕细琢出逼真的立体感。
+          </p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- =========================================================
+       第四章：文化目的与画幅解剖
+       ========================================================= -->
+  <section id="culture" class="py-16 sm:py-24">
+    <div class="max-w-6xl mx-auto px-5 sm:px-10 space-y-16">
+
+      <div class="grid lg:grid-cols-12 gap-8 items-end">
+        <div class="lg:col-span-8 space-y-3">
+          <p class="text-[11px] tracking-[0.2em] text-seal">04 &mdash; 文化与画幅格局</p>
+          <h2 class="font-serif text-4xl sm:text-5xl lg:text-[3.4rem] font-semibold leading-[1.15]">
+            庄严的委托祭坛。<br /><em class="not-italic font-normal text-ink/75">文人的雅集手记。</em>
+          </h2>
+        </div>
+        <p class="lg:col-span-4 text-sm text-ink/75 leading-[1.8] pb-1">
+          欧洲画家多受教会、王室与富商委托，创作供公共瞻仰的宏大画作；而中国<strong>文人画家</strong>则常与知己雅集，将诗词、书法与朱砂鉴藏印融于同一幅手卷之中。
+        </p>
+      </div>
+
+      <!-- 双画幅交互热点解剖 -->
+      <div class="space-y-8">
+        <div class="flex flex-wrap items-baseline justify-between gap-2">
+          <h3 class="font-serif text-2xl sm:text-3xl font-semibold">点击编号标记，对比两种画幅结构</h3>
+          <div class="flex items-center gap-4 text-xs tracking-wider">
+            <span class="text-ultramarine">西方画框：W1–W4</span>
+            <span class="text-ink/30">&middot;</span>
+            <span class="text-seal">中国手卷：C1–C4</span>
+          </div>
+        </div>
+
+        <div class="grid lg:grid-cols-2 gap-10">
+          <!-- 西方装框油画 -->
+          <div class="space-y-2.5">
+            <span class="text-xs tracking-[0.14em] text-ultramarine block">西方装框油画</span>
+            <svg viewBox="0 0 420 270" class="w-full h-auto bg-[#231F1B] shadow-sm" role="img" aria-label="西方装框油画结构交互图">
+              <rect x="6" y="6" width="408" height="258" fill="none" stroke="#C8963E" stroke-width="12" />
+              <rect x="14" y="14" width="392" height="242" fill="none" stroke="#8F6523" stroke-width="2" />
+              <defs>
+                <linearGradient id="westCanvasBg" x1="0" y1="0" x2="1" y2="1">
+                  <stop offset="0%" stop-color="#1E3557" /><stop offset="55%" stop-color="#486382" /><stop offset="100%" stop-color="#2B2118" />
+                </linearGradient>
+                <radialGradient id="westSpotlight" cx="35%" cy="28%" r="55%">
+                  <stop offset="0%" stop-color="#FDE6A8" stop-opacity="0.45" /><stop offset="100%" stop-color="#181816" stop-opacity="0" />
+                </radialGradient>
+              </defs>
+              <rect x="15" y="15" width="390" height="240" fill="url(#westCanvasBg)" />
+              <rect x="15" y="15" width="390" height="240" fill="url(#westSpotlight)" />
+              <path d="M55 255 L55 88 Q210 18 365 88 L365 255" fill="none" stroke="#B59F82" stroke-width="3" opacity="0.45" />
+              <rect x="15" y="195" width="390" height="60" fill="#2A2018" opacity="0.85" />
+              <g stroke="#C8963E" stroke-width="0.9" opacity="0.45">
+                <line x1="210" y1="145" x2="15" y2="225" /><line x1="210" y1="145" x2="95" y2="255" />
+                <line x1="210" y1="145" x2="325" y2="255" /><line x1="210" y1="145" x2="405" y2="225" />
+              </g>
+              <ellipse cx="210" cy="236" rx="48" ry="10" fill="#0B0907" opacity="0.7" />
+              <path d="M168 234 L182 142 Q210 132 238 142 L252 234 Z" fill="#8E2F26" />
+              <path d="M210 136 L238 142 L252 234 L210 234 Z" fill="#4E1612" opacity="0.65" />
+              <circle cx="210" cy="108" r="24" fill="#E8C7A0" />
+              <path d="M210 84 A24 24 0 0 1 210 132 Z" fill="#8C6746" opacity="0.55" />
+              <text x="336" y="244" font-family="Cormorant Garamond, serif" font-style="italic" font-size="12" fill="#FDE6A8" opacity="0.85">Fecit 1510</text>
+
+              <g class="scroll-hotspot cursor-pointer" data-spot="w_frame">
+                <circle cx="48" cy="24" r="15" fill="#22427C" opacity="0.35" class="hotspot-ring" />
+                <circle cx="48" cy="24" r="11.5" fill="#22427C" stroke="#F5F1E8" stroke-width="1.8" />
+                <text x="48" y="27.5" text-anchor="middle" fill="#F5F1E8" font-size="8.5" font-family="JetBrains Mono, monospace">W1</text>
+              </g>
+              <g class="scroll-hotspot cursor-pointer" data-spot="w_human">
+                <circle cx="210" cy="162" r="15" fill="#22427C" opacity="0.35" class="hotspot-ring" />
+                <circle cx="210" cy="162" r="11.5" fill="#22427C" stroke="#F5F1E8" stroke-width="1.8" />
+                <text x="210" y="165.5" text-anchor="middle" fill="#F5F1E8" font-size="8.5" font-family="JetBrains Mono, monospace">W2</text>
+              </g>
+              <g class="scroll-hotspot cursor-pointer" data-spot="w_full">
+                <circle cx="342" cy="76" r="15" fill="#22427C" opacity="0.35" class="hotspot-ring" />
+                <circle cx="342" cy="76" r="11.5" fill="#22427C" stroke="#F5F1E8" stroke-width="1.8" />
+                <text x="342" y="79.5" text-anchor="middle" fill="#F5F1E8" font-size="8.5" font-family="JetBrains Mono, monospace">W3</text>
+              </g>
+              <g class="scroll-hotspot cursor-pointer" data-spot="w_sign">
+                <circle cx="364" cy="232" r="15" fill="#22427C" opacity="0.35" class="hotspot-ring" />
+                <circle cx="364" cy="232" r="11.5" fill="#22427C" stroke="#F5F1E8" stroke-width="1.8" />
+                <text x="364" y="235.5" text-anchor="middle" fill="#F5F1E8" font-size="8.5" font-family="JetBrains Mono, monospace">W4</text>
+              </g>
+            </svg>
+          </div>
+
+          <!-- 中国绢本手卷 -->
+          <div class="space-y-2.5">
+            <span class="text-xs tracking-[0.14em] text-seal block">中国传统手卷</span>
+            <svg viewBox="0 0 420 270" class="w-full h-auto bg-[#EFE9DA] shadow-sm" role="img" aria-label="中国传统手卷结构交互图">
+              <rect x="0" y="0" width="24" height="270" fill="#D5C8B0" />
+              <rect x="396" y="0" width="24" height="270" fill="#D5C8B0" />
+              <line x1="24" y1="0" x2="24" y2="270" stroke="#B6A68C" stroke-width="1.5" />
+              <line x1="396" y1="0" x2="396" y2="270" stroke="#B6A68C" stroke-width="1.5" />
+              <path d="M135 235 Q185 80 235 140 Q278 65 328 175 L355 235 Z" fill="#2A2B28" opacity="0.82" />
+              <path d="M78 235 Q122 162 168 195 Q205 160 245 235 Z" fill="#181816" opacity="0.9" />
+              <ellipse cx="225" cy="195" rx="115" ry="20" fill="#EFE9DA" opacity="0.86" />
+              <path d="M98 228 Q122 212 146 228" fill="none" stroke="#181816" stroke-width="2.4" />
+              <circle cx="122" cy="210" r="3.5" fill="#181816" />
+              <line x1="122" y1="214" x2="122" y2="222" stroke="#181816" stroke-width="1.6" />
+              <g font-family="Noto Serif SC, serif" font-size="13" fill="#181816" opacity="0.85">
+                <text x="64" y="58">空</text><text x="64" y="78">山</text><text x="64" y="98">新</text><text x="64" y="118">雨</text><text x="64" y="138">后</text>
+                <text x="42" y="68">天</text><text x="42" y="88">气</text><text x="42" y="108">晚</text><text x="42" y="128">来</text><text x="42" y="148">秋</text>
+              </g>
+              <rect x="40" y="164" width="18" height="18" fill="#B83827" opacity="0.9" />
+              <text x="49" y="177" text-anchor="middle" font-family="Noto Serif SC, serif" font-size="10" fill="#F5F1E8">雅</text>
+              <rect x="358" y="48" width="22" height="22" fill="#B83827" opacity="0.85" />
+              <text x="369" y="63" text-anchor="middle" font-family="Noto Serif SC, serif" font-size="11" fill="#F5F1E8">鉴</text>
+              <rect x="360" y="78" width="18" height="18" fill="#B83827" opacity="0.8" />
+              <text x="369" y="91" text-anchor="middle" font-family="Noto Serif SC, serif" font-size="9.5" fill="#F5F1E8">赏</text>
+
+              <g class="scroll-hotspot cursor-pointer" data-spot="poem">
+                <circle cx="56" cy="102" r="15" fill="#B83827" opacity="0.25" class="hotspot-ring" />
+                <circle cx="56" cy="102" r="11.5" fill="#B83827" stroke="#F5F1E8" stroke-width="1.8" />
+                <text x="56" y="105.5" text-anchor="middle" fill="#F5F1E8" font-size="8.5" font-family="JetBrains Mono, monospace">C1</text>
+              </g>
+              <g class="scroll-hotspot cursor-pointer" data-spot="human">
+                <circle cx="122" cy="214" r="15" fill="#B83827" opacity="0.25" class="hotspot-ring" />
+                <circle cx="122" cy="214" r="11.5" fill="#B83827" stroke="#F5F1E8" stroke-width="1.8" />
+                <text x="122" y="217.5" text-anchor="middle" fill="#F5F1E8" font-size="8.5" font-family="JetBrains Mono, monospace">C2</text>
+              </g>
+              <g class="scroll-hotspot cursor-pointer" data-spot="liubai">
+                <circle cx="315" cy="96" r="15" fill="#B83827" opacity="0.25" class="hotspot-ring" />
+                <circle cx="315" cy="96" r="11.5" fill="#B83827" stroke="#F5F1E8" stroke-width="1.8" />
+                <text x="315" y="99.5" text-anchor="middle" fill="#F5F1E8" font-size="8.5" font-family="JetBrains Mono, monospace">C3</text>
+              </g>
+              <g class="scroll-hotspot cursor-pointer" data-spot="seals">
+                <circle cx="369" cy="68" r="15" fill="#B83827" opacity="0.25" class="hotspot-ring" />
+                <circle cx="369" cy="68" r="11.5" fill="#B83827" stroke="#F5F1E8" stroke-width="1.8" />
+                <text x="369" y="71.5" text-anchor="middle" fill="#F5F1E8" font-size="8.5" font-family="JetBrains Mono, monospace">C4</text>
+              </g>
+            </svg>
+          </div>
+        </div>
+
+        <!-- 展厅说明铭牌 -->
+        <div id="hotspotPanel" class="grid md:grid-cols-12 gap-6 items-start pt-6 border-t border-ink/15">
+          <div class="md:col-span-8 space-y-1.5">
+            <div class="text-[11px] tracking-[0.14em] text-seal">中国手卷 &middot; 标记 C1</div>
+            <h4 class="font-serif text-2xl sm:text-3xl font-semibold">诗书画“三绝” vs. 纯粹光学幻象</h4>
+            <p class="text-sm text-ink/80 leading-[1.8]">
+              若在《蒙娜丽莎》的天空上题一首诗，会被视作破坏原作；但在中国画中，<strong>诗歌、书法与绘画</strong>浑然一体，共同构成完整的审美体验。
+            </p>
+          </div>
+          <div class="md:col-span-4 border-l border-ink/20 pl-5 text-xs sm:text-sm text-ink/75 leading-[1.8]">
+            <span class="text-[11px] tracking-wider block text-ink/50 mb-1">现代回响</span>
+            在摄影作品或海报上配以极简排版与诗意文案——文字与图像彼此成全。
+          </div>
+        </div>
+      </div>
+
+      <!-- 传世名画图版 03：扬·凡·艾克 vs 马远 -->
+      <div class="space-y-6 pt-8 border-t border-ink/12">
+        <div class="space-y-1">
+          <span class="text-[11px] tracking-[0.2em] text-seal">图版 03 &mdash; 传世名画对读</span>
+          <h3 class="font-serif text-3xl sm:text-4xl font-semibold">油画毫厘写实 vs. 诗意留白</h3>
+        </div>
+
+        <div class="slider-dock space-y-2.5">
+          <div class="flex flex-wrap items-center justify-between gap-2 text-[11px] tracking-wider">
+            <div class="flex flex-wrap items-center gap-2.5">
+              <span class="px-2 py-0.5 bg-seal text-white font-semibold">&rlarr; 同步控制下方两幅名画</span>
+              <span class="text-ink/70">构图与比例 X 光层</span>
+            </div>
+            <span id="xrayLabel3" class="text-seal font-semibold">35% 部分透视</span>
+          </div>
+          <div class="flex items-center gap-4">
+            <span class="text-[11px] text-ink/60 whitespace-nowrap">纯粹原作</span>
+            <input type="range" min="0" max="100" value="35" data-xray-group="3" class="xray-slider w-full" aria-label="显示凡·艾克与马远画作的人物比例与留白分析" />
+            <span class="text-[11px] text-seal font-medium whitespace-nowrap">完全透视</span>
+          </div>
+          <p id="xrayInsight3" class="text-xs sm:text-sm text-ink/80 leading-relaxed"></p>
+        </div>
+
+        <div class="grid lg:grid-cols-12 gap-10 items-start">
+          <!-- 西方：扬·凡·艾克（5 栏竖图） -->
+          <figure class="lg:col-span-5 group space-y-3.5">
+            <div class="relative aspect-[4/5] bg-[#221F1C] overflow-hidden cursor-zoom-in lightbox-trigger"
+                 data-title="《阿尔诺芬尼夫妇像》（1434）— 扬·凡·艾克"
+                 data-caption="藏于伦敦国家美术馆。橡木板油画。早期油彩透明罩染技法使凡·艾克得以极致刻画黄铜吊灯反光、毛皮滚边，以及背后凸面镜中映出的整个房间。">
+              <img
+                src="https://commons.wikimedia.org/wiki/Special:FilePath/Van_Eyck_-_Arnolfini_Portrait.jpg?width=800"
+                onerror="this.onerror=null;this.src='https://placehold.co/640x800/2A2622/F5F1E8?text=%E6%89%AC%C2%B7%E5%87%A1%C2%B7%E8%89%BE%E5%85%8B+(1434)';"
+                alt="扬·凡·艾克《阿尔诺芬尼夫妇像》（1434）"
+                loading="lazy"
+                class="w-full h-full object-cover group-hover:scale-[1.02] transition duration-700" />
+              <svg viewBox="0 0 320 400" preserveAspectRatio="none" class="xray-overlay pointer-events-none absolute inset-0 w-full h-full transition-opacity duration-150" data-xray-group="3" style="opacity: 0.35">
+                <line x1="52" y1="84" x2="52" y2="365" stroke="#FDE6A8" stroke-width="1.8" />
+                <line x1="46" y1="84" x2="58" y2="84" stroke="#FDE6A8" stroke-width="1.8" />
+                <line x1="46" y1="365" x2="58" y2="365" stroke="#FDE6A8" stroke-width="1.8" />
+                <circle cx="160" cy="235" r="18" fill="none" stroke="#FDE6A8" stroke-width="2" />
+                <rect x="64" y="196" width="96" height="34" fill="#22427C" opacity="0.92" />
+                <text x="112" y="211" text-anchor="middle" fill="#FFFFFF" font-size="9.5" font-family="Noto Sans SC, sans-serif">人物占画幅</text>
+                <text x="112" y="224" text-anchor="middle" fill="#FDE6A8" font-size="9.5" font-family="Noto Sans SC, sans-serif">约 80% 高度</text>
+              </svg>
+              <span class="absolute bottom-3 right-3 px-2.5 py-1 bg-black/75 text-paper text-[10px] tracking-widest opacity-0 group-hover:opacity-100 transition">点击放大</span>
+            </div>
+            <figcaption class="space-y-1.5">
+              <div class="flex flex-wrap items-baseline justify-between gap-2">
+                <h4 class="font-serif text-2xl font-semibold">扬·凡·艾克 &mdash; 《阿尔诺芬尼夫妇像》</h4>
+                <span class="font-mono text-[11px] text-ultramarine">1434 &middot; 伦敦</span>
+              </div>
+              <p class="text-xs sm:text-sm text-ink/75 leading-[1.8]">
+                缓干油画催生了显微级写实：黄铜的微光、毛皮的绒感，以及映出画家本人的凸面镜。人物占据绝对主角地位。
+              </p>
+            </figcaption>
+          </figure>
+
+          <!-- 中国：马远（7 栏横图） -->
+          <figure class="lg:col-span-7 group space-y-3.5">
+            <div class="relative aspect-[16/11] bg-[#DFD7C5] overflow-hidden cursor-zoom-in lightbox-trigger"
+                 data-title="《山径春行图》（约 1190 年）— 马远"
+                 data-caption="藏于台北故宫博物院。绢本设色。画幅过半为通透的留白空间，与左下角漫步的文人、右上角御题诗句形成绝妙平衡。">
+              <img
+                src="https://commons.wikimedia.org/wiki/Special:FilePath/Ma_Yuan_Walking_on_Path_in_Spring.jpg?width=900"
+                onerror="this.onerror=null;this.src='https://placehold.co/800x600/DFD7C5/171614?text=%E9%A9%AC%E8%BF%9C%E3%80%8A%E5%B1%B1%E5%BE%84%E6%98%A5%E8%A1%8C%E5%9B%BE%E3%80%8B';"
+                alt="南宋 马远《山径春行图》（约 1190 年）"
+                loading="lazy"
+                class="w-full h-full object-cover group-hover:scale-[1.02] transition duration-700" />
+              <svg viewBox="0 0 400 275" preserveAspectRatio="none" class="xray-overlay pointer-events-none absolute inset-0 w-full h-full transition-opacity duration-150" data-xray-group="3" style="opacity: 0.35">
+                <line x1="35" y1="265" x2="365" y2="15" stroke="#B83827" stroke-width="2" stroke-dasharray="7 5" />
+                <rect x="255" y="26" width="122" height="84" fill="none" stroke="#B83827" stroke-width="1.8" stroke-dasharray="4 3" />
+                <circle cx="155" cy="195" r="22" fill="none" stroke="#171614" stroke-width="2" />
+                <rect x="228" y="122" width="152" height="22" fill="#B83827" opacity="0.92" />
+                <text x="304" y="137" text-anchor="middle" fill="#FFFFFF" font-size="10" font-family="Noto Sans SC, sans-serif">约 60% 留白虚空</text>
+              </svg>
+              <span class="absolute bottom-3 right-3 px-2.5 py-1 bg-black/75 text-paper text-[10px] tracking-widest opacity-0 group-hover:opacity-100 transition">点击放大</span>
+            </div>
+            <figcaption class="space-y-1.5">
+              <div class="flex flex-wrap items-baseline justify-between gap-2">
+                <h4 class="font-serif text-2xl font-semibold">马远 &mdash; 《山径春行图》</h4>
+                <span class="font-mono text-[11px] text-seal">南宋 约 1190 &middot; 台北故宫</span>
+              </div>
+              <p class="text-xs sm:text-sm text-ink/75 leading-[1.8]">
+                素有“马一角”之称的马远将柳枝与高士收束于左下角，而将整个右上方化作通透的<strong>留白负空间</strong>，辅以题诗与朱印点睛。
+              </p>
+            </figcaption>
+          </figure>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- =========================================================
+       第五章：现代日常生活中的视觉基因（2x3 大图展陈）
+       ========================================================= -->
+  <section id="modern" class="py-16 sm:py-24 border-t border-ink/12">
+    <div class="max-w-6xl mx-auto px-5 sm:px-10 space-y-12">
+
+      <div class="flex flex-col lg:flex-row lg:items-end justify-between gap-6">
+        <div class="space-y-2 max-w-2xl">
+          <p class="text-[11px] tracking-[0.2em] text-seal">05 &mdash; 当代视觉文化</p>
+          <h2 class="font-serif text-4xl sm:text-5xl lg:text-[3.4rem] font-semibold leading-[1.15]">
+            两种传统，<br /><em class="not-italic font-normal text-ink/75">每天都在你眼前上演</em>
+          </h2>
+        </div>
+
+        <!-- 分类筛选标签 -->
+        <div class="flex flex-wrap gap-5 text-xs tracking-wider">
+          <button type="button" data-filter="all" class="filter-btn pb-1 border-b border-ink text-ink font-medium transition">全部 (6)</button>
+          <button type="button" data-filter="games" class="filter-btn pb-1 border-b border-transparent text-ink/50 hover:text-ink transition">电子游戏</button>
+          <button type="button" data-filter="design" class="filter-btn pb-1 border-b border-transparent text-ink/50 hover:text-ink transition">设计与摄影</button>
+          <button type="button" data-filter="film" class="filter-btn pb-1 border-b border-transparent text-ink/50 hover:text-ink transition">影视动画</button>
+          <button type="button" data-filter="life" class="filter-btn pb-1 border-b border-transparent text-ink/50 hover:text-ink transition">社交与心境</button>
+        </div>
+      </div>
+
+      <!-- 粘性顶栏：概念图解 <-> 真实实景滑块 -->
+      <div class="sticky top-16 z-30 bg-[#EFE9DC]/95 backdrop-blur-md py-4 -mx-5 px-5 sm:-mx-10 sm:px-10 border-y-2 border-seal/40 space-y-2.5 shadow-md">
+        <div class="flex flex-wrap items-center justify-between gap-3 text-[11px] tracking-wider">
+          <div class="flex flex-wrap items-center gap-2.5">
+            <span class="px-2 py-0.5 bg-seal text-white font-semibold">&rlarr; 同步控制下方全部 6 组对比</span>
+            <span class="text-ink font-medium">概念示意图 &harr; 现实实景照片</span>
+          </div>
+          <div class="flex items-center gap-4">
+            <button type="button" data-modern-preset="0" class="modern-preset-btn text-ink/55 hover:text-ink transition">概念图 (0%)</button>
+            <button type="button" data-modern-preset="50" class="modern-preset-btn text-ink/55 hover:text-ink transition">混合透视 (50%)</button>
+            <button type="button" data-modern-preset="100" class="modern-preset-btn text-seal font-semibold underline underline-offset-4 transition">实景图 (100%)</button>
+          </div>
+        </div>
+        <div class="flex items-center gap-4">
+          <span class="text-[11px] text-ink/65 font-medium whitespace-nowrap">概念蓝图</span>
+          <input id="modernXraySlider" type="range" min="0" max="100" value="100" class="w-full" aria-label="在概念示意图与现实照片之间渐变切换" />
+          <span class="text-[11px] text-seal font-semibold whitespace-nowrap">现实实景</span>
+        </div>
+        <p id="modernXrayInsight" class="text-xs text-ink/75 leading-relaxed hidden sm:block"></p>
+      </div>
+
+      <!-- 2x3 大画幅展陈 -->
+      <div class="grid md:grid-cols-2 gap-x-12 gap-y-16">
+        <!-- 01：电子游戏 -->
+        <article data-category="games" class="modern-card space-y-4">
+          <div class="relative aspect-[16/9] bg-charcoal overflow-hidden">
+            <div class="grid grid-cols-2 w-full h-full">
+              <div class="relative overflow-hidden bg-[#121722]">
+                <img src="https://commons.wikimedia.org/wiki/Special:FilePath/Rendering_techniques_example,_path_tracing,_realistic,_Blender_Cycles.jpg?width=640"
+                     onerror="this.onerror=null;this.src='https://placehold.co/400x300/121722/60A5FA?text=3D+%E5%85%89%E7%BA%BF%E8%BF%BD%E8%B8%AA';"
+                     alt="Blender Cycles 路径追踪三维写实渲染"
+                     loading="lazy"
+                     class="w-full h-full object-cover" />
+                <span class="absolute top-3 left-3 px-2 py-0.5 bg-charcoal/80 text-paper text-[10px] tracking-wider">光线追踪 3D</span>
+              </div>
+              <div class="relative overflow-hidden bg-[#E8F0EB] border-l border-paper/40">
+                <img src="https://commons.wikimedia.org/wiki/Special:FilePath/Huangshan,_China_(YELLOW_MOUNTAIN-LANDSCAPE)_XI_(1071940502).jpg?width=640"
+                     onerror="this.onerror=null;this.src='https://placehold.co/400x300/6D8B7A/F5F1E8?text=%E4%BA%91%E9%9B%BE%E5%B1%B1%E5%B3%B0';"
+                     alt="云雾缭绕的黄山群峰"
+                     loading="lazy"
+                     class="w-full h-full object-cover" />
+                <span class="absolute top-3 right-3 px-2 py-0.5 bg-seal/90 text-white text-[10px] tracking-wider">意境山水世界</span>
+              </div>
+            </div>
+            <svg viewBox="0 0 320 180" preserveAspectRatio="none" class="modern-concept-svg absolute inset-0 w-full h-full block transition-opacity duration-150 pointer-events-none" style="opacity: 0">
+              <rect x="0" y="0" width="160" height="180" fill="#121722" />
+              <g stroke="#3B82F6" stroke-width="0.9" opacity="0.55">
+                <line x1="80" y1="88" x2="0" y2="0" /><line x1="80" y1="88" x2="160" y2="0" />
+                <line x1="80" y1="88" x2="0" y2="180" /><line x1="80" y1="88" x2="160" y2="180" />
+              </g>
+              <rect x="46" y="54" width="68" height="68" fill="#1E293B" stroke="#60A5FA" stroke-width="1.2" opacity="0.85" />
+              <polygon points="80,54 22,180 138,180" fill="#FDE6A8" opacity="0.18" />
+              <circle cx="80" cy="88" r="8" fill="none" stroke="#FDE6A8" stroke-width="1.4" />
+              <rect x="160" y="0" width="160" height="180" fill="#E8F0EB" />
+              <circle cx="282" cy="44" r="14" fill="#FDE6A8" opacity="0.9" />
+              <path d="M160 136 Q212 64 252 102 Q286 70 320 116 L320 180 L160 180 Z" fill="#6D8B7A" opacity="0.65" />
+              <ellipse cx="242" cy="134" rx="82" ry="18" fill="#F5F1E8" opacity="0.88" />
+              <path d="M160 180 L160 140 L206 146 L218 180 Z" fill="#2B3A33" />
+              <circle cx="192" cy="132" r="3.2" fill="#B83827" />
+              <line x1="160" y1="0" x2="160" y2="180" stroke="#F5F1E8" stroke-width="1.5" />
+            </svg>
+            <div class="modern-photo-credit absolute bottom-0 inset-x-0 bg-charcoal/75 text-paper/85 font-mono text-[9px] px-3 py-1.5 flex justify-between transition-opacity duration-150">
+              <span>Blender Cycles (CC BY-SA 4.0)</span>
+              <span>黄山 &middot; Chi King (CC BY 2.0)</span>
+            </div>
+          </div>
+          <div class="space-y-2">
+            <div class="text-[11px] tracking-[0.16em] text-ultramarine">01 &middot; 电子游戏</div>
+            <h3 class="font-serif text-2xl sm:text-3xl font-semibold leading-tight">光线追踪 vs. 意境开放世界</h3>
+            <p class="text-sm text-ink/75 leading-[1.8]">
+              《赛博朋克 2077》等第一人称写实游戏，直接继承了<strong>文艺复兴透视与明暗对照法</strong>（锁定单镜头的物理光追）；而《塞尔达传说：旷野之息》与《黑神话：悟空》则深谙<strong>东方云雾、辽阔天际与渺小人物比例</strong>的造境美学。
+            </p>
+          </div>
+        </article>
+
+        <!-- 02：界面设计与建筑 -->
+        <article data-category="design" class="modern-card space-y-4">
+          <div class="relative aspect-[16/9] bg-charcoal overflow-hidden">
+            <div class="grid grid-cols-2 w-full h-full">
+              <div class="relative overflow-hidden bg-[#1E293B]">
+                <img src="https://commons.wikimedia.org/wiki/Special:FilePath/New_York_City_-_Times_Square_(16727268647).jpg?width=640"
+                     onerror="this.onerror=null;this.src='https://placehold.co/400x300/1E293B/FACC15?text=%E8%A7%86%E8%A7%89%E6%BB%A1%E5%A1%AB';"
+                     alt="纽约时代广场密布的霓虹广告牌"
+                     loading="lazy"
+                     class="w-full h-full object-cover" />
+                <span class="absolute top-3 left-3 px-2 py-0.5 bg-charcoal/80 text-paper text-[10px] tracking-wider">满幅填塞</span>
+              </div>
+              <div class="relative overflow-hidden bg-white border-l border-paper/40">
+                <img src="https://commons.wikimedia.org/wiki/Special:FilePath/Apple_Store,_Michigan_Avenue,_Streeterville,_Chicago,_IL.jpg?width=640"
+                     onerror="this.onerror=null;this.src='https://placehold.co/400x300/FFFFFF/171614?text=%E8%8B%B9%E6%9E%9C%E6%9E%81%E7%AE%80';"
+                     alt="芝加哥苹果零售店极简玻璃建筑"
+                     loading="lazy"
+                     class="w-full h-full object-cover" />
+                <span class="absolute top-3 right-3 px-2 py-0.5 bg-seal/90 text-white text-[10px] tracking-wider">苹果式留白</span>
+              </div>
+            </div>
+            <svg viewBox="0 0 320 180" preserveAspectRatio="none" class="modern-concept-svg absolute inset-0 w-full h-full block transition-opacity duration-150 pointer-events-none" style="opacity: 0">
+              <rect x="0" y="0" width="160" height="180" fill="#DDE3EC" />
+              <rect x="8" y="34" width="144" height="22" fill="#EAB308" />
+              <text x="80" y="49" text-anchor="middle" fill="#171614" font-size="8.5" font-family="Noto Sans SC, sans-serif" font-weight="600">限时抢购！全场五折！</text>
+              <rect x="8" y="62" width="42" height="106" fill="#94A3B8" />
+              <rect x="54" y="62" width="54" height="48" fill="#3B82F6" />
+              <rect x="112" y="62" width="40" height="48" fill="#EF4444" />
+              <rect x="54" y="114" width="98" height="24" fill="#FFFFFF" stroke="#94A3B8" />
+              <rect x="54" y="142" width="46" height="26" fill="#10B981" />
+              <rect x="104" y="142" width="48" height="26" fill="#8B5CF6" />
+              <rect x="160" y="0" width="160" height="180" fill="#FFFFFF" />
+              <text x="240" y="54" text-anchor="middle" fill="#171614" font-size="11.5" font-weight="600" font-family="Noto Sans SC, sans-serif">Pro. 超越想象。</text>
+              <rect x="221" y="66" width="38" height="68" rx="6" fill="#171614" />
+              <rect x="225" y="71" width="30" height="58" rx="3" fill="#334155" />
+              <rect x="220" y="144" width="40" height="16" rx="8" fill="#2563EB" />
+              <text x="240" y="155" text-anchor="middle" fill="#FFFFFF" font-size="8.5" font-family="Noto Sans SC, sans-serif">购买</text>
+              <line x1="160" y1="0" x2="160" y2="180" stroke="#F5F1E8" stroke-width="1.5" />
+            </svg>
+            <div class="modern-photo-credit absolute bottom-0 inset-x-0 bg-charcoal/75 text-paper/85 font-mono text-[9px] px-3 py-1.5 flex justify-between transition-opacity duration-150">
+              <span>Sam Valadi (CC BY 2.0)</span>
+              <span>芝加哥苹果店 (Wikimedia CC)</span>
+            </div>
+          </div>
+          <div class="space-y-2">
+            <div class="text-[11px] tracking-[0.16em] text-seal">02 &middot; 界面设计与建筑</div>
+            <h3 class="font-serif text-2xl sm:text-3xl font-semibold leading-tight">苹果极简主义 = 数字时代的“留白”</h3>
+            <p class="text-sm text-ink/75 leading-[1.8]">
+              <strong>何为苹果式极简？</strong>2000 年代的老网站如同时代广场广告牌，把横幅塞满每一寸像素；而苹果、Notion 与无印良品刻意留出约 70% 的呼吸空间，让单一焦点沉静凸显——这正是宋代<strong>留白</strong>的当代化身。
+            </p>
+          </div>
+        </article>
+
+        <!-- 03：影视与动画 -->
+        <article data-category="film" class="modern-card space-y-4">
+          <div class="relative aspect-[16/9] bg-charcoal overflow-hidden">
+            <div class="grid grid-cols-2 w-full h-full">
+              <div class="relative overflow-hidden bg-[#0B0C10]">
+                <img src="https://commons.wikimedia.org/wiki/Special:FilePath/Film_Noir.jpg?width=640"
+                     onerror="this.onerror=null;this.src='https://placehold.co/400x300/0B0C10/E6B87A?text=%E9%BB%91%E8%89%B2%E7%94%B5%E5%BD%B1';"
+                     alt="高反差黑色电影光影"
+                     loading="lazy"
+                     class="w-full h-full object-cover" />
+                <span class="absolute top-3 left-3 px-2 py-0.5 bg-charcoal/80 text-paper text-[10px] tracking-wider">黑色电影光影</span>
+              </div>
+              <div class="relative overflow-hidden bg-[#7FB5E6] border-l border-paper/40">
+                <img src="https://commons.wikimedia.org/wiki/Special:FilePath/Cumulus_clouds_panorama.jpg?width=640"
+                     onerror="this.onerror=null;this.src='https://placehold.co/400x300/7FB5E6/FFFFFF?text=%E7%A9%BA%E9%95%9C%E4%BA%91%E5%A4%A9';"
+                     alt="草地上方舒展的积云全景"
+                     loading="lazy"
+                     class="w-full h-full object-cover" />
+                <span class="absolute top-3 right-3 px-2 py-0.5 bg-seal/90 text-white text-[10px] tracking-wider">静谧空镜</span>
+              </div>
+            </div>
+            <svg viewBox="0 0 320 180" preserveAspectRatio="none" class="modern-concept-svg absolute inset-0 w-full h-full block transition-opacity duration-150 pointer-events-none" style="opacity: 0">
+              <rect x="0" y="0" width="160" height="180" fill="#0B0C10" />
+              <polygon points="0,42 130,96 130,110 0,56" fill="#FDE6A8" opacity="0.25" />
+              <polygon points="0,74 130,128 130,142 0,88" fill="#FDE6A8" opacity="0.25" />
+              <circle cx="95" cy="98" r="28" fill="#1F242D" />
+              <path d="M95 70 A28 28 0 0 0 95 126 Z" fill="#E6B87A" opacity="0.88" />
+              <rect x="160" y="0" width="160" height="180" fill="#7FB5E6" />
+              <g fill="#FFFFFF" opacity="0.95">
+                <circle cx="215" cy="96" r="24" /><circle cx="240" cy="84" r="30" /><circle cx="268" cy="96" r="22" />
+              </g>
+              <path d="M160 152 Q240 138 320 152 L320 180 L160 180 Z" fill="#4E8C57" />
+              <rect x="228" y="144" width="24" height="7" fill="#B83827" />
+              <line x1="160" y1="0" x2="160" y2="180" stroke="#F5F1E8" stroke-width="1.5" />
+            </svg>
+            <div class="modern-photo-credit absolute bottom-0 inset-x-0 bg-charcoal/75 text-paper/85 font-mono text-[9px] px-3 py-1.5 flex justify-between transition-opacity duration-150">
+              <span>J. &Oslash;stby (CC BY-SA 2.0)</span>
+              <span>Fir0002 (CC BY-NC 3.0)</span>
+            </div>
+          </div>
+          <div class="space-y-2">
+            <div class="text-[11px] tracking-[0.16em] text-ultramarine">03 &middot; 影视与动画</div>
+            <h3 class="font-serif text-2xl sm:text-3xl font-semibold leading-tight">好莱坞黑色电影 vs. 东方空镜美学</h3>
+            <p class="text-sm text-ink/75 leading-[1.8]">
+              黑色电影与超级英雄大片依赖<strong>卡拉瓦乔式的明暗对比</strong>（硬光切割暗影）制造悬念；而吉卜力动画与国风佳作常让剧情暂歇，用几秒飘云与落雨营造纯粹的<strong>山水静气</strong>。
+            </p>
+          </div>
+        </article>
+
+        <!-- 04：社交文化 -->
+        <article data-category="life" class="modern-card space-y-4">
+          <div class="relative aspect-[16/9] bg-charcoal overflow-hidden">
+            <div class="grid grid-cols-2 w-full h-full">
+              <div class="relative overflow-hidden bg-[#F2ECE0]">
+                <img src="https://commons.wikimedia.org/wiki/Special:FilePath/Dwelling_in_the_Fuchun_Mountains_(first_half).JPG?width=640"
+                     onerror="this.onerror=null;this.src='https://placehold.co/400x300/F2ECE0/171614?text=%E5%AF%8C%E6%98%A5%E5%B1%B1%E5%B1%85%E5%9B%BE';"
+                     alt="元代黄公望《富春山居图》局部及历代鉴藏印"
+                     loading="lazy"
+                     class="w-full h-full object-cover" />
+                <span class="absolute top-3 left-3 px-2 py-0.5 bg-seal/90 text-white text-[10px] tracking-wider">长卷题跋</span>
+              </div>
+              <div class="relative overflow-hidden bg-[#181816] border-l border-paper/40">
+                <img src="https://commons.wikimedia.org/wiki/Special:FilePath/Scrolling_on_phone.jpg?width=640"
+                     onerror="this.onerror=null;this.src='https://placehold.co/400x300/181816/94A3B8?text=%E6%BB%91%E5%8A%A8%E4%BF%A1%E6%81%AF%E6%B5%81';"
+                     alt="滑动浏览智能手机信息流"
+                     loading="lazy"
+                     class="w-full h-full object-cover" />
+                <span class="absolute top-3 right-3 px-2 py-0.5 bg-charcoal/80 text-paper text-[10px] tracking-wider">社交信息流</span>
+              </div>
+            </div>
+            <svg viewBox="0 0 320 180" preserveAspectRatio="none" class="modern-concept-svg absolute inset-0 w-full h-full block transition-opacity duration-150 pointer-events-none" style="opacity: 0">
+              <rect x="0" y="0" width="160" height="180" fill="#F2ECE0" />
+              <rect x="10" y="42" width="140" height="104" fill="#FAF6EE" stroke="#171614" stroke-width="1.5" />
+              <path d="M56 144 Q86 80 112 112 Q130 92 148 144 Z" fill="#2A2B28" opacity="0.75" />
+              <rect x="22" y="56" width="16" height="16" fill="#B83827" />
+              <rect x="22" y="78" width="16" height="16" fill="#B83827" opacity="0.8" />
+              <rect x="124" y="54" width="16" height="16" fill="#B83827" />
+              <rect x="160" y="0" width="160" height="180" fill="#F1F5F9" />
+              <rect x="196" y="34" width="88" height="128" rx="10" fill="#171614" />
+              <rect x="202" y="42" width="76" height="72" fill="#3B82F6" opacity="0.85" />
+              <circle cx="212" cy="128" r="5.5" fill="#B83827" />
+              <rect x="224" y="125" width="32" height="6" fill="#94A3B8" />
+              <line x1="160" y1="0" x2="160" y2="180" stroke="#F5F1E8" stroke-width="1.5" />
+            </svg>
+            <div class="modern-photo-credit absolute bottom-0 inset-x-0 bg-charcoal/75 text-paper/85 font-mono text-[9px] px-3 py-1.5 flex justify-between transition-opacity duration-150">
+              <span>黄公望（公有领域）</span>
+              <span>Japanexperterna (CC BY-SA 2.0)</span>
+            </div>
+          </div>
+          <div class="space-y-2">
+            <div class="text-[11px] tracking-[0.16em] text-seal">04 &middot; 社交文化</div>
+            <h3 class="font-serif text-2xl sm:text-3xl font-semibold leading-tight">手卷是最早的“互动信息流”</h3>
+            <p class="text-sm text-ink/75 leading-[1.8]">
+              英文里浏览信息流叫 <strong>"Scroll"（展卷）</strong>。正如中国手卷逐段展开、历代藏家纷纷钤印题跋留痕，今天的社交媒体帖文也在点赞、评论与弹幕的层层叠加中不断生长。
+            </p>
+          </div>
+        </article>
+
+        <!-- 05：摄影构图 -->
+        <article data-category="design" class="modern-card space-y-4">
+          <div class="relative aspect-[16/9] bg-charcoal overflow-hidden">
+            <div class="grid grid-cols-2 w-full h-full">
+              <div class="relative overflow-hidden bg-[#293241]">
+                <img src="https://commons.wikimedia.org/wiki/Special:FilePath/Shallow_Depth_of_Field_with_Bokeh.jpg?width=640"
+                     onerror="this.onerror=null;this.src='https://placehold.co/400x300/293241/FDE6A8?text=%E4%BA%BA%E5%83%8F%E8%99%9A%E5%8C%96';"
+                     alt="大光圈浅景深虚化人像"
+                     loading="lazy"
+                     class="w-full h-full object-cover" />
+                <span class="absolute top-3 left-3 px-2 py-0.5 bg-charcoal/80 text-paper text-[10px] tracking-wider">人像模式 f/1.4</span>
+              </div>
+              <div class="relative overflow-hidden bg-[#EDEBE4] border-l border-paper/40">
+                <img src="https://commons.wikimedia.org/wiki/Special:FilePath/Li_River,_mountain_tops_in_the_fog_(6169746265).jpg?width=640"
+                     onerror="this.onerror=null;this.src='https://placehold.co/400x300/EDEBE4/4B5563?text=%E6%BC%93%E6%B1%9F%E7%83%9F%E9%9B%A8';"
+                     alt="雾气缭绕的漓江峰林"
+                     loading="lazy"
+                     class="w-full h-full object-cover" />
+                <span class="absolute top-3 right-3 px-2 py-0.5 bg-seal/90 text-white text-[10px] tracking-wider">烟雨远景</span>
+              </div>
+            </div>
+            <svg viewBox="0 0 320 180" preserveAspectRatio="none" class="modern-concept-svg absolute inset-0 w-full h-full block transition-opacity duration-150 pointer-events-none" style="opacity: 0">
+              <rect x="0" y="0" width="160" height="180" fill="#293241" />
+              <circle cx="30" cy="60" r="16" fill="#FDE6A8" opacity="0.22" />
+              <circle cx="132" cy="54" r="20" fill="#60A5FA" opacity="0.22" />
+              <circle cx="80" cy="88" r="28" fill="#E6C29F" />
+              <path d="M36 180 Q80 124 124 180 Z" fill="#3D5A80" />
+              <rect x="48" y="56" width="64" height="64" fill="none" stroke="#FACC15" stroke-width="1.6" stroke-dasharray="10 4" />
+              <rect x="160" y="0" width="160" height="180" fill="#EDEBE4" />
+              <path d="M160 132 Q204 66 244 98 Q284 58 320 116 L320 180 L160 180 Z" fill="#4B5563" opacity="0.55" />
+              <ellipse cx="240" cy="128" rx="78" ry="18" fill="#F5F1E8" opacity="0.92" />
+              <path d="M160 156 Q216 144 272 162 L320 156 L320 180 L160 180 Z" fill="#1F2937" opacity="0.88" />
+              <circle cx="222" cy="144" r="2.8" fill="#B83827" />
+              <line x1="160" y1="0" x2="160" y2="180" stroke="#F5F1E8" stroke-width="1.5" />
+            </svg>
+            <div class="modern-photo-credit absolute bottom-0 inset-x-0 bg-charcoal/75 text-paper/85 font-mono text-[9px] px-3 py-1.5 flex justify-between transition-opacity duration-150">
+              <span>Chokity (CC BY 3.0)</span>
+              <span>A. Zwegers (CC BY 2.0)</span>
+            </div>
+          </div>
+          <div class="space-y-2">
+            <div class="text-[11px] tracking-[0.16em] text-ultramarine">05 &middot; 摄影美学</div>
+            <h3 class="font-serif text-2xl sm:text-3xl font-semibold leading-tight">手机人像模式 vs. 烟雨全景</h3>
+            <p class="text-sm text-ink/75 leading-[1.8]">
+              手机的<strong>人像模式</strong>虚化背景，将受光的面庞推向画面中心（延续西方人文主义与光学聚焦）；而一张云雾茫茫、仅有一叶扁舟点缀的远景大片，则直通中国山水哲思。
+            </p>
+          </div>
+        </article>
+
+        <!-- 06：创作心流 -->
+        <article data-category="life" class="modern-card space-y-4">
+          <div class="relative aspect-[16/9] bg-charcoal overflow-hidden">
+            <div class="grid grid-cols-2 w-full h-full">
+              <div class="relative overflow-hidden bg-[#1E293B]">
+                <img src="https://commons.wikimedia.org/wiki/Special:FilePath/Oil_paints,_one_with_wax_(30791).jpg?width=640"
+                     onerror="this.onerror=null;this.src='https://placehold.co/400x300/1E293B/C8963E?text=%E6%B2%B9%E7%94%BB%E5%8E%9A%E6%B6%82';"
+                     alt="厚重叠涂的油画颜料"
+                     loading="lazy"
+                     class="w-full h-full object-cover" />
+                <span class="absolute top-3 left-3 px-2 py-0.5 bg-charcoal/80 text-paper text-[10px] tracking-wider">多层精修</span>
+              </div>
+              <div class="relative overflow-hidden bg-[#EFE9DA] border-l border-paper/40">
+                <img src="https://commons.wikimedia.org/wiki/Special:FilePath/Enso.jpg?width=640"
+                     onerror="this.onerror=null;this.src='https://placehold.co/400x300/EFE9DA/171614?text=%E7%A6%85%E5%AE%97%E5%9C%86%E7%9B%B8';"
+                     alt="一笔而成的禅宗圆相墨迹"
+                     loading="lazy"
+                     class="w-full h-full object-contain bg-[#EFE9DA]" />
+                <span class="absolute top-3 right-3 px-2 py-0.5 bg-seal/90 text-white text-[10px] tracking-wider">一笔成形</span>
+              </div>
+            </div>
+            <svg viewBox="0 0 320 180" preserveAspectRatio="none" class="modern-concept-svg absolute inset-0 w-full h-full block transition-opacity duration-150 pointer-events-none" style="opacity: 0">
+              <rect x="0" y="0" width="160" height="180" fill="#1E293B" />
+              <rect x="16" y="48" width="128" height="24" fill="#334155" stroke="#60A5FA" />
+              <text x="24" y="64" fill="#E2E8F0" font-size="8.5" font-family="Noto Sans SC, sans-serif">图层 47 - 细节精修</text>
+              <rect x="16" y="78" width="128" height="24" fill="#334155" />
+              <text x="24" y="94" fill="#94A3B8" font-size="8.5" font-family="Noto Sans SC, sans-serif">图层 46 - 阴影过渡</text>
+              <rect x="16" y="108" width="128" height="24" fill="#334155" />
+              <text x="24" y="124" fill="#94A3B8" font-size="8.5" font-family="Noto Sans SC, sans-serif">Ctrl+Z (撤销 x12)</text>
+              <rect x="160" y="0" width="160" height="180" fill="#EFE9DA" />
+              <path d="M214 64 A38 38 0 1 1 206 118" fill="none" stroke="#171614" stroke-width="12" stroke-linecap="round" opacity="0.9" />
+              <rect x="278" y="124" width="16" height="16" fill="#B83827" />
+              <line x1="160" y1="0" x2="160" y2="180" stroke="#F5F1E8" stroke-width="1.5" />
+            </svg>
+            <div class="modern-photo-credit absolute bottom-0 inset-x-0 bg-charcoal/75 text-paper/85 font-mono text-[9px] px-3 py-1.5 flex justify-between transition-opacity duration-150">
+              <span>Rhododendrites (CC BY-SA 4.0)</span>
+              <span>柴田勘十郎二十世 (CC BY-SA 3.0)</span>
+            </div>
+          </div>
+          <div class="space-y-2">
+            <div class="text-[11px] tracking-[0.16em] text-seal">06 &middot; 创作心流</div>
+            <h3 class="font-serif text-2xl sm:text-3xl font-semibold leading-tight">完美主义（油画）vs. 心流一气（水墨）</h3>
+            <p class="text-sm text-ink/75 leading-[1.8]">
+              写文章、做设计或画草图时反复删改卡壳？那是陷入了“油画式”的微调陷阱。有时不妨借用<strong>生宣纸心法</strong>：不按退格键，一鼓作气完成初稿，信任当下鲜活的气韵。
+            </p>
+          </div>
+        </article>
+      </div>
+    </div>
+  </section>
+
+  <!-- =========================================================
+       第六章：上传并分析你的照片或画作
+       ========================================================= -->
+  <section id="analyzer" class="py-16 sm:py-24 border-t border-ink/12 bg-mist/45">
+    <div class="max-w-6xl mx-auto px-5 sm:px-10 space-y-12">
+
+      <div class="grid lg:grid-cols-12 gap-8 items-end">
+        <div class="lg:col-span-8 space-y-3">
+          <p class="text-[11px] tracking-[0.2em] text-seal">06 &mdash; 个人美学扫描仪</p>
+          <h2 class="font-serif text-4xl sm:text-5xl lg:text-[3.4rem] font-semibold leading-[1.15]">
+            测一测你的<br /><em class="not-italic font-normal text-ink/75">照片或手绘作品</em>
+          </h2>
+        </div>
+        <p class="lg:col-span-4 text-sm text-ink/75 leading-[1.8] pb-1">
+          上传任意照片或涂鸦——或直接导入你在第三章画板里的作品——看看它位于<strong>东西方视觉光谱</strong>的哪一端。
+        </p>
+      </div>
+
+      <!-- 隐私与本地算法透明说明 -->
+      <div class="border-l-2 border-ultramarine bg-paper/75 px-5 py-4 flex flex-col sm:flex-row sm:items-center gap-3 sm:gap-5">
+        <div class="text-[11px] tracking-[0.14em] text-ultramarine font-semibold shrink-0">
+          无 AI 模型 &middot; 不上传云端
+        </div>
+        <p class="text-xs sm:text-sm text-ink/80 leading-[1.75]">
+          <strong>你的图片绝不会离开本机设备。</strong>本工具完全在浏览器本地通过像素数学运算（分析留白比例、明暗反差、色彩饱和度与线条边缘）生成趣味参考，仅用于激发视觉观察，不会向任何服务器或 AI 发送数据。
+        </p>
+      </div>
+
+      <div class="grid lg:grid-cols-12 gap-12 items-start">
+        <!-- 左侧：上传区与诊断滤镜 -->
+        <div class="lg:col-span-6 space-y-5">
+          <label id="uploadDropzone" for="artFileInput" class="block border border-dashed border-ink/35 hover:border-seal bg-paper/80 p-10 text-center cursor-pointer transition">
+            <input id="artFileInput" type="file" accept="image/*" class="hidden" />
+            <div class="text-[11px] tracking-[0.18em] text-seal mb-2">上传图片</div>
+            <p class="font-serif text-2xl sm:text-3xl font-semibold text-ink">拖拽照片或画作至此，或点击选择</p>
+            <p class="font-mono text-[10px] tracking-wider text-ink/50 mt-2">支持 JPG / PNG / WEBP &middot; 100% 本地隐私计算</p>
+          </label>
+          <p id="uploadErrorMsg" class="hidden text-xs text-seal font-medium" role="alert"></p>
+
+          <div class="flex flex-wrap items-center gap-4 text-xs tracking-wider">
+            <span class="text-ink/50">或直接导入第三章画作：</span>
+            <button id="importInkBtn" type="button" class="text-seal hover:text-ink underline underline-offset-4 transition">导入水墨习作</button>
+            <button id="importOilBtn" type="button" class="text-ultramarine hover:text-ink underline underline-offset-4 transition">导入油画习作</button>
+          </div>
+
+          <div id="analyzerPreviewWrap" class="hidden space-y-3 pt-2">
+            <div class="flex flex-wrap items-center justify-between gap-2">
+              <span class="text-[11px] tracking-wider text-ink/55">视觉诊断滤镜</span>
+              <div class="flex items-center gap-4 text-xs">
+                <button type="button" data-lens="original" class="lens-btn pb-0.5 border-b border-ink text-ink font-medium transition">原图</button>
+                <button type="button" data-lens="edges" class="lens-btn pb-0.5 border-b border-transparent text-ink/50 hover:text-ink transition">线条 / 墨韵</button>
+                <button type="button" data-lens="chiaroscuro" class="lens-btn pb-0.5 border-b border-transparent text-ink/50 hover:text-ink transition">明暗 / 光影</button>
+              </div>
+            </div>
+            <div class="bg-[#E5DFD2] aspect-[4/3] flex items-center justify-center overflow-hidden">
+              <canvas id="analyzerDisplayCanvas" class="max-w-full max-h-full block"></canvas>
+            </div>
+          </div>
+        </div>
+
+        <!-- 右侧：分析报告 -->
+        <div class="lg:col-span-6 lg:border-l lg:border-ink/15 lg:pl-10">
+          <div id="analyzerEmptyState" class="py-10 space-y-3">
+            <p class="text-[11px] tracking-[0.18em] text-ink/45">等待导入图像</p>
+            <h3 class="font-serif text-3xl font-semibold">准备绘制你的美学光谱</h3>
+            <p class="text-sm text-ink/70 leading-[1.8] max-w-md">
+              试试上传一张日落风景、人像自拍、铅笔速写或游戏截图，看看它更偏向<strong>文艺复兴光学写实</strong>，还是<strong>宋代诗意极简</strong>。
+            </p>
+          </div>
+
+          <div id="analyzerResults" class="hidden space-y-6">
+            <div class="flex items-start justify-between gap-4 border-b border-ink/15 pb-4">
+              <div>
+                <span id="analyzerBadge" class="text-[11px] tracking-[0.16em] block mb-1"></span>
+                <h3 id="analyzerVerdict" class="font-serif text-3xl sm:text-4xl font-semibold leading-tight"></h3>
+              </div>
+              <div id="analyzerSplitNumbers" class="font-mono text-xs text-ink/70 shrink-0 pt-1"></div>
+            </div>
+
+            <!-- 东西方总光谱条 -->
+            <div class="space-y-1.5">
+              <div class="flex justify-between text-xs">
+                <span class="text-ultramarine">西方倾向 (<span id="westPctLabel">50%</span>)</span>
+                <span class="text-seal">东方倾向 (<span id="eastPctLabel">50%</span>)</span>
+              </div>
+              <div class="w-full h-2 bg-ultramarine/20 overflow-hidden flex">
+                <div id="westBarFill" class="h-full bg-ultramarine transition-all duration-700" style="width: 50%"></div>
+                <div id="eastBarFill" class="h-full bg-seal transition-all duration-700" style="width: 50%"></div>
+              </div>
+            </div>
+
+            <div id="metricBreakdown" class="space-y-4"></div>
+
+            <div id="analyzerAdvice" class="border-l-2 border-ink/35 pl-4 text-xs sm:text-sm text-ink/80 leading-[1.8]"></div>
+
+            <p class="text-[11px] text-ink/45 leading-relaxed">
+              基于像素级启发式指标（亮度反差、饱和度、平缓留白区与边缘清晰度）计算，供视觉观察与趣味参考。
+            </p>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- =========================================================
+       第七章：视觉直觉测试
+       ========================================================= -->
+  <section id="quiz" class="py-16 sm:py-24 border-t border-ink/12">
+    <div class="max-w-2xl mx-auto px-5 sm:px-10 space-y-8">
+      <div class="text-center space-y-2">
+        <p class="text-[11px] tracking-[0.2em] text-seal">07 &mdash; 四题视觉自测</p>
+        <h2 class="font-serif text-3xl sm:text-5xl font-semibold leading-tight">哪种视觉直觉主导着你？</h2>
+        <p class="text-sm text-ink/70">测测你的眼光更偏向“文艺复兴建筑师”、“宋代山水卧游者”，还是“现代融汇派”。</p>
+      </div>
+
+      <div id="quizContainer" class="space-y-6 pt-2"></div>
+
+      <div id="quizResult" class="hidden text-center space-y-5 py-4">
+        <div id="resultBadge" class="text-[11px] tracking-[0.2em] text-seal"></div>
+        <h3 id="resultTitle" class="font-serif text-4xl sm:text-5xl font-semibold leading-tight"></h3>
+        <p id="resultDesc" class="text-sm sm:text-base text-ink/80 leading-[1.85]"></p>
+        <div id="resultTip" class="border-l-2 border-seal pl-4 text-xs sm:text-sm text-ink/80 text-left max-w-lg mx-auto leading-[1.8]"></div>
+        <button id="retakeQuizBtn" type="button" class="mt-2 text-xs tracking-[0.16em] text-ink hover:text-seal underline underline-offset-4 transition">
+          重新测试
+        </button>
+      </div>
+    </div>
+  </section>
+
+  <!-- =========================================================
+       文献来源、原始典籍与开放数字典藏
+       ========================================================= -->
+  <section id="sources" class="py-16 sm:py-24 border-t border-ink/12">
+    <div class="max-w-6xl mx-auto px-5 sm:px-10 space-y-12">
+      <div class="flex flex-col sm:flex-row sm:items-end justify-between gap-4">
+        <div class="space-y-2">
+          <p class="text-[11px] tracking-[0.2em] text-ultramarine">参考文献与开放档案馆</p>
+          <h2 class="font-serif text-3xl sm:text-5xl font-semibold">典籍出处与延伸探索</h2>
+        </div>
+        <a href="#prologue" class="text-xs tracking-[0.14em] text-ink/60 hover:text-seal underline underline-offset-4 transition">
+          &uarr; 返回序章
+        </a>
+      </div>
+
+      <div class="grid md:grid-cols-3 gap-10">
+        <div class="space-y-4">
+          <h3 class="text-xs tracking-[0.16em] text-ink/55 border-b border-ink/15 pb-2">01 &middot; 原始画论典籍 [1–4]</h3>
+          <ul class="space-y-4 text-sm text-ink/85">
+            <li id="ref-alberti" class="ref-item">
+              <strong class="block font-medium text-ink"><span class="font-mono text-[11px] text-seal mr-1">[1]</span> 莱昂·巴蒂斯塔·阿尔贝蒂《论绘画》（<em>De Pictura</em>，1435）</strong>
+              <span class="text-xs text-ink/65 leading-relaxed block mt-0.5">意大利文艺复兴奠基性画论，首次将绘画界定为遵循数学焦点透视的“敞开之窗”（<em>finestra aperta</em>）。</span>
+            </li>
+            <li id="ref-xiehe" class="ref-item">
+              <strong class="block font-medium text-ink"><span class="font-mono text-[11px] text-seal mr-1">[2]</span> 谢赫《古画品录》（南齐，约公元 550 年）</strong>
+              <span class="text-xs text-ink/65 leading-relaxed block mt-0.5">确立中国绘画“六法论”，将“气韵生动”置于形似之上，成为后世千余年品画的最高准则。</span>
+            </li>
+            <li id="ref-guoxi" class="ref-item">
+              <strong class="block font-medium text-ink"><span class="font-mono text-[11px] text-seal mr-1">[3]</span> 郭熙《林泉高致》（北宋，约 1072 年）</strong>
+              <span class="text-xs text-ink/65 leading-relaxed block mt-0.5">系统阐发山水“三远法”（高远、深远、平远），提出好山水当“可行、可望、可游、可居”。</span>
+            </li>
+            <li id="ref-sushi" class="ref-item">
+              <strong class="block font-medium text-ink"><span class="font-mono text-[11px] text-seal mr-1">[4]</span> 苏轼《题画诗文》（北宋，约 1080 年代）</strong>
+              <span class="text-xs text-ink/65 leading-relaxed block mt-0.5">写下名句“论画以形似，见与儿童邻”，奠定中国文人画重传神写意、抒发胸臆的美学基调。</span>
+            </li>
+          </ul>
+        </div>
+
+        <div class="space-y-4">
+          <h3 class="text-xs tracking-[0.16em] text-ink/55 border-b border-ink/15 pb-2">02 &middot; 权威美术史研究 [5–8]</h3>
+          <ul class="space-y-4 text-sm text-ink/85">
+            <li id="ref-sullivan" class="ref-item">
+              <strong class="block font-medium text-ink"><span class="font-mono text-[11px] text-seal mr-1">[5]</span> 苏立文（Michael Sullivan）《东西方艺术的交会》（1989）</strong>
+              <span class="text-xs text-ink/65 leading-relaxed block mt-0.5">加州大学出版社。中西艺术比较史经典，详述中欧绘画在哲学、媒材与技法上的分野及后世互鉴。</span>
+            </li>
+            <li id="ref-fong" class="ref-item">
+              <strong class="block font-medium text-ink"><span class="font-mono text-[11px] text-seal mr-1">[6]</span> 方闻（Wen C. Fong）《心印》（<em>Beyond Representation</em>，1992）</strong>
+              <span class="text-xs text-ink/65 leading-relaxed block mt-0.5">大都会艺术博物馆 / 耶鲁大学出版社。深入剖析宋元笔墨与书法如何将山水画升华为“心象山水”。</span>
+            </li>
+            <li id="ref-bush" class="ref-item">
+              <strong class="block font-medium text-ink"><span class="font-mono text-[11px] text-seal mr-1">[7]</span> 卜寿珊、施晓燕 编《中国早期画论》（<em>Early Chinese Texts on Painting</em>）</strong>
+              <span class="text-xs text-ink/65 leading-relaxed block mt-0.5">哈佛燕京学社 / 香港大学出版社（1985；2012 修订版）。国际学界通行的谢赫、郭熙、苏轼画论权威译注本。</span>
+            </li>
+            <li id="ref-gombrich" class="ref-item">
+              <strong class="block font-medium text-ink"><span class="font-mono text-[11px] text-seal mr-1">[8]</span> E. H. 贡布里希《艺术与错觉》（1960）及《艺术的故事》</strong>
+              <span class="text-xs text-ink/65 leading-relaxed block mt-0.5">费顿出版社。西方光学写实主义、透视法与明暗法演进史的里程碑著作。</span>
+            </li>
+          </ul>
+        </div>
+
+        <div class="space-y-4">
+          <h3 class="text-xs tracking-[0.16em] text-ink/55 border-b border-ink/15 pb-2">03 &middot; 免费高清数字典藏</h3>
+          <ul class="space-y-3.5 text-sm">
+            <li>
+              <a href="https://www.npm.gov.tw/" target="_blank" rel="noopener noreferrer" class="font-medium text-ultramarine hover:text-seal underline underline-offset-4 transition">台北故宫博物院数字典藏 &rarr;</a>
+              <p class="text-xs text-ink/65 mt-0.5">馆藏郭熙《早春图》、梁楷《泼墨仙人图》、马远《山径春行图》等传世名迹。</p>
+            </li>
+            <li>
+              <a href="https://www.metmuseum.org/toah/" target="_blank" rel="noopener noreferrer" class="font-medium text-ultramarine hover:text-seal underline underline-offset-4 transition">大都会艺术博物馆：艺术史年表 &rarr;</a>
+              <p class="text-xs text-ink/65 mt-0.5">收录关于中国山水画、文人画论、文艺复兴透视与巴洛克光影的策展专题文章。</p>
+            </li>
+            <li>
+              <a href="https://www.nationalgallery.org.uk/paintings/explore-the-paintings" target="_blank" rel="noopener noreferrer" class="font-medium text-ultramarine hover:text-seal underline underline-offset-4 transition">伦敦国家美术馆 &rarr;</a>
+              <p class="text-xs text-ink/65 mt-0.5">可超高清放大细览扬·凡·艾克《阿尔诺芬尼夫妇像》及众多欧洲油画大师名作。</p>
+            </li>
+            <li>
+              <a href="https://artsandculture.google.com/" target="_blank" rel="noopener noreferrer" class="font-medium text-ultramarine hover:text-seal underline underline-offset-4 transition">Google 艺术与文化 &rarr;</a>
+              <p class="text-xs text-ink/65 mt-0.5">十亿像素级细部浏览，清晰可见油彩罩染层与千年绢丝纹理。</p>
+            </li>
+          </ul>
+        </div>
+      </div>
+
+      <!-- 图像版权与来源说明 -->
+      <div class="pt-6 border-t border-ink/12 text-[11px] text-ink/55 leading-relaxed space-y-2">
+        <p>
+          <strong class="text-ink/80">历史传世名画（维基共享资源 · 公有领域）：</strong>
+          拉斐尔《雅典学院》（1509–1511，梵蒂冈宗座宫）；
+          郭熙《早春图》（1072，台北故宫博物院）；
+          卡拉瓦乔《圣马太蒙召》（1599–1600，罗马圣王路易堂）；
+          梁楷《泼墨仙人图》（约 1200，台北故宫博物院）；
+          扬·凡·艾克《阿尔诺芬尼夫妇像》（1434，伦敦国家美术馆）；
+          马远《山径春行图》（约 1190，台北故宫博物院）；
+          黄公望《富春山居图》（1350，浙江省博物馆）。
+        </p>
+        <p>
+          <strong class="text-ink/80">现代生活实景照片（维基共享资源 · 知识共享许可）：</strong>
+          Blender Cycles 路径追踪渲染图 (CC BY-SA 4.0)；
+          黄山风景 by Chi King (CC BY 2.0)；
+          纽约时代广场 by Sam Valadi (CC BY 2.0)；
+          芝加哥密歇根大道苹果零售店 (Wikimedia Commons CC BY-SA 4.0)；
+          <em>Film Noir</em> by Johannes &Oslash;stby (CC BY-SA 2.0)；
+          <em>Cumulus clouds panorama</em> by Fir0002/Flagstaffotos (CC BY-NC 3.0 / GFDL)；
+          <em>Scrolling on phone</em> by Japanexperterna.se (CC BY-SA 2.0)；
+          <em>Shallow Depth of Field with Bokeh</em> by Chokity (CC BY 3.0)；
+          <em>Li River, mountain tops in the fog</em> by Arian Zwegers (CC BY 2.0)；
+          <em>Oil paints, one with wax</em> by Rhododendrites (CC BY-SA 4.0)；
+          《圆相》书法 by 柴田勘十郎二十世 (CC BY-SA 3.0)。
+        </p>
+      </div>
+    </div>
+  </section>
+
+  <!-- =========================================================
+       名画高清放大灯箱弹窗
+       ========================================================= -->
+  <div id="artLightbox" class="fixed inset-0 z-50 hidden bg-charcoal/95 backdrop-blur-sm p-4 sm:p-8 flex items-center justify-center" role="dialog" aria-modal="true" aria-labelledby="lightboxTitle">
+    <div class="relative max-w-4xl w-full bg-paper overflow-hidden shadow-2xl flex flex-col max-h-[90vh]">
+      <div class="flex items-center justify-between px-6 py-4 border-b border-ink/15">
+        <h3 id="lightboxTitle" class="font-serif text-xl sm:text-2xl font-semibold text-ink pr-4"></h3>
+        <button id="closeLightboxBtn" type="button" aria-label="关闭放大窗口" class="text-xs tracking-widest text-ink/65 hover:text-seal transition">
+          关闭 &times;
+        </button>
+      </div>
+      <div class="flex-1 overflow-auto bg-[#111214] flex items-center justify-center p-4">
+        <img id="lightboxImg" src="" alt="" class="max-h-[65vh] w-auto object-contain" />
+      </div>
+      <div class="px-6 py-4 bg-paper border-t border-ink/12">
+        <p id="lightboxCaption" class="text-xs sm:text-sm text-ink/80 leading-[1.8]"></p>
+      </div>
+    </div>
+  </div>
+
+  <!-- =========================================================
+       页脚
+       ========================================================= -->
+  <footer class="py-12 bg-charcoal text-paper/70">
+    <div class="max-w-6xl mx-auto px-5 sm:px-10 flex flex-col sm:flex-row items-center justify-between gap-4">
+      <div class="see-mark-trigger flex items-center gap-3">
+        <svg viewBox="0 0 64 64" class="see-mark w-7 h-7 text-paper shrink-0" aria-hidden="true">
+          <path class="rev-s" fill="currentColor" d="M10.5 13.0 C15.8 12.2, 22.8 11.0, 27.6 10.2 C29.6 9.9, 30.6 11.6, 30.1 13.6 L28.6 28.4 C28.4 30.2, 27.2 31.0, 25.4 31.2 L15.4 32.2 L14.6 50.4 L27.4 49.0 C29.4 48.8, 30.0 51.6, 28.0 52.4 C22.8 53.6, 16.4 54.4, 11.4 54.8 C9.8 54.9, 9.4 53.5, 9.6 51.6 L10.6 30.4 C10.8 28.6, 12.0 27.8, 13.8 27.6 L24.4 26.6 L25.6 14.4 C21.2 15.1, 15.6 15.9, 11.0 16.4 C9.0 16.6, 8.6 13.3, 10.5 13.0 Z" />
+          <path fill="currentColor" d="M35.2 12.8 C40.5 12.2, 48.2 10.8, 54.4 9.6 C56.2 9.3, 57.2 11.6, 55.4 12.6 C50.4 14.0, 42.6 14.9, 38.8 15.3 L38.5 20.1 C42.4 19.6, 47.0 18.9, 51.0 18.2 C52.6 17.9, 53.4 20.1, 51.6 20.9 C47.6 21.8, 42.6 22.4, 38.4 22.8 L38.1 27.4 C43.2 27.0, 49.4 26.1, 54.8 25.0 C56.6 24.7, 57.6 27.2, 55.6 28.0 C49.4 29.4, 41.6 30.3, 35.6 30.6 C34.0 30.7, 33.6 29.3, 33.8 27.6 L34.6 15.0 C34.7 13.7, 34.0 12.9, 35.2 12.8 Z" />
+          <path fill="currentColor" d="M34.4 36.6 C40.2 36.0, 48.6 34.6, 55.6 33.2 C57.4 32.8, 58.6 35.3, 56.6 36.2 C51.2 37.6, 42.6 38.6, 38.4 39.0 L38.0 44.2 C42.4 43.7, 47.8 42.9, 52.2 42.1 C53.8 41.8, 54.6 44.1, 52.8 44.8 C48.4 45.7, 42.4 46.4, 37.9 46.8 L37.6 52.0 C43.6 51.6, 50.8 50.6, 57.2 49.4 C59.2 49.0, 60.2 52.0, 58.0 52.8 C51.0 54.4, 41.8 55.3, 34.8 55.6 C33.0 55.7, 32.8 54.2, 33.0 52.4 L33.8 38.8 C33.9 37.6, 33.2 36.7, 34.4 36.6 Z" />
+          <circle cx="57.2" cy="57.6" r="2.4" fill="#C83E2B" />
+        </svg>
+        <span class="font-serif text-xl text-paper">两种观看之道</span>
+      </div>
+      <p class="text-[11px] tracking-[0.16em] text-paper/45">中西绘画视觉导览</p>
+      <a href="#top" class="text-[11px] tracking-[0.16em] text-paper/75 hover:text-[#FDE6A8] transition">返回顶部 &uarr;</a>
+    </div>
+  </footer>
+
+  <script>
+    (function () {
+      'use strict';
+
+      /* ---------------------------------------------------------
+         0. 移动端菜单与高分屏画布自适应工具
+         --------------------------------------------------------- */
+      const mobileMenuBtn = document.getElementById('mobileMenuBtn');
+      const mobileMenu = document.getElementById('mobileMenu');
+      if (mobileMenuBtn && mobileMenu) {
+        mobileMenuBtn.addEventListener('click', () => mobileMenu.classList.toggle('hidden'));
+        mobileMenu.querySelectorAll('a').forEach(link => {
+          link.addEventListener('click', () => mobileMenu.classList.add('hidden'));
+        });
+      }
+
+      function sizeCanvas(canvas) {
+        if (!canvas || !canvas.parentElement) return { ctx: null, w: 0, h: 0 };
+        const rect = canvas.parentElement.getBoundingClientRect();
+        const w = Math.max(Math.round(rect.width), 300);
+        const h = Math.max(Math.round(rect.height), 180);
+        const dpr = Math.min(window.devicePixelRatio || 1, 2);
+        canvas.width = Math.round(w * dpr);
+        canvas.height = Math.round(h * dpr);
+        const ctx = canvas.getContext('2d');
+        ctx.setTransform(dpr, 0, 0, dpr, 0, 0);
+        return { ctx, w, h };
+      }
+
+      /* ---------------------------------------------------------
+         0B. 全宽轮播主视觉与可拖拽 X 光拉幕
+         --------------------------------------------------------- */
+      const heroSlides = [
+        {
+          eyebrow: '01 / 空间与透视',
+          headline: '一扇固定的窗，或一座可游可居的山水世界。',
+          whisper: '左右拖动中间的拉幕线，揭开藏在传世名画之下的空间几何骨架。',
+          pair: '拉斐尔 (1509)  ×  郭熙 (1072)',
+          leftAlt: '拉斐尔《雅典学院》（1509–1511）',
+          rightAlt: '北宋 郭熙《早春图》（1072）',
+          leftImg: 'https://commons.wikimedia.org/wiki/Special:FilePath/%22The_School_of_Athens%22_by_Raffaello_Sanzio_da_Urbino.jpg?width=1000',
+          rightImg: 'https://commons.wikimedia.org/wiki/Special:FilePath/Guo_Xi_Early_Spring.jpg?width=900',
+          svg: `
+            <g stroke="#FDE6A8" stroke-width="1.5" opacity="0.82">
+              <line x1="300" y1="290" x2="0" y2="30" /><line x1="300" y1="290" x2="600" y2="30" />
+              <line x1="300" y1="290" x2="0" y2="165" /><line x1="300" y1="290" x2="600" y2="165" />
+              <line x1="300" y1="290" x2="0" y2="540" /><line x1="300" y1="290" x2="600" y2="540" />
+              <line x1="300" y1="290" x2="155" y2="560" /><line x1="300" y1="290" x2="445" y2="560" />
+              <line x1="0" y1="290" x2="600" y2="290" stroke-dasharray="8 6" opacity="0.6" />
+            </g>
+            <circle cx="300" cy="290" r="18" fill="none" stroke="#C83E2B" stroke-width="2.5" />
+            <circle cx="300" cy="290" r="5.5" fill="#C83E2B" />
+            <g stroke="#F5F1E8" stroke-width="1.2" stroke-dasharray="6 6" opacity="0.45">
+              <line x1="650" y1="185" x2="1150" y2="185" /><line x1="650" y1="375" x2="1150" y2="375" />
+            </g>
+            <path d="M880 510 C800 420, 1020 355, 920 265 C830 185, 975 130, 910 55" fill="none" stroke="#C83E2B" stroke-width="3.8" stroke-linecap="round" stroke-dasharray="10 8" />
+            <circle cx="880" cy="510" r="5.5" fill="#FDE6A8" /><circle cx="920" cy="265" r="5.5" fill="#FDE6A8" /><circle cx="910" cy="55" r="6.5" fill="#C83E2B" />
+          `
+        },
+        {
+          eyebrow: '02 / 光影与气韵',
+          headline: '以聚光灯雕刻立体，或以一息笔墨写意传神。',
+          whisper: '先别急着翻书，轻轻拖动拉幕，感受光束与墨势截然不同的律动。',
+          pair: '卡拉瓦乔 (1600)  ×  梁楷 (约 1200)',
+          leftAlt: '卡拉瓦乔《圣马太蒙召》（1599–1600）',
+          rightAlt: '南宋 梁楷《泼墨仙人图》（约 1200）',
+          leftImg: 'https://commons.wikimedia.org/wiki/Special:FilePath/The_Calling_of_Saint_Matthew_by_Carvaggio.jpg?width=1000',
+          rightImg: 'https://commons.wikimedia.org/wiki/Special:FilePath/Immortal_in_Splashed_Ink.jpg?width=900',
+          svg: `
+            <defs>
+              <linearGradient id="heroBeam" x1="1" y1="0" x2="0" y2="1">
+                <stop offset="0%" stop-color="#FDE6A8" stop-opacity="0.52" /><stop offset="100%" stop-color="#FDE6A8" stop-opacity="0.02" />
+              </linearGradient>
+            </defs>
+            <polygon points="595,15 600,190 190,480 45,350" fill="url(#heroBeam)" />
+            <line x1="590" y1="30" x2="110" y2="395" stroke="#FDE6A8" stroke-width="2.2" stroke-dasharray="10 7" />
+            <circle cx="220" cy="335" r="38" fill="none" stroke="#FDE6A8" stroke-width="1.8" />
+            <circle cx="465" cy="305" r="28" fill="none" stroke="#FDE6A8" stroke-width="1.8" stroke-dasharray="5 5" />
+            <path d="M845 180 Q795 315 865 445" fill="none" stroke="#C83E2B" stroke-width="4" stroke-linecap="round" stroke-dasharray="12 8" />
+            <path d="M975 185 Q1035 310 955 440" fill="none" stroke="#C83E2B" stroke-width="4" stroke-linecap="round" stroke-dasharray="12 8" />
+            <circle cx="910" cy="145" r="34" fill="none" stroke="#F5F1E8" stroke-width="1.8" stroke-dasharray="5 5" />
+          `
+        },
+        {
+          eyebrow: '03 / 计白当黑（留白）',
+          headline: '为什么“留白”至今仍在定义现代极简设计？',
+          whisper: '从十二世纪的南宋绢本册页，到你掌中的现代屏幕——拖动拉幕，看见虚空的张力。',
+          pair: '马远 (约 1190)  ×  苹果极简建筑',
+          leftAlt: '南宋 马远《山径春行图》（约 1190）',
+          rightAlt: '芝加哥密歇根大道苹果零售店建筑',
+          leftImg: 'https://commons.wikimedia.org/wiki/Special:FilePath/Ma_Yuan_Walking_on_Path_in_Spring.jpg?width=1000',
+          rightImg: 'https://commons.wikimedia.org/wiki/Special:FilePath/Apple_Store,_Michigan_Avenue,_Streeterville,_Chicago,_IL.jpg?width=1000',
+          svg: `
+            <line x1="55" y1="535" x2="555" y2="35" stroke="#C83E2B" stroke-width="2.8" stroke-dasharray="10 8" />
+            <rect x="360" y="65" width="185" height="140" fill="none" stroke="#FDE6A8" stroke-width="1.8" stroke-dasharray="6 5" />
+            <circle cx="235" cy="385" r="34" fill="none" stroke="#FDE6A8" stroke-width="2.2" />
+            <rect x="660" y="75" width="480" height="390" fill="none" stroke="#F5F1E8" stroke-width="1.4" stroke-dasharray="8 8" opacity="0.6" />
+            <line x1="600" y1="280" x2="1200" y2="280" stroke="#C83E2B" stroke-width="1.8" stroke-dasharray="8 6" opacity="0.85" />
+            <circle cx="900" cy="280" r="56" fill="none" stroke="#FDE6A8" stroke-width="2.2" />
+          `
+        }
+      ];
+
+      let heroIndex = 0, heroPaused = false, heroCurtainPct = 42, heroDragging = false, heroElapsed = 0;
+      const HERO_DURATION = 6500;
+      const heroStage = document.getElementById('heroStage');
+      const heroLeftImg = document.getElementById('heroLeftImg');
+      const heroRightImg = document.getElementById('heroRightImg');
+      const heroRevealLayer = document.getElementById('heroRevealLayer');
+      const heroRevealSvg = document.getElementById('heroRevealSvg');
+      const heroDivider = document.getElementById('heroDivider');
+      const heroEyebrow = document.getElementById('heroEyebrow');
+      const heroHeadline = document.getElementById('heroHeadline');
+      const heroWhisper = document.getElementById('heroWhisper');
+      const heroCaptionPair = document.getElementById('heroCaptionPair');
+      const heroPauseBtn = document.getElementById('heroPauseBtn');
+      const heroProgressBar = document.getElementById('heroProgressBar');
+
+      function setHeroCurtain(pct) {
+        heroCurtainPct = Math.max(4, Math.min(96, pct));
+        if (heroRevealLayer) heroRevealLayer.style.clipPath = `inset(0 ${100 - heroCurtainPct}% 0 0)`;
+        if (heroDivider) heroDivider.style.left = `${heroCurtainPct}%`;
+      }
+
+      function renderHeroSlide(idx) {
+        heroIndex = idx % heroSlides.length;
+        heroElapsed = 0;
+        if (heroProgressBar) heroProgressBar.style.width = '0%';
+        const s = heroSlides[heroIndex];
+        if (heroLeftImg) {
+          heroLeftImg.onerror = () => {
+            heroLeftImg.onerror = null;
+            heroLeftImg.src = `https://placehold.co/800x600/161513/F5F1E8?text=${encodeURIComponent(s.leftAlt)}`;
+          };
+          heroLeftImg.alt = s.leftAlt;
+          heroLeftImg.src = s.leftImg;
+        }
+        if (heroRightImg) {
+          heroRightImg.onerror = () => {
+            heroRightImg.onerror = null;
+            heroRightImg.src = `https://placehold.co/800x600/1D1B18/F5F1E8?text=${encodeURIComponent(s.rightAlt)}`;
+          };
+          heroRightImg.alt = s.rightAlt;
+          heroRightImg.src = s.rightImg;
+        }
+        if (heroRevealSvg) heroRevealSvg.innerHTML = s.svg;
+        if (heroEyebrow) heroEyebrow.textContent = s.eyebrow;
+        if (heroHeadline) heroHeadline.textContent = s.headline;
+        if (heroWhisper) heroWhisper.textContent = s.whisper;
+        if (heroCaptionPair) heroCaptionPair.textContent = s.pair;
+
+        document.querySelectorAll('.hero-dot').forEach(btn => {
+          const active = Number(btn.dataset.heroIdx) === heroIndex;
+          btn.className = active
+            ? 'hero-dot px-2.5 py-1 border border-white/40 text-white bg-white/10 transition'
+            : 'hero-dot px-2.5 py-1 border border-white/15 text-white/55 hover:text-white transition';
+        });
+      }
+
+      function updatePauseBtnUI() {
+        if (heroPauseBtn) heroPauseBtn.innerHTML = heroPaused ? '&#9654; 播放' : '&#10074;&#10074; 暂停';
+      }
+
+      if (heroPauseBtn) {
+        heroPauseBtn.addEventListener('click', () => {
+          heroPaused = !heroPaused;
+          updatePauseBtnUI();
+        });
+      }
+      document.querySelectorAll('.hero-dot').forEach(btn => {
+        btn.addEventListener('click', () => renderHeroSlide(Number(btn.dataset.heroIdx)));
+      });
+
+      if (heroStage) {
+        const updateFromEvent = (e) => {
+          const rect = heroStage.getBoundingClientRect();
+          const clientX = e.touches ? e.touches[0].clientX : e.clientX;
+          setHeroCurtain(((clientX - rect.left) / rect.width) * 100);
+        };
+        heroStage.addEventListener('pointerdown', (e) => {
+          if (e.target.closest('a, button')) return;
+          heroDragging = true;
+          heroPaused = true;
+          updatePauseBtnUI();
+          heroStage.setPointerCapture(e.pointerId);
+          updateFromEvent(e);
+        });
+        heroStage.addEventListener('pointermove', (e) => { if (heroDragging) updateFromEvent(e); });
+        const stopHeroDrag = () => { heroDragging = false; };
+        heroStage.addEventListener('pointerup', stopHeroDrag);
+        heroStage.addEventListener('pointercancel', stopHeroDrag);
+      }
+
+      setInterval(() => {
+        if (heroPaused || heroDragging) return;
+        heroElapsed += 100;
+        if (heroProgressBar) heroProgressBar.style.width = `${Math.min(100, (heroElapsed / HERO_DURATION) * 100)}%`;
+        if (heroElapsed >= HERO_DURATION) renderHeroSlide(heroIndex + 1);
+      }, 100);
+
+      /* ---------------------------------------------------------
+         1. 第一章：交互式空间透视变形实验室
+         --------------------------------------------------------- */
+      const perspectiveCanvas = document.getElementById('perspectiveCanvas');
+      const perspMorphSlider = document.getElementById('perspMorphSlider');
+      const btnWestPersp = document.getElementById('btnWestPersp');
+      const btnEastPersp = document.getElementById('btnEastPersp');
+      const perspInfoBox = document.getElementById('perspInfoBox');
+      let perspPointer = { x: 0.5, y: 0.5, active: false };
+
+      function updatePerspUI(val) {
+        const isEast = val >= 50;
+        if (btnWestPersp && btnEastPersp) {
+          btnWestPersp.className = !isEast
+            ? 'pb-1 border-b border-ultramarine text-ultramarine font-medium transition'
+            : 'pb-1 border-b border-transparent text-ink/50 hover:text-ink transition';
+          btnEastPersp.className = isEast
+            ? 'pb-1 border-b border-seal text-seal font-medium transition'
+            : 'pb-1 border-b border-transparent text-ink/50 hover:text-ink transition';
+        }
+        if (!perspInfoBox) return;
+
+        if (val < 35) {
+          perspInfoBox.innerHTML = `
+            <p class="text-[11px] tracking-[0.16em] text-ultramarine">西方焦点透视 &middot; 约 1415 年</p>
+            <h4 class="font-serif text-3xl font-semibold leading-tight">锁定在一双眼睛的定点</h4>
+            <p class="text-sm text-ink/75 leading-[1.8]">由<strong>布鲁内莱斯基</strong>与<strong>阿尔贝蒂</strong>确立，将画布视作一扇透明玻璃窗，所有平行线依数学法则汇聚于唯一的<strong>灭点（Vanishing Point）</strong>。</p>
+            <ul class="space-y-1.5 text-xs sm:text-sm text-ink/75 pt-1 leading-relaxed">
+              <li><strong>时间静止：</strong>定格在单一站位的精确一瞬间。</li>
+              <li><strong>满幅涂绘：</strong>画面不留空白，以维持逼真的光学幻象。</li>
+            </ul>
+          `;
+        } else if (val <= 65) {
+          perspInfoBox.innerHTML = `
+            <p class="text-[11px] tracking-[0.16em] text-ink/60">空间变形中 &middot; ${val}%</p>
+            <h4 class="font-serif text-3xl font-semibold leading-tight">解开相机的三脚架</h4>
+            <p class="text-sm text-ink/75 leading-[1.8]">观察严谨的地面透视网格如何逐渐消融为<strong>流动的云雾带</strong>，单一地平线由此舒展为层层叠置的纵向山水空间。</p>
+          `;
+        } else {
+          perspInfoBox.innerHTML = `
+            <p class="text-[11px] tracking-[0.16em] text-seal">中国三远法 &middot; 公元 1072 年</p>
+            <h4 class="font-serif text-3xl font-semibold leading-tight">可以步入其中的长卷</h4>
+            <p class="text-sm text-ink/75 leading-[1.8]">北宋大师<strong>郭熙</strong>将<strong>高远、深远、平远</strong>三重视角融于一卷。观者的视线沿着溪流、雾谷与山峰缓缓登临。</p>
+            <ul class="space-y-1.5 text-xs sm:text-sm text-ink/75 pt-1 leading-relaxed">
+              <li><strong>时间流动：</strong>读画宛如一场真正的林泉卧游。</li>
+              <li><strong>气韵留白：</strong>未着墨的云雾隔出深邃无垠的空间感。</li>
+            </ul>
+          `;
+        }
+      }
+
+      function drawPerspectiveLab() {
+        const { ctx, w, h } = sizeCanvas(perspectiveCanvas);
+        if (!ctx) return;
+
+        const t = (perspMorphSlider ? Number(perspMorphSlider.value) : 0) / 100;
+        const lerp = (a, b, k) => a + (b - a) * k;
+
+        const skyGrad = ctx.createLinearGradient(0, 0, 0, h);
+        skyGrad.addColorStop(0, `rgb(${Math.round(lerp(34, 242, t))}, ${Math.round(lerp(66, 236, t))}, ${Math.round(lerp(124, 224, t))})`);
+        skyGrad.addColorStop(0.58, `rgb(${Math.round(lerp(122, 245, t))}, ${Math.round(lerp(156, 240, t))}, ${Math.round(lerp(196, 230, t))})`);
+        skyGrad.addColorStop(1, `rgb(${Math.round(lerp(228, 236, t))}, ${Math.round(lerp(192, 228, t))}, ${Math.round(lerp(144, 212, t))})`);
+        ctx.fillStyle = skyGrad;
+        ctx.fillRect(0, 0, w, h);
+
+        const horizonY = h * lerp(0.56, 0.42, t);
+        const vpX = w * (0.5 + (perspPointer.active ? (perspPointer.x - 0.5) * 0.25 * (1 - t) : 0));
+
+        if (t < 0.95) {
+          ctx.save();
+          ctx.globalAlpha = Math.max(0, 1 - t * 1.15);
+          ctx.fillStyle = '#3A3228';
+          ctx.fillRect(0, horizonY, w, h - horizonY);
+          ctx.strokeStyle = '#E6B87A';
+          ctx.lineWidth = 1;
+          for (let i = -5; i <= 5; i++) {
+            ctx.beginPath();
+            ctx.moveTo(vpX, horizonY);
+            ctx.lineTo(vpX + i * w * 0.22, h);
+            ctx.stroke();
+          }
+          for (let j = 1; j <= 5; j++) {
+            const y = horizonY + Math.pow(j / 5, 1.8) * (h - horizonY);
+            ctx.beginPath();
+            ctx.moveTo(0, y);
+            ctx.lineTo(w, y);
+            ctx.stroke();
+          }
+          ctx.setLineDash([5, 4]);
+          ctx.strokeStyle = '#FDE6A8';
+          ctx.beginPath();
+          ctx.moveTo(0, horizonY);
+          ctx.lineTo(w, horizonY);
+          ctx.stroke();
+          ctx.setLineDash([]);
+          ctx.fillStyle = '#B83827';
+          ctx.beginPath();
+          ctx.arc(vpX, horizonY, 5.5, 0, Math.PI * 2);
+          ctx.fill();
+          ctx.strokeStyle = '#FFFFFF';
+          ctx.lineWidth = 1.8;
+          ctx.stroke();
+          ctx.restore();
+        }
+
+        ctx.save();
+        const peakLift = lerp(0, -h * 0.22, t);
+        const peakGrad = ctx.createLinearGradient(0, h * 0.08, 0, h * 0.65);
+        peakGrad.addColorStop(0, t > 0.5 ? 'rgba(32, 34, 31, 0.88)' : 'rgba(46, 68, 102, 0.75)');
+        peakGrad.addColorStop(1, t > 0.5 ? 'rgba(242, 236, 224, 0.05)' : 'rgba(98, 122, 152, 0.4)');
+        ctx.fillStyle = peakGrad;
+        ctx.beginPath();
+        ctx.moveTo(w * 0.14, horizonY + 12);
+        ctx.quadraticCurveTo(w * 0.34, h * 0.34 + peakLift, w * 0.52, h * 0.42 + peakLift * 0.7);
+        ctx.quadraticCurveTo(w * 0.68, h * 0.24 + peakLift, w * 0.86, horizonY + 12);
+        ctx.closePath();
+        ctx.fill();
+        ctx.restore();
+
+        if (t > 0.1) {
+          ctx.save();
+          ctx.globalAlpha = t * 0.88;
+          ctx.fillStyle = '#F3EDE0';
+          ctx.beginPath();
+          ctx.ellipse(w * 0.5, h * 0.54, w * 0.55, h * 0.08, 0, 0, Math.PI * 2);
+          ctx.fill();
+          ctx.restore();
+        }
+
+        ctx.save();
+        const midGrad = ctx.createLinearGradient(0, h * 0.45, 0, h * 0.85);
+        midGrad.addColorStop(0, t > 0.5 ? 'rgba(24, 24, 22, 0.92)' : 'rgba(54, 74, 58, 0.9)');
+        midGrad.addColorStop(1, t > 0.5 ? 'rgba(48, 50, 46, 0.18)' : 'rgba(36, 48, 38, 0.95)');
+        ctx.fillStyle = midGrad;
+        ctx.beginPath();
+        ctx.moveTo(0, h * 0.82);
+        ctx.quadraticCurveTo(w * 0.22, h * lerp(0.58, 0.52, t), w * 0.44, h * lerp(0.68, 0.62, t));
+        ctx.quadraticCurveTo(w * 0.72, h * lerp(0.55, 0.49, t), w, h * 0.76);
+        ctx.lineTo(w, h);
+        ctx.lineTo(0, h);
+        ctx.closePath();
+        ctx.fill();
+
+        const pavX = w * 0.68;
+        const pavY = h * lerp(0.61, 0.56, t);
+        ctx.fillStyle = '#171614';
+        ctx.beginPath();
+        ctx.moveTo(pavX - 16, pavY);
+        ctx.lineTo(pavX, pavY - 9);
+        ctx.lineTo(pavX + 16, pavY);
+        ctx.closePath();
+        ctx.fill();
+        ctx.fillRect(pavX - 10, pavY, 2, 11);
+        ctx.fillRect(pavX + 8, pavY, 2, 11);
+        ctx.restore();
+
+        if (t > 0.35) {
+          ctx.save();
+          ctx.globalAlpha = Math.min(1, (t - 0.35) * 1.5);
+          ctx.strokeStyle = '#B83827';
+          ctx.lineWidth = 1.8;
+          ctx.setLineDash([6, 4]);
+          ctx.beginPath();
+          ctx.moveTo(w * 0.24, h * 0.86);
+          ctx.bezierCurveTo(w * 0.18, h * 0.68, w * 0.68, h * 0.64, w * 0.64, h * 0.25);
+          ctx.stroke();
+          ctx.setLineDash([]);
+
+          const zoneLabels = [
+            { y: h * 0.18, text: '高远 · 仰视山巅', band: 0 },
+            { y: h * 0.52, text: '深远 · 窥探山后', band: 1 },
+            { y: h * 0.85, text: '平远 · 眺望远峰', band: 2 }
+          ];
+          const activeBand = perspPointer.active ? Math.min(2, Math.floor(perspPointer.y * 3)) : -1;
+          zoneLabels.forEach(z => {
+            const isHot = z.band === activeBand;
+            ctx.fillStyle = isHot ? '#B83827' : 'rgba(18, 19, 22, 0.84)';
+            ctx.fillRect(14, z.y - 11, 116, 21);
+            ctx.fillStyle = '#F5F1E8';
+            ctx.font = '500 10.5px "Noto Sans SC", sans-serif';
+            ctx.fillText(z.text, 22, z.y + 3);
+          });
+          ctx.restore();
+        }
+      }
+
+      if (perspMorphSlider) {
+        perspMorphSlider.addEventListener('input', () => {
+          updatePerspUI(Number(perspMorphSlider.value));
+          drawPerspectiveLab();
+        });
+      }
+      if (btnWestPersp) btnWestPersp.addEventListener('click', () => { perspMorphSlider.value = 0; updatePerspUI(0); drawPerspectiveLab(); });
+      if (btnEastPersp) btnEastPersp.addEventListener('click', () => { perspMorphSlider.value = 100; updatePerspUI(100); drawPerspectiveLab(); });
+      if (perspectiveCanvas) {
+        const updatePt = (e) => {
+          const rect = perspectiveCanvas.getBoundingClientRect();
+          perspPointer.x = Math.max(0, Math.min(1, (e.clientX - rect.left) / rect.width));
+          perspPointer.y = Math.max(0, Math.min(1, (e.clientY - rect.top) / rect.height));
+          perspPointer.active = true;
+          drawPerspectiveLab();
+        };
+        perspectiveCanvas.addEventListener('pointermove', updatePt);
+        perspectiveCanvas.addEventListener('pointerdown', updatePt);
+        perspectiveCanvas.addEventListener('pointerleave', () => { perspPointer.active = false; drawPerspectiveLab(); });
+      }
+
+      /* ---------------------------------------------------------
+         2. 第二章：明暗对照法与水墨干湿模拟器
+         --------------------------------------------------------- */
+      const chiaroscuroCanvas = document.getElementById('chiaroscuroCanvas');
+      const lightAngleSlider = document.getElementById('lightAngleSlider');
+      const lightAngleLabel = document.getElementById('lightAngleLabel');
+
+      function drawChiaroscuro() {
+        const { ctx, w, h } = sizeCanvas(chiaroscuroCanvas);
+        if (!ctx) return;
+
+        const angleDeg = lightAngleSlider ? Number(lightAngleSlider.value) : -35;
+        const rad = (angleDeg * Math.PI) / 180;
+        if (lightAngleLabel) {
+          const side = angleDeg < -10 ? '左侧光' : angleDeg > 10 ? '右侧光' : '顶光';
+          lightAngleLabel.textContent = `${angleDeg > 0 ? '+' : ''}${angleDeg}° ${side}`;
+        }
+
+        const bgGrad = ctx.createRadialGradient(w * 0.5 + Math.sin(rad) * w * 0.38, h * 0.18, 12, w * 0.5, h * 0.55, w * 0.78);
+        bgGrad.addColorStop(0, '#3C3022');
+        bgGrad.addColorStop(0.55, '#15120F');
+        bgGrad.addColorStop(1, '#070606');
+        ctx.fillStyle = bgGrad;
+        ctx.fillRect(0, 0, w, h);
+
+        const floorY = h * 0.74;
+        ctx.fillStyle = '#1D1814';
+        ctx.fillRect(0, floorY, w, h - floorY);
+
+        const cx = w * 0.5, cy = h * 0.52, r = Math.min(w, h) * 0.23;
+        const shadowOffsetX = -Math.sin(rad) * r * 1.85;
+        const shadowWidth = r * (1.25 + Math.abs(Math.sin(rad)) * 0.8);
+
+        ctx.fillStyle = 'rgba(0, 0, 0, 0.78)';
+        ctx.beginPath();
+        ctx.ellipse(cx + shadowOffsetX, floorY + 6, shadowWidth, r * 0.24, 0, 0, Math.PI * 2);
+        ctx.fill();
+
+        const lightX = cx + Math.sin(rad) * w * 0.42;
+        const lightY = h * 0.08;
+        const beamGrad = ctx.createLinearGradient(lightX, lightY, cx, floorY);
+        beamGrad.addColorStop(0, 'rgba(253, 230, 168, 0.32)');
+        beamGrad.addColorStop(1, 'rgba(253, 230, 168, 0.0)');
+        ctx.fillStyle = beamGrad;
+        ctx.beginPath();
+        ctx.moveTo(lightX - 14, lightY);
+        ctx.lineTo(lightX + 14, lightY);
+        ctx.lineTo(cx + r * 1.4, floorY + 20);
+        ctx.lineTo(cx - r * 1.4, floorY + 20);
+        ctx.closePath();
+        ctx.fill();
+
+        const hiX = cx + Math.sin(rad) * r * 0.52;
+        const hiY = cy - Math.cos(rad) * r * 0.48;
+        const sphereGrad = ctx.createRadialGradient(hiX, hiY, r * 0.08, cx, cy, r * 1.15);
+        sphereGrad.addColorStop(0, '#FFF6DC');
+        sphereGrad.addColorStop(0.28, '#D8A964');
+        sphereGrad.addColorStop(0.68, '#5C3C20');
+        sphereGrad.addColorStop(1, '#120C08');
+        ctx.fillStyle = sphereGrad;
+        ctx.beginPath();
+        ctx.arc(cx, cy, r, 0, Math.PI * 2);
+        ctx.fill();
+
+        ctx.fillStyle = '#FDE6A8';
+        ctx.beginPath();
+        ctx.arc(lightX, lightY, 6.5, 0, Math.PI * 2);
+        ctx.fill();
+      }
+      if (lightAngleSlider) lightAngleSlider.addEventListener('input', drawChiaroscuro);
+
+      const brushworkCanvas = document.getElementById('brushworkCanvas');
+      const inkStyleSlider = document.getElementById('inkStyleSlider');
+      const inkStyleLabel = document.getElementById('inkStyleLabel');
+
+      function drawBrushwork() {
+        const { ctx, w, h } = sizeCanvas(brushworkCanvas);
+        if (!ctx) return;
+
+        const wetness = (inkStyleSlider ? Number(inkStyleSlider.value) : 45) / 100;
+        if (inkStyleLabel) {
+          if (wetness < 0.3) inkStyleLabel.textContent = '枯笔飞白';
+          else if (wetness < 0.7) inkStyleLabel.textContent = '润笔中和';
+          else inkStyleLabel.textContent = '豪放泼墨';
+        }
+
+        ctx.fillStyle = '#EFECE3';
+        ctx.fillRect(0, 0, w, h);
+
+        if (wetness > 0.18) {
+          const washGrad = ctx.createRadialGradient(w * 0.48, h * 0.58, 10, w * 0.48, h * 0.58, w * 0.42);
+          washGrad.addColorStop(0, `rgba(28, 30, 27, ${wetness * 0.42})`);
+          washGrad.addColorStop(0.6, `rgba(42, 44, 40, ${wetness * 0.16})`);
+          washGrad.addColorStop(1, 'rgba(239, 236, 227, 0)');
+          ctx.fillStyle = washGrad;
+          ctx.beginPath();
+          ctx.ellipse(w * 0.48, h * 0.62, w * 0.42, h * 0.3, -0.08, 0, Math.PI * 2);
+          ctx.fill();
+        }
+
+        ctx.save();
+        ctx.lineCap = 'round';
+        const layers = wetness < 0.35 ? 14 : 6;
+        for (let i = 0; i < layers; i++) {
+          const offset = (i - layers / 2) * (wetness < 0.35 ? 2.4 : 4.5);
+          ctx.strokeStyle = `rgba(23, 22, 20, ${wetness < 0.35 ? 0.28 + (i % 3) * 0.18 : 0.18 + (1 - wetness) * 0.35})`;
+          ctx.lineWidth = wetness < 0.35 ? 1.5 + (i % 3) : 6 + wetness * 16;
+          if (wetness < 0.35) ctx.setLineDash([12 + i * 2, 4 + (i % 4) * 3]);
+          else ctx.setLineDash([]);
+
+          ctx.beginPath();
+          ctx.moveTo(w * 0.1, h * 0.82 + offset * 0.5);
+          ctx.bezierCurveTo(w * 0.32, h * 0.26 + offset, w * 0.54, h * 0.28 + offset, w * 0.88, h * 0.78 + offset * 0.6);
+          ctx.stroke();
+        }
+        ctx.setLineDash([]);
+
+        ctx.strokeStyle = 'rgba(23, 22, 20, 0.85)';
+        ctx.lineWidth = 2.4;
+        ctx.beginPath();
+        ctx.moveTo(w * 0.78, h * 0.88);
+        ctx.quadraticCurveTo(w * 0.75, h * 0.52, w * 0.81, h * 0.22);
+        ctx.stroke();
+
+        [[0.79, 0.34, -22, 10], [0.79, 0.35, -16, 22], [0.80, 0.28, 18, 14]].forEach(([lx, ly, dx, dy]) => {
+          ctx.beginPath();
+          ctx.moveTo(w * lx, h * ly);
+          ctx.quadraticCurveTo(w * lx + dx * 0.5, h * ly + dy * 0.2, w * lx + dx, h * ly + dy);
+          ctx.stroke();
+        });
+
+        ctx.fillStyle = '#B83827';
+        ctx.fillRect(w - 40, 18, 20, 20);
+        ctx.fillStyle = '#F5F1E8';
+        ctx.font = '600 11px "Noto Serif SC", serif';
+        ctx.textAlign = 'center';
+        ctx.fillText('墨', w - 30, 32);
+        ctx.restore();
+      }
+      if (inkStyleSlider) inkStyleSlider.addEventListener('input', drawBrushwork);
+
+      /* ---------------------------------------------------------
+         3. 第三章：宣纸水墨与油画画板
+         --------------------------------------------------------- */
+      const inkDrawCanvas = document.getElementById('inkDrawCanvas');
+      const clearInkBtn = document.getElementById('clearInkBtn');
+      const inkHint = document.getElementById('inkHint');
+      let inkCtx = null, inkDrawing = false, lastInkPt = null;
+
+      function initInkSandbox() {
+        const sized = sizeCanvas(inkDrawCanvas);
+        if (!sized.ctx) return;
+        inkCtx = sized.ctx;
+        inkCtx.fillStyle = '#EFE9DA';
+        inkCtx.fillRect(0, 0, sized.w, sized.h);
+        if (inkHint) inkHint.classList.remove('hidden');
+      }
+
+      function getLocalPt(canvas, e) {
+        const rect = canvas.getBoundingClientRect();
+        return { x: e.clientX - rect.left, y: e.clientY - rect.top, t: performance.now() };
+      }
+
+      if (inkDrawCanvas) {
+        inkDrawCanvas.addEventListener('pointerdown', (e) => {
+          if (!inkCtx) initInkSandbox();
+          inkDrawing = true;
+          inkDrawCanvas.setPointerCapture(e.pointerId);
+          lastInkPt = getLocalPt(inkDrawCanvas, e);
+          if (inkHint) inkHint.classList.add('hidden');
+          inkCtx.fillStyle = 'rgba(23, 22, 20, 0.55)';
+          inkCtx.beginPath();
+          inkCtx.arc(lastInkPt.x, lastInkPt.y, 6, 0, Math.PI * 2);
+          inkCtx.fill();
+        });
+        inkDrawCanvas.addEventListener('pointermove', (e) => {
+          if (!inkDrawing || !inkCtx || !lastInkPt) return;
+          const pt = getLocalPt(inkDrawCanvas, e);
+          const speed = Math.hypot(pt.x - lastInkPt.x, pt.y - lastInkPt.y) / Math.max(1, pt.t - lastInkPt.t);
+          const width = Math.max(2, Math.min(18, 16 - speed * 8));
+          const alpha = Math.max(0.25, Math.min(0.88, 0.85 - speed * 0.25));
+          if (speed < 0.45) {
+            inkCtx.fillStyle = 'rgba(23, 22, 20, 0.08)';
+            inkCtx.beginPath();
+            inkCtx.arc(pt.x, pt.y, width * 0.95, 0, Math.PI * 2);
+            inkCtx.fill();
+          }
+          inkCtx.strokeStyle = `rgba(23, 22, 20, ${alpha})`;
+          inkCtx.lineWidth = width;
+          inkCtx.lineCap = 'round';
+          inkCtx.beginPath();
+          inkCtx.moveTo(lastInkPt.x, lastInkPt.y);
+          inkCtx.lineTo(pt.x, pt.y);
+          inkCtx.stroke();
+          lastInkPt = pt;
+        });
+        const stopInk = () => { inkDrawing = false; lastInkPt = null; };
+        inkDrawCanvas.addEventListener('pointerup', stopInk);
+        inkDrawCanvas.addEventListener('pointercancel', stopInk);
+      }
+      if (clearInkBtn) clearInkBtn.addEventListener('click', initInkSandbox);
+
+      const oilDrawCanvas = document.getElementById('oilDrawCanvas');
+      const undoOilBtn = document.getElementById('undoOilBtn');
+      const clearOilBtn = document.getElementById('clearOilBtn');
+      const oilHint = document.getElementById('oilHint');
+      const oilSwatches = document.querySelectorAll('.oil-swatch');
+      let oilCtx = null, oilDrawing = false, lastOilPt = null, activeOilColor = '#22427C', oilHistory = [];
+
+      function saveOilSnapshot() {
+        if (!oilDrawCanvas || !oilCtx) return;
+        try {
+          if (oilHistory.length >= 20) oilHistory.shift();
+          oilHistory.push(oilCtx.getImageData(0, 0, oilDrawCanvas.width, oilDrawCanvas.height));
+        } catch (err) { console.error(err); }
+      }
+
+      function initOilSandbox() {
+        const sized = sizeCanvas(oilDrawCanvas);
+        if (!sized.ctx) return;
+        oilCtx = sized.ctx;
+        oilCtx.fillStyle = '#27231F';
+        oilCtx.fillRect(0, 0, sized.w, sized.h);
+        oilHistory = [];
+        saveOilSnapshot();
+        if (oilHint) oilHint.classList.remove('hidden');
+      }
+
+      oilSwatches.forEach(swatch => {
+        swatch.addEventListener('click', () => {
+          activeOilColor = swatch.dataset.oilColor || '#22427C';
+          oilSwatches.forEach(s => s.classList.remove('ring-2', 'ring-offset-2', 'ring-offset-paper', 'ring-ink'));
+          swatch.classList.add('ring-2', 'ring-offset-2', 'ring-offset-paper', 'ring-ink');
+        });
+      });
+
+      if (oilDrawCanvas) {
+        oilDrawCanvas.addEventListener('pointerdown', (e) => {
+          if (!oilCtx) initOilSandbox();
+          saveOilSnapshot();
+          oilDrawing = true;
+          oilDrawCanvas.setPointerCapture(e.pointerId);
+          lastOilPt = getLocalPt(oilDrawCanvas, e);
+          if (oilHint) oilHint.classList.add('hidden');
+          // 落笔即点涂颜料，确保单击与短点触同样有反馈
+          oilCtx.fillStyle = activeOilColor;
+          oilCtx.beginPath();
+          oilCtx.arc(lastOilPt.x, lastOilPt.y, 7, 0, Math.PI * 2);
+          oilCtx.fill();
+        });
+        oilDrawCanvas.addEventListener('pointermove', (e) => {
+          if (!oilDrawing || !oilCtx || !lastOilPt) return;
+          const pt = getLocalPt(oilDrawCanvas, e);
+          oilCtx.strokeStyle = activeOilColor;
+          oilCtx.lineWidth = 14;
+          oilCtx.lineCap = 'round';
+          oilCtx.beginPath();
+          oilCtx.moveTo(lastOilPt.x, lastOilPt.y);
+          oilCtx.lineTo(pt.x, pt.y);
+          oilCtx.stroke();
+          oilCtx.strokeStyle = 'rgba(255, 255, 255, 0.14)';
+          oilCtx.lineWidth = 4;
+          oilCtx.beginPath();
+          oilCtx.moveTo(lastOilPt.x - 2, lastOilPt.y - 2);
+          oilCtx.lineTo(pt.x - 2, pt.y - 2);
+          oilCtx.stroke();
+          lastOilPt = pt;
+        });
+        const stopOil = () => { oilDrawing = false; lastOilPt = null; };
+        oilDrawCanvas.addEventListener('pointerup', stopOil);
+        oilDrawCanvas.addEventListener('pointercancel', stopOil);
+      }
+      if (undoOilBtn) undoOilBtn.addEventListener('click', () => { if (oilCtx && oilHistory.length > 1) oilCtx.putImageData(oilHistory.pop(), 0, 0); });
+      if (clearOilBtn) clearOilBtn.addEventListener('click', initOilSandbox);
+
+      /* ---------------------------------------------------------
+         4. 第四章：画幅热点交互与名画 X 光说明
+         --------------------------------------------------------- */
+      const hotspotData = {
+        w_frame: { tag: '西方油画 · 标记 W1', color: 'text-ultramarine', title: '鎏金画框 = 光学窗口的边界', desc: '厚重的木质镀金画框将画作与墙壁物理隔开，强化了阿尔贝蒂“透过窗户窥见三维房间”的沉浸幻象。', modern: '宽银幕电影画幅或显示器边框，将视线牢牢锁定在单一视口之中。' },
+        w_human: { tag: '西方油画 · 标记 W2', color: 'text-ultramarine', title: '人类主角稳居画面中心', desc: '植根于古希腊人文主义传统，欧洲绘画将人体解剖、神情与身份推向视觉核心，人物常占画幅高度的 70%–85%。', modern: '杂志封面、肖像特写以及手机“人像模式”皆延续了这种以人为中心的构图。' },
+        w_full: { tag: '西方油画 · 标记 W3', color: 'text-ultramarine', title: '满幅涂绘（不留空白画布）', desc: '裸露未涂的画布会瞬间打破现实错觉。从天空、阴影到地面，每一毫米都须覆以层层油彩罩染。', modern: '虚幻引擎（Unreal Engine）等写实 3D 渲染中，每一处表面都必须贴图与烘焙光照。' },
+        w_sign: { tag: '西方油画 · 标记 W4', color: 'text-ultramarine', title: '低调克制的画家落款', desc: '当大师在角落签下名字，作品便宣告终结。藏家绝不会在画面上题字或盖章。', modern: '电影片尾的导演署名，或摄影师角落里克制的水印。' },
+        poem: { tag: '中国手卷 · 标记 C1', color: 'text-seal', title: '诗、书、画“三绝”合一', desc: '若在《蒙娜丽莎》的天空上题诗会被视作破坏原作；但在中国画中，诗词、书法与绘画共生共鸣，构成完整的多媒介艺术。', modern: '在摄影作品上搭配精炼诗意的排版文案，让文字与画面彼此升华。' },
+        human: { tag: '中国手卷 · 标记 C2', color: 'text-seal', title: '渺小人物作客于天地自然', desc: '孤舟渔父或林下高士在巍峨群山面前刻意画得极小——这体现了道家“天人合一”的谦卑宇宙观。', modern: '《沙丘》或《塞尔达传说》中，渺小主角面对无垠天际的宏大航拍远景。' },
+        liubai: { tag: '中国手卷 · 标记 C3', color: 'text-seal', title: '留白 —— 计白当黑的活性空间', desc: '未着笔墨的绢纸绝非“未画完”，它会自然幻化为云雾、晴空或静水，邀请观者的想象力共同完成画境。', modern: '苹果、Notion、无印良品等极简设计：慷慨的留白让核心内容更显从容清晰。' },
+        seals: { tag: '中国手卷 · 标记 C4', color: 'text-seal', title: '朱砂鉴藏印 = 跨越百年的社交史', desc: '数百年间，帝王、诗人、好友纷纷在卷上钤印题跋，令一幅画卷演变为跨越世代的文化雅集与对话。', modern: '社交平台上随时间层层累加的点赞、评论、转发与弹幕。' }
+      };
+
+      const hotspotPanel = document.getElementById('hotspotPanel');
+      const hotspotEls = document.querySelectorAll('.scroll-hotspot');
+      function activateHotspot(spot) {
+        const info = hotspotData[spot.dataset.spot];
+        if (!info || !hotspotPanel) return;
+        hotspotEls.forEach(el => el.classList.remove('is-active'));
+        spot.classList.add('is-active');
+        hotspotPanel.innerHTML = `
+          <div class="md:col-span-8 space-y-1.5">
+            <div class="text-[11px] tracking-[0.14em] ${info.color}">${info.tag}</div>
+            <h4 class="font-serif text-2xl sm:text-3xl font-semibold">${info.title}</h4>
+            <p class="text-sm text-ink/80 leading-[1.8]">${info.desc}</p>
+          </div>
+          <div class="md:col-span-4 border-l border-ink/20 pl-5 text-xs sm:text-sm text-ink/75 leading-[1.8]">
+            <span class="text-[11px] tracking-wider block text-ink/50 mb-1">现代回响</span>
+            ${info.modern}
+          </div>
+        `;
+      }
+      hotspotEls.forEach(spot => {
+        const coreCircle = spot.querySelectorAll('circle')[1];
+        if (coreCircle) coreCircle.classList.add('hotspot-core');
+        spot.setAttribute('tabindex', '0');
+        spot.setAttribute('role', 'button');
+        const spotInfo = hotspotData[spot.dataset.spot];
+        if (spotInfo) spot.setAttribute('aria-label', `${spotInfo.tag}：${spotInfo.title}`);
+        spot.addEventListener('click', () => activateHotspot(spot));
+        spot.addEventListener('keydown', (e) => {
+          if (e.key === 'Enter' || e.key === ' ') {
+            e.preventDefault();
+            activateHotspot(spot);
+          }
+        });
+      });
+      const defaultSpot = document.querySelector('.scroll-hotspot[data-spot="poem"]');
+      if (defaultSpot) defaultSpot.classList.add('is-active');
+
+      const xrayInsights = {
+        '1': {
+          low: '<strong>纯粹原作：</strong>并置欣赏拉斐尔文艺复兴壁画与北宋郭熙立轴。向右拖动滑块，叠加两者的空间结构线。',
+          mid: '<strong>部分透视：</strong>拉斐尔的建筑拱顶与地砖严密汇聚于柏拉图与亚里士多德之间的唯一焦点，而郭熙在纵轴上叠置了三重视点。',
+          high: '<strong>完全透视：</strong>西方单一固定数学灭点 vs. 中国高远、深远、平远“三远法”的 S 形卧游路径。'
+        },
+        '2': {
+          low: '<strong>纯粹原作：</strong>对比卡拉瓦乔戏剧化的暗室油画与梁楷的减笔泼墨纸本。向右拖动滑块，查看光束与笔势。',
+          mid: '<strong>部分透视：</strong>卡拉瓦乔以一道斜向聚光束劈开黑暗，而梁楷依靠迅疾的书法墨韵挥洒成形，全画不设投影。',
+          high: '<strong>完全透视：</strong>巴洛克暗色调主义（Tenebrism）的立体光影雕刻 vs. 一气呵成的干湿泼墨写意能量。'
+        },
+        '3': {
+          low: '<strong>纯粹原作：</strong>对比扬·凡·艾克的显微级油画写实与南宋马远的绢本册页。向右拖动滑块，查看人物比例与留白。',
+          mid: '<strong>部分透视：</strong>人物占据凡·艾克室内画幅约 80% 高度，而马远将高士收束于左下角，留出约 60% 的通透留白。',
+          high: '<strong>完全透视：</strong>满幅油彩罩染与人文主体中心 vs. “马一角”对角平衡、空中题诗与计白当黑的虚空意境。'
+        }
+      };
+
+      document.querySelectorAll('.xray-slider').forEach(slider => {
+        const group = slider.dataset.xrayGroup;
+        const overlays = document.querySelectorAll(`.xray-overlay[data-xray-group="${group}"]`);
+        const labelEl = document.getElementById(`xrayLabel${group}`);
+        const insightEl = document.getElementById(`xrayInsight${group}`);
+        const applyXray = (val) => {
+          overlays.forEach(ov => { ov.style.opacity = (val / 100).toFixed(2); });
+          if (labelEl) labelEl.textContent = val <= 10 ? `${val}% 纯粹原作` : val < 75 ? `${val}% 部分透视` : `${val}% 完全透视`;
+          if (insightEl && xrayInsights[group]) insightEl.innerHTML = val <= 15 ? xrayInsights[group].low : val < 75 ? xrayInsights[group].mid : xrayInsights[group].high;
+        };
+        slider.addEventListener('input', (e) => applyXray(Number(e.target.value)));
+        applyXray(Number(slider.value));
+      });
+
+      /* ---------------------------------------------------------
+         5. 第五章：现代生活分类筛选与概念图/实景图渐变
+         --------------------------------------------------------- */
+      const filterBtns = document.querySelectorAll('.filter-btn');
+      const modernCards = document.querySelectorAll('.modern-card');
+      filterBtns.forEach(btn => {
+        btn.addEventListener('click', () => {
+          const f = btn.dataset.filter;
+          filterBtns.forEach(b => { b.className = 'filter-btn pb-1 border-b border-transparent text-ink/50 hover:text-ink transition'; });
+          btn.className = 'filter-btn pb-1 border-b border-ink text-ink font-medium transition';
+          modernCards.forEach(card => card.classList.toggle('hidden', f !== 'all' && card.dataset.category !== f));
+        });
+      });
+
+      const modernXraySlider = document.getElementById('modernXraySlider');
+      const modernXrayInsight = document.getElementById('modernXrayInsight');
+      const modernConceptSvgs = document.querySelectorAll('.modern-concept-svg');
+      const modernPhotoCredits = document.querySelectorAll('.modern-photo-credit');
+      const modernPresetBtns = document.querySelectorAll('.modern-preset-btn');
+
+      function updateModernXray(val) {
+        modernConceptSvgs.forEach(svg => { svg.style.opacity = ((100 - val) / 100).toFixed(2); });
+        modernPhotoCredits.forEach(el => { el.style.opacity = val >= 20 ? ((val - 20) / 80).toFixed(2) : '0'; });
+        modernPresetBtns.forEach(btn => {
+          const isActive = Math.abs(val - Number(btn.dataset.modernPreset)) <= 10;
+          btn.className = isActive
+            ? 'modern-preset-btn text-seal font-semibold underline underline-offset-4 transition'
+            : 'modern-preset-btn text-ink/55 hover:text-ink transition';
+        });
+        if (modernXrayInsight) {
+          modernXrayInsight.innerHTML = val <= 15
+            ? '<strong>概念示意图：</strong>提炼核心视觉对比的极简蓝图。向右拖动滑块，渐变为真实世界实景。'
+            : val < 85
+              ? `<strong>${val}% 混合透视：</strong>直观对照概念骨架如何精准映射到真实的 3D 渲染、现代建筑、电影光影与禅宗墨迹上。`
+              : '<strong>100% 现实实景：</strong>真实的 3D 光追渲染、建筑摄影、电影布光、传世手卷与书法作品（附知识共享及公有领域署名）。';
+        }
+      }
+
+      if (modernXraySlider) {
+        modernXraySlider.addEventListener('input', (e) => updateModernXray(Number(e.target.value)));
+        modernPresetBtns.forEach(btn => btn.addEventListener('click', () => {
+          const v = Number(btn.dataset.modernPreset);
+          modernXraySlider.value = v;
+          syncRangeFill(modernXraySlider);
+          updateModernXray(v);
+        }));
+        updateModernXray(Number(modernXraySlider.value));
+      }
+
+      /* ---------------------------------------------------------
+         5B. 所有滑块的实时进度条填色同步
+         --------------------------------------------------------- */
+      function syncRangeFill(el) {
+        if (!el) return;
+        const min = Number(el.min || 0);
+        const max = Number(el.max || 100);
+        const val = Number(el.value || 0);
+        const pct = max > min ? ((val - min) / (max - min)) * 100 : 0;
+        el.style.setProperty('--fill', `${pct}%`);
+      }
+
+      document.querySelectorAll('input[type="range"]').forEach(slider => {
+        syncRangeFill(slider);
+        slider.addEventListener('input', () => syncRangeFill(slider));
+      });
+      if (btnWestPersp) btnWestPersp.addEventListener('click', () => syncRangeFill(perspMorphSlider));
+      if (btnEastPersp) btnEastPersp.addEventListener('click', () => syncRangeFill(perspMorphSlider));
+
+      /* ---------------------------------------------------------
+         6. 第六章：本地浏览器美学光谱分析仪
+         --------------------------------------------------------- */
+      const artFileInput = document.getElementById('artFileInput');
+      const uploadDropzone = document.getElementById('uploadDropzone');
+      const analyzerDisplayCanvas = document.getElementById('analyzerDisplayCanvas');
+      const analyzerEmptyState = document.getElementById('analyzerEmptyState');
+      const analyzerPreviewWrap = document.getElementById('analyzerPreviewWrap');
+      const analyzerResults = document.getElementById('analyzerResults');
+      const importInkBtn = document.getElementById('importInkBtn');
+      const importOilBtn = document.getElementById('importOilBtn');
+      let analyzedBuffers = { original: null, edges: null, chiaroscuro: null, w: 0, h: 0 };
+
+      function renderAnalyzerLens(lens) {
+        document.querySelectorAll('.lens-btn').forEach(btn => {
+          const active = btn.dataset.lens === lens;
+          btn.className = active
+            ? 'lens-btn pb-0.5 border-b border-ink text-ink font-medium transition'
+            : 'lens-btn pb-0.5 border-b border-transparent text-ink/50 hover:text-ink transition';
+        });
+        const imgData = analyzedBuffers[lens];
+        if (!imgData || !analyzerDisplayCanvas) return;
+        analyzerDisplayCanvas.width = analyzedBuffers.w;
+        analyzerDisplayCanvas.height = analyzedBuffers.h;
+        analyzerDisplayCanvas.getContext('2d').putImageData(imgData, 0, 0);
+      }
+
+      document.querySelectorAll('.lens-btn').forEach(btn => btn.addEventListener('click', () => renderAnalyzerLens(btn.dataset.lens)));
+
+      function analyzeImageSource(sourceEl, srcWidth, srcHeight) {
+        try {
+          const maxDim = 260;
+          const scale = Math.min(maxDim / Math.max(srcWidth, 1), maxDim / Math.max(srcHeight, 1), 1);
+          const w = Math.max(Math.round(srcWidth * scale), 16);
+          const h = Math.max(Math.round(srcHeight * scale), 16);
+
+          const off = document.createElement('canvas');
+          off.width = w; off.height = h;
+          const ctx = off.getContext('2d');
+          ctx.drawImage(sourceEl, 0, 0, w, h);
+
+          const origData = ctx.getImageData(0, 0, w, h);
+          const data = origData.data;
+          const n = w * h;
+          const lum = new Float32Array(n);
+          const hist = new Uint32Array(256);
+          let satSum = 0, darkPixels = 0, brightPixels = 0;
+
+          for (let i = 0; i < n; i++) {
+            const idx = i * 4;
+            const r = data[idx] / 255, g = data[idx + 1] / 255, b = data[idx + 2] / 255;
+            const l = 0.299 * r + 0.587 * g + 0.114 * b;
+            lum[i] = l;
+            hist[Math.min(255, Math.max(0, Math.round(l * 255)))]++;
+            if (l < 0.22) darkPixels++;
+            if (l > 0.78) brightPixels++;
+            const maxC = Math.max(r, g, b), minC = Math.min(r, g, b);
+            satSum += maxC === 0 ? 0 : (maxC - minC) / maxC;
+          }
+
+          let cum = 0, p10 = 0, p90 = 255;
+          for (let v = 0; v < 256; v++) {
+            cum += hist[v];
+            if (cum >= n * 0.1 && p10 === 0) p10 = v;
+            if (cum >= n * 0.9) { p90 = v; break; }
+          }
+          const dynamicRange = (p90 - p10) / 255;
+          const darkRatio = darkPixels / n;
+          const avgSat = satSum / n;
+
+          const blockSize = 8;
+          let totalBlocks = 0, calmBlocks = 0;
+          for (let by = 0; by + blockSize <= h; by += blockSize) {
+            for (let bx = 0; bx + blockSize <= w; bx += blockSize) {
+              let sum = 0, sumSq = 0;
+              for (let dy = 0; dy < blockSize; dy++) {
+                for (let dx = 0; dx < blockSize; dx++) {
+                  const val = lum[(by + dy) * w + (bx + dx)];
+                  sum += val; sumSq += val * val;
+                }
+              }
+              const mean = sum / (blockSize * blockSize);
+              if (Math.sqrt(Math.max(0, sumSq / (blockSize * blockSize) - mean * mean)) < 0.045) calmBlocks++;
+              totalBlocks++;
+            }
+          }
+          const liubaiRatio = totalBlocks > 0 ? calmBlocks / totalBlocks : 0;
+
+          const edgeImg = ctx.createImageData(w, h);
+          const chiarImg = ctx.createImageData(w, h);
+          // 预先填充边界与默认不透明像素，消除 1px 透明黑边
+          for (let i = 0; i < n; i++) {
+            const idx = i * 4;
+            edgeImg.data[idx] = 245; edgeImg.data[idx + 1] = 240; edgeImg.data[idx + 2] = 228; edgeImg.data[idx + 3] = 255;
+            const lv = lum[i];
+            if (lv > 0.75) { chiarImg.data[idx] = 248; chiarImg.data[idx + 1] = 216; chiarImg.data[idx + 2] = 132; }
+            else if (lv < 0.25) { chiarImg.data[idx] = 18; chiarImg.data[idx + 1] = 24; chiarImg.data[idx + 2] = 44; }
+            else { const m = Math.round(lv * 190); chiarImg.data[idx] = m; chiarImg.data[idx + 1] = m; chiarImg.data[idx + 2] = Math.round(m * 1.05); }
+            chiarImg.data[idx + 3] = 255;
+          }
+          let strongEdges = 0;
+          for (let y = 1; y < h - 1; y++) {
+            for (let x = 1; x < w - 1; x++) {
+              const i = y * w + x;
+              const gx = -lum[i - w - 1] + lum[i - w + 1] - 2 * lum[i - 1] + 2 * lum[i + 1] - lum[i + w - 1] + lum[i + w + 1];
+              const gy = -lum[i - w - 1] - 2 * lum[i - w] - lum[i - w + 1] + lum[i + w - 1] + 2 * lum[i + w] + lum[i + w + 1];
+              const mag = Math.min(1, Math.hypot(gx, gy) * 0.75);
+              if (mag > 0.22) strongEdges++;
+              const idx = i * 4;
+              const inkVal = Math.round((1 - mag) * 245);
+              edgeImg.data[idx] = inkVal; edgeImg.data[idx + 1] = Math.round(inkVal * 0.98); edgeImg.data[idx + 2] = Math.round(inkVal * 0.93); edgeImg.data[idx + 3] = 255;
+            }
+          }
+
+          analyzedBuffers = { original: origData, edges: edgeImg, chiaroscuro: chiarImg, w, h };
+
+          const eastSpaceScore = Math.round(Math.min(100, Math.max(0, liubaiRatio * 125)));
+          const eastPaletteScore = Math.round(Math.min(100, Math.max(0, (1 - avgSat * 1.65) * 100)));
+          const eastLightScore = Math.round(Math.min(100, Math.max(0, (1 - Math.min(1, dynamicRange * 0.75 + darkRatio * 0.95)) * 100)));
+          const eastLineScore = Math.round(Math.min(100, Math.max(0, (strongEdges / Math.max(n, 1)) * 240 + (brightPixels / n) * 45)));
+          const eastTotal = Math.round(eastSpaceScore * 0.30 + eastPaletteScore * 0.30 + eastLightScore * 0.25 + eastLineScore * 0.15);
+          const westTotal = 100 - eastTotal;
+
+          analyzerEmptyState.classList.add('hidden');
+          analyzerPreviewWrap.classList.remove('hidden');
+          analyzerResults.classList.remove('hidden');
+          renderAnalyzerLens('original');
+
+          document.getElementById('westPctLabel').textContent = `${westTotal}%`;
+          document.getElementById('eastPctLabel').textContent = `${eastTotal}%`;
+          document.getElementById('westBarFill').style.width = `${westTotal}%`;
+          document.getElementById('eastBarFill').style.width = `${eastTotal}%`;
+          document.getElementById('analyzerSplitNumbers').textContent = `西 ${westTotal}% · 东 ${eastTotal}%`;
+
+          const badgeEl = document.getElementById('analyzerBadge');
+          const verdictEl = document.getElementById('analyzerVerdict');
+          const adviceEl = document.getElementById('analyzerAdvice');
+
+          if (eastTotal >= 62) {
+            badgeEl.className = 'text-[11px] tracking-[0.16em] block mb-1 text-seal';
+            badgeEl.textContent = '东方美学倾向';
+            verdictEl.textContent = '宋韵诗意极简派';
+            adviceEl.innerHTML = '<strong>解读：</strong>慷慨的平缓留白、克制雅致的色调或利落的线描轮廓，赋予了这幅画面近似中国水墨手卷的静谧气韵。';
+          } else if (westTotal >= 62) {
+            badgeEl.className = 'text-[11px] tracking-[0.16em] block mb-1 text-ultramarine';
+            badgeEl.textContent = '西方美学倾向';
+            verdictEl.textContent = '文艺复兴与巴洛克写实派';
+            adviceEl.innerHTML = '<strong>解读：</strong>饱满的色彩纯度、鲜明的明暗反差（Chiaroscuro）以及充实的满幅细节，赋予画面经典的西方光学立体纵深。';
+          } else {
+            badgeEl.className = 'text-[11px] tracking-[0.16em] block mb-1 text-ink/60';
+            badgeEl.textContent = '东西融汇平衡';
+            verdictEl.textContent = '当代视觉融汇派';
+            adviceEl.innerHTML = '<strong>解读：</strong>你的作品恰好位于当代电影、动画与先锋摄影最迷人的交汇处——既有西方的光影纵深，又保有东方的呼吸留白。';
+          }
+
+          const metrics = [
+            { label: '呼吸空间（留白 vs. 满幅）', eastScore: eastSpaceScore, detail: eastSpaceScore >= 55 ? `约 ${Math.round(liubaiRatio * 100)}% 平缓开阔区域 —— 呼应中国画的虚空留白。` : `约 ${Math.round((1 - liubaiRatio) * 100)}% 画面充实饱满 —— 延续西方满幅沉浸构图。` },
+            { label: '色彩克制（墨韵 vs. 油彩）', eastScore: eastPaletteScore, detail: eastPaletteScore >= 55 ? '色调素雅或偏单色 —— 契合水墨设色的克制美学。' : '色彩浓郁饱满 —— 呼应西方油彩与透明罩染的色度张力。' },
+            { label: '光影分布（散射均光 vs. 明暗聚光）', eastScore: eastLightScore, detail: eastLightScore >= 55 ? '光线分布柔和均匀 —— 偏向超时空的散射光感。' : '暗部深邃、高光明亮 —— 呈现典型的巴洛克明暗对照效果。' },
+            { label: '造型结构（线描骨法 vs. 块面体量）', eastScore: eastLineScore, detail: eastLineScore >= 55 ? '在开阔底色上呈现清晰的线性轮廓。' : '以柔和明暗过渡塑出三维块面体量。' }
+          ];
+
+          document.getElementById('metricBreakdown').innerHTML = metrics.map(m => `
+            <div class="space-y-1">
+              <div class="flex items-center justify-between text-[11px]">
+                <span class="text-ink/80">${m.label}</span>
+                <span class="font-mono ${m.eastScore >= 50 ? 'text-seal' : 'text-ultramarine'}">${m.eastScore >= 50 ? `东方 ${m.eastScore}%` : `西方 ${100 - m.eastScore}%`}</span>
+              </div>
+              <div class="w-full h-1.5 bg-ink/10 overflow-hidden">
+                <div class="h-full ${m.eastScore >= 50 ? 'bg-seal' : 'bg-ultramarine'} transition-all duration-500" style="width: ${m.eastScore >= 50 ? m.eastScore : (100 - m.eastScore)}%"></div>
+              </div>
+              <p class="text-[11px] text-ink/60">${m.detail}</p>
+            </div>
+          `).join('');
+        } catch (err) { console.error('分析仪错误:', err); }
+      }
+
+      const uploadErrorMsg = document.getElementById('uploadErrorMsg');
+      function showUploadError(msg) {
+        if (!uploadErrorMsg) return;
+        if (msg) {
+          uploadErrorMsg.textContent = msg;
+          uploadErrorMsg.classList.remove('hidden');
+        } else {
+          uploadErrorMsg.textContent = '';
+          uploadErrorMsg.classList.add('hidden');
+        }
+      }
+
+      function handleUploadedFile(file) {
+        if (!file) return;
+        if (!file.type || !file.type.startsWith('image/')) {
+          showUploadError('请上传图片格式的文件（支持 JPG、PNG 或 WEBP）。');
+          return;
+        }
+        showUploadError('');
+        const reader = new FileReader();
+        reader.onload = (ev) => {
+          const img = new Image();
+          img.onload = () => analyzeImageSource(img, img.naturalWidth, img.naturalHeight);
+          img.onerror = () => showUploadError('图片读取失败，请尝试更换一张图片。');
+          img.src = ev.target.result;
+        };
+        reader.readAsDataURL(file);
+      }
+
+      if (artFileInput) artFileInput.addEventListener('change', (e) => { if (e.target.files && e.target.files[0]) handleUploadedFile(e.target.files[0]); });
+      if (uploadDropzone) {
+        ['dragenter', 'dragover'].forEach(ev => uploadDropzone.addEventListener(ev, (e) => { e.preventDefault(); uploadDropzone.classList.add('border-seal', 'bg-paper'); }));
+        ['dragleave', 'drop'].forEach(ev => uploadDropzone.addEventListener(ev, (e) => { e.preventDefault(); uploadDropzone.classList.remove('border-seal', 'bg-paper'); }));
+        uploadDropzone.addEventListener('drop', (e) => { const f = e.dataTransfer && e.dataTransfer.files && e.dataTransfer.files[0]; if (f) handleUploadedFile(f); });
+      }
+      if (importInkBtn) importInkBtn.addEventListener('click', () => analyzeImageSource(inkDrawCanvas, inkDrawCanvas.width, inkDrawCanvas.height));
+      if (importOilBtn) importOilBtn.addEventListener('click', () => analyzeImageSource(oilDrawCanvas, oilDrawCanvas.width, oilDrawCanvas.height));
+
+      /* ---------------------------------------------------------
+         7. 视觉直觉测试
+         --------------------------------------------------------- */
+      const quizQuestions = [
+        { q: '01 — 当你面对群山举起相机时，更倾向于拍下哪一幕？', options: [{ text: '黄金时刻的一张锐利定格：戏剧性的斜射光影与清晰纵深。', type: 'west' }, { text: '云雾缭绕的一组静谧片段：捕捉山间若有似无的意境。', type: 'east' }] },
+        { q: '02 — 写文章、做设计或编曲时，你最顺手的创作方式是？', options: [{ text: '层层搭建、反复打磨修改，直到每个细节都严丝合缝。', type: 'west' }, { text: '进入心流状态，不加犹豫地一气呵成，保留最鲜活的原生力量。', type: 'east' }] },
+        { q: '03 — 哪一种电子游戏世界更能瞬间吸引你？', options: [{ text: '超写实 3D 光线追踪、电影级布光与细腻逼真的人物建模。', type: 'west' }, { text: '风格化美术指导、辽阔留白的天际与令人屏息的东方静谧感。', type: 'east' }] },
+        { q: '04 — 怎样的房间或网页排版最让你感到舒适？', options: [{ text: '丰富的材质层次、鲜明的视觉重心与严谨的建筑对称感。', type: 'west' }, { text: '慷慨的留白、简洁利落的线条以及令人放松的呼吸空间。', type: 'east' }] }
+      ];
+
+      const quizContainer = document.getElementById('quizContainer');
+      const quizResult = document.getElementById('quizResult');
+      const retakeQuizBtn = document.getElementById('retakeQuizBtn');
+      let currentQ = 0, scores = { west: 0, east: 0 };
+
+      function renderQuizQuestion() {
+        if (currentQ >= quizQuestions.length) {
+          quizContainer.classList.add('hidden');
+          quizResult.classList.remove('hidden');
+          const badge = document.getElementById('resultBadge');
+          const title = document.getElementById('resultTitle');
+          const desc = document.getElementById('resultDesc');
+          const tip = document.getElementById('resultTip');
+          if (scores.west > scores.east) {
+            badge.textContent = '视觉画像 · 西方光学派';
+            title.textContent = '文艺复兴建筑师';
+            desc.textContent = '你的目光天生偏爱秩序、清晰度、戏剧光影与匠心细节。如同达·芬奇与卡拉瓦乔，你享受构筑严密而震撼的沉浸式视觉世界。';
+            tip.innerHTML = '<strong>创作小实验：</strong>下次做幻灯片或排版时，试着借用中国画的<strong>留白</strong>——主动删去 30% 的装饰元素，你会发现核心重点的冲击力瞬间翻倍。';
+          } else if (scores.east > scores.west) {
+            badge.textContent = '视觉画像 · 东方气韵派';
+            title.textContent = '宋代山水卧游者';
+            desc.textContent = '你对氛围、心流以及“言外之意”有着敏锐感知。如同郭熙与历代文人墨客，你看重真挚的气韵、呼吸感与留白，胜过冰冷的绝对精确。';
+            tip.innerHTML = '<strong>创作小实验：</strong>下次拍照或设计海报时，试着借用西方的<strong>明暗对照法</strong>——只打一束强烈的侧向聚光，立刻就能为画面注入电影般的张力。';
+          } else {
+            badge.textContent = '视觉画像 · 东西融汇派';
+            title.textContent = '当代视觉融汇派';
+            desc.textContent = '你天然游走于两种传统之间——既欣赏西方写实主义的结构精密，又钟情于东方水墨的诗意留白与写意自由。';
+            tip.innerHTML = '<strong>你的创作天赋：</strong>继续将“油画式的层层推敲”与“水墨式的一气呵成”结合起来，这是当代最具生命力的创作节奏。';
+          }
+          return;
+        }
+        const item = quizQuestions[currentQ];
+        const progress = Math.round(((currentQ + 1) / quizQuestions.length) * 100);
+        quizContainer.innerHTML = `
+          <div class="flex items-center justify-between text-[11px] font-mono text-ink/55">
+            <span>第 ${currentQ + 1} / ${quizQuestions.length} 题</span>
+            <span>${progress}%</span>
+          </div>
+          <div class="w-full h-[2px] bg-ink/12 overflow-hidden">
+            <div class="h-full bg-seal transition-all duration-300" style="width: ${progress}%"></div>
+          </div>
+          <h3 class="font-serif text-2xl sm:text-3xl font-semibold pt-2 leading-snug">${item.q}</h3>
+          <div class="space-y-3">
+            ${item.options.map(opt => `
+              <button type="button" data-type="${opt.type}" class="quiz-opt w-full text-left py-4 px-5 border border-ink/20 hover:border-seal hover:bg-mist/55 transition text-sm sm:text-base text-ink/85 leading-relaxed">
+                ${opt.text}
+              </button>
+            `).join('')}
+          </div>
+        `;
+        quizContainer.querySelectorAll('.quiz-opt').forEach(btn => {
+          btn.addEventListener('click', () => { scores[btn.dataset.type]++; currentQ++; renderQuizQuestion(); });
+        });
+      }
+
+      if (retakeQuizBtn) {
+        retakeQuizBtn.addEventListener('click', () => {
+          currentQ = 0; scores = { west: 0, east: 0 };
+          quizResult.classList.add('hidden');
+          quizContainer.classList.remove('hidden');
+          renderQuizQuestion();
+        });
+      }
+
+      /* ---------------------------------------------------------
+         8. 传世名画高清放大灯箱
+         --------------------------------------------------------- */
+      const artLightbox = document.getElementById('artLightbox');
+      const lightboxImg = document.getElementById('lightboxImg');
+      const lightboxTitle = document.getElementById('lightboxTitle');
+      const lightboxCaption = document.getElementById('lightboxCaption');
+      const closeLightboxBtn = document.getElementById('closeLightboxBtn');
+
+      function closeLightbox() {
+        artLightbox.classList.add('hidden');
+        document.body.style.overflow = '';
+      }
+      document.querySelectorAll('.lightbox-trigger').forEach(trigger => {
+        trigger.addEventListener('click', () => {
+          const img = trigger.querySelector('img');
+          if (!img) return;
+          lightboxImg.src = img.src;
+          lightboxImg.alt = trigger.dataset.title || '';
+          lightboxTitle.textContent = trigger.dataset.title || '';
+          lightboxCaption.textContent = trigger.dataset.caption || '';
+          artLightbox.classList.remove('hidden');
+          document.body.style.overflow = 'hidden';
+          if (closeLightboxBtn) closeLightboxBtn.focus();
+        });
+      });
+      if (closeLightboxBtn) closeLightboxBtn.addEventListener('click', closeLightbox);
+      if (artLightbox) artLightbox.addEventListener('click', (e) => { if (e.target === artLightbox) closeLightbox(); });
+      window.addEventListener('keydown', (e) => { if (e.key === 'Escape' && artLightbox && !artLightbox.classList.contains('hidden')) closeLightbox(); });
+
+      /* ---------------------------------------------------------
+         9. 页面加载与窗口缩放初始化
+         --------------------------------------------------------- */
+      function initAll() {
+        renderHeroSlide(0);
+        setHeroCurtain(42);
+        updatePerspUI(0);
+        drawPerspectiveLab();
+        drawChiaroscuro();
+        drawBrushwork();
+        initInkSandbox();
+        initOilSandbox();
+        renderQuizQuestion();
+        document.querySelectorAll('input[type="range"]').forEach(syncRangeFill);
+      }
+
+      let resizeTimer;
+      window.addEventListener('resize', () => {
+        clearTimeout(resizeTimer);
+        resizeTimer = setTimeout(() => {
+          drawPerspectiveLab();
+          drawChiaroscuro();
+          drawBrushwork();
+        }, 150);
+      });
+
+      window.addEventListener('load', initAll);
+    })();
+  </script>
+</body>
+</html>

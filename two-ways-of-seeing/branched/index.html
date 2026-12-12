@@ -1,0 +1,1069 @@
+<!DOCTYPE html>
+<html lang="en" class="scroll-smooth">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Two Ways of Seeing · 观画之道 — Chinese × Western Art Portal</title>
+  <meta name="description" content="Choose your edition of Two Ways of Seeing (观画之道 / 觀畫之道)—an interactive visual essay comparing traditional Chinese and Western painting in English, Simplified Chinese, and Traditional Chinese." />
+  <meta property="og:title" content="Two Ways of Seeing · 观画之道 — Chinese × Western Art" />
+  <meta property="og:description" content="An interactive visual essay comparing Chinese and Western painting—available in English, 简体中文, and 繁體中文." />
+  <meta property="og:type" content="website" />
+
+  <!-- Tailwind CSS -->
+  <script src="https://cdn.tailwindcss.com"></script>
+
+  <!-- Editorial Typography: Cormorant Garamond, Noto Serif SC & TC, Inter, JetBrains Mono -->
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,400;0,500;0,600;0,700;1,400;1,500&family=Inter:wght@300;400;500;600&family=JetBrains+Mono:wght@400;500&family=Noto+Serif+SC:wght@400;600;700&family=Noto+Serif+TC:wght@400;600;700&display=swap" rel="stylesheet" />
+
+  <script>
+    tailwind.config = {
+      theme: {
+        extend: {
+          fontFamily: {
+            sans: ['Inter', 'PingFang SC', 'PingFang TC', 'Microsoft YaHei', 'sans-serif'],
+            serif: ['Cormorant Garamond', 'Georgia', 'serif'],
+            sc: ['Noto Serif SC', 'serif'],
+            tc: ['Noto Serif TC', 'serif'],
+            mono: ['JetBrains Mono', 'monospace'],
+          },
+          colors: {
+            paper: '#F5F1E8',
+            mist: '#EAE4D7',
+            ink: '#171614',
+            charcoal: '#101114',
+            seal: '#B83827',
+            ultramarine: '#22427C',
+            gold: '#FDE6A8',
+          }
+        }
+      }
+    };
+  </script>
+
+  <style>
+    /* =========================================================
+       UNFOLDING SCROLL EXHIBITION FOYER AESTHETICS
+       ========================================================= */
+    body {
+      background-color: #F5F1E8;
+      color: #171614;
+      overflow-x: clip;
+    }
+
+    /* Atmospheric wash from Gallery Charcoal Foyer into Archival Paper */
+    .wash-to-light {
+      background: linear-gradient(180deg, #101114 0%, #1B1C20 26%, #5B5954 56%, #DDD5C6 80%, #F5F1E8 100%);
+    }
+
+    /* Reversed-S (hook-free 弓-inspired) SEE mark subtle double-take hover */
+    .see-mark .gong-s {
+      transition: fill 0.35s ease;
+    }
+    .see-mark-wrap:hover .gong-s {
+      fill: #B83827;
+    }
+
+    /* Subtle museum edition card hover lift & hairline frame */
+    .edition-card {
+      transition: transform 0.35s cubic-bezier(0.22, 1, 0.36, 1), border-color 0.3s ease, box-shadow 0.35s ease;
+    }
+    .edition-card:hover {
+      transform: translateY(-4px);
+      box-shadow: 0 22px 46px -22px rgba(23, 22, 20, 0.28);
+    }
+    .edition-card:hover .plate-img {
+      transform: scale(1.035);
+    }
+    .plate-img {
+      transition: transform 0.7s cubic-bezier(0.22, 1, 0.36, 1);
+    }
+
+    /* Subtle animated hairline arrow on CTA */
+    .edition-card:hover .cta-arrow {
+      transform: translateX(4px);
+    }
+    .cta-arrow {
+      display: inline-block;
+      transition: transform 0.25s ease;
+    }
+
+    /* Visual Past <-> Present Bridge Diptychs */
+    .bridge-img {
+      transition: transform 0.65s cubic-bezier(0.22, 1, 0.36, 1);
+    }
+    .bridge-card:hover .bridge-img {
+      transform: scale(1.035);
+    }
+    .bridge-trace {
+      transition: opacity 0.3s ease;
+    }
+    .traces-off .bridge-trace {
+      opacity: 0 !important;
+    }
+
+    /* Subtle ambient gallery spotlight following cursor inside foyer */
+    #foyerHero {
+      --spot-x: 50%;
+      --spot-y: 35%;
+    }
+    .foyer-spotlight {
+      background: radial-gradient(
+        680px circle at var(--spot-x) var(--spot-y),
+        rgba(253, 230, 168, 0.11),
+        transparent 62%
+      );
+    }
+
+    /* Hairline focus ring for keyboard navigation */
+    a:focus-visible,
+    button:focus-visible,
+    input:focus-visible {
+      outline: 2px solid #B83827;
+      outline-offset: 2px;
+    }
+  </style>
+</head>
+<body class="font-sans antialiased selection:bg-seal selection:text-paper min-h-screen flex flex-col">
+
+  <!-- =========================================================
+       TOP EXHIBITION HEADER BAR
+       ========================================================= -->
+  <header class="sticky top-0 z-40 bg-[#0D0E10]/95 backdrop-blur-md border-b border-white/10 text-paper">
+    <div class="max-w-7xl mx-auto px-5 sm:px-10 h-16 flex items-center justify-between gap-4">
+      <!-- Hook-Free Reversed-S "SEE" Brand Mark -->
+      <a href="#top" class="see-mark-wrap flex items-center gap-3.5 group shrink-0" title="Look closer: resembles 弓 at first glance, reveals reversed S + E + E (SEE)">
+        <svg viewBox="0 0 64 64" class="see-mark w-9 h-9 text-paper shrink-0" aria-label="Two Ways of Seeing calligraphic SEE mark">
+          <path class="gong-s" fill="currentColor" d="M10.5 13.0 C16.0 12.2, 22.8 11.0, 27.6 10.3 C29.8 10.0, 30.8 11.8, 30.3 13.8 L28.8 25.0 C28.5 26.8, 27.2 27.6, 25.4 27.8 L15.2 28.8 L14.4 49.4 L26.4 48.0 C28.4 47.7, 29.2 50.6, 27.2 51.4 C21.8 52.6, 15.8 53.6, 11.2 54.0 C9.6 54.1, 9.0 52.8, 9.2 50.8 L11.2 27.0 C11.4 25.4, 12.6 24.6, 14.2 24.4 L24.6 23.4 L25.6 14.4 C21.2 15.1, 15.6 15.9, 11.0 16.4 C9.0 16.6, 8.6 13.3, 10.5 13.0 Z" />
+          <path fill="currentColor" d="M35.2 12.8 C40.5 12.2, 48.2 10.8, 54.4 9.6 C56.2 9.3, 57.2 11.6, 55.4 12.6 C50.4 14.0, 42.6 14.9, 38.8 15.3 L38.5 20.1 C42.4 19.6, 47.0 18.9, 51.0 18.2 C52.6 17.9, 53.4 20.1, 51.6 20.9 C47.6 21.8, 42.6 22.4, 38.4 22.8 L38.1 27.4 C43.2 27.0, 49.4 26.1, 54.8 25.0 C56.6 24.7, 57.6 27.2, 55.6 28.0 C49.4 29.4, 41.6 30.3, 35.6 30.6 C34.0 30.7, 33.6 29.3, 33.8 27.6 L34.6 15.0 C34.7 13.7, 34.0 12.9, 35.2 12.8 Z" />
+          <path fill="currentColor" d="M34.4 36.6 C40.2 36.0, 48.6 34.6, 55.6 33.2 C57.4 32.8, 58.6 35.3, 56.6 36.2 C51.2 37.6, 42.6 38.6, 38.4 39.0 L38.0 44.2 C42.4 43.7, 47.8 42.9, 52.2 42.1 C53.8 41.8, 54.6 44.1, 52.8 44.8 C48.4 45.7, 42.4 46.4, 37.9 46.8 L37.6 52.0 C43.6 51.6, 50.8 50.6, 57.2 49.4 C59.2 49.0, 60.2 52.0, 58.0 52.8 C51.0 54.4, 41.8 55.3, 34.8 55.6 C33.0 55.7, 32.8 54.2, 33.0 52.4 L33.8 38.8 C33.9 37.6, 33.2 36.7, 34.4 36.6 Z" />
+          <circle cx="57.2" cy="57.5" r="2.6" fill="#B83827" />
+        </svg>
+        <div class="leading-tight">
+          <span class="font-serif text-xl sm:text-2xl font-semibold tracking-tight text-paper block">
+            Two Ways of Seeing <span class="text-paper/35 mx-1.5 font-normal">|</span> <span class="font-sc text-lg sm:text-xl font-medium">观画之道</span>
+          </span>
+          <span class="font-mono text-[9px] uppercase tracking-[0.22em] text-paper/45 hidden sm:block">
+            Chinese &times; Western Painting &middot; Interactive Visual Essay
+          </span>
+        </div>
+      </a>
+
+      <!-- Quick Edition Jump Pills -->
+      <nav class="flex items-center gap-2 sm:gap-3 font-mono text-[10px] sm:text-[11px]" aria-label="Quick edition jump">
+        <a data-edition-link="en" href="art_comparison_guide.html" class="px-2.5 py-1.5 border border-white/20 text-paper/80 hover:border-gold hover:text-gold transition">EN</a>
+        <a data-edition-link="sc" href="art_comparison_guide_zh.html" class="px-2.5 py-1.5 border border-white/20 text-paper/80 hover:border-gold hover:text-gold transition font-sc">简体</a>
+        <a data-edition-link="tc" href="art_comparison_guide_zh_tw.html" class="px-2.5 py-1.5 border border-white/20 text-paper/80 hover:border-gold hover:text-gold transition font-tc">繁體</a>
+      </nav>
+    </div>
+  </header>
+
+  <!-- =========================================================
+       GALLERY FOYER HERO (DARK ATMOSPHERIC OPENING)
+       ========================================================= -->
+  <section id="foyerHero" class="relative bg-charcoal text-paper overflow-hidden">
+    <!-- Subtle Background Diptych Atmosphere -->
+    <div class="absolute inset-0 grid grid-cols-2 opacity-20 pointer-events-none select-none">
+      <div class="relative overflow-hidden">
+        <img src="https://commons.wikimedia.org/wiki/Special:FilePath/%22The_School_of_Athens%22_by_Raffaello_Sanzio_da_Urbino.jpg?width=900"
+             alt="" aria-hidden="true" class="w-full h-full object-cover grayscale-[35%]"
+             onerror="this.style.display='none'" />
+      </div>
+      <div class="relative overflow-hidden border-l border-white/10">
+        <img src="https://commons.wikimedia.org/wiki/Special:FilePath/Guo_Xi_Early_Spring.jpg?width=800"
+             alt="" aria-hidden="true" class="w-full h-full object-cover grayscale-[25%]"
+             onerror="this.style.display='none'" />
+      </div>
+    </div>
+    <!-- Dark Vignette & Cursor Spotlight -->
+    <div class="absolute inset-0 bg-gradient-to-b from-[#0D0E10]/80 via-[#101114]/82 to-[#101114] pointer-events-none"></div>
+    <div class="foyer-spotlight absolute inset-0 pointer-events-none"></div>
+
+    <div id="top" class="relative z-10 max-w-6xl mx-auto px-5 sm:px-10 pt-14 sm:pt-20 pb-12 sm:pb-16 text-center space-y-7">
+      <!-- Exhibition Eyebrow -->
+      <div class="inline-flex flex-wrap items-center justify-center gap-2.5 font-mono text-[10px] uppercase tracking-[0.26em] text-gold/85">
+        <span>Song–Qing China</span>
+        <span class="text-white/30">&times;</span>
+        <span>Renaissance–Baroque Europe</span>
+      </div>
+
+      <!-- Main Poetic Title -->
+      <div class="space-y-3 max-w-4xl mx-auto">
+        <h1 class="font-serif text-4xl sm:text-6xl lg:text-[4.3rem] font-semibold leading-[1.03] tracking-tight text-white">
+          One Fixed Window.<br />
+          <em class="font-normal text-gold">Or a World You Walk Inside.</em>
+        </h1>
+        <p class="font-sc text-base sm:text-xl text-paper/80 tracking-wide pt-1">
+          一扇定格的窗，或一座可游可居的世界 &nbsp;&middot;&nbsp; <span class="font-tc text-paper/65">中西繪畫比較視覺導覽</span>
+        </p>
+      </div>
+
+      <!-- Mutual Inspiration SVG Horizon Motif -->
+      <div class="flex justify-center pt-1">
+        <svg viewBox="0 0 600 40" class="w-full max-w-lg h-10 overflow-visible" aria-hidden="true">
+          <!-- Western Ultramarine & Gold Perspective Rays -->
+          <line x1="0" y1="20" x2="290" y2="20" stroke="#FDE6A8" stroke-width="1" opacity="0.65" />
+          <line x1="150" y1="6" x2="290" y2="20" stroke="#FDE6A8" stroke-width="0.7" opacity="0.35" />
+          <line x1="150" y1="34" x2="290" y2="20" stroke="#FDE6A8" stroke-width="0.7" opacity="0.35" />
+          <!-- Vermilion Convergence Point -->
+          <circle cx="290" cy="20" r="4" fill="#B83827" />
+          <circle cx="290" cy="20" r="10" fill="none" stroke="#FDE6A8" stroke-width="0.8" opacity="0.45" />
+          <!-- Eastern Flowing Ink Stroke -->
+          <path d="M290 20 C350 20, 388 8, 456 16 C512 23, 550 18, 600 20" fill="none" stroke="#F5F1E8" stroke-width="2.6" stroke-linecap="round" opacity="0.78" />
+          <path d="M312 20 C370 22, 408 13, 476 19" fill="none" stroke="#F5F1E8" stroke-width="7" stroke-linecap="round" opacity="0.14" />
+        </svg>
+      </div>
+
+      <p class="text-xs sm:text-sm text-paper/65 max-w-2xl mx-auto leading-relaxed">
+        Two centuries-old philosophies of seeing still quietly shape the apps you use, the films you watch, the games you play, and how you create. Select your edition below to unfold the complete interactive scroll.
+      </p>
+    </div>
+  </section>
+
+  <!-- SMOOTH INK-WASH TRANSITION: CHARCOAL FOYER -> ARCHIVAL PAPER -->
+  <div class="wash-to-light h-16 sm:h-24 w-full" aria-hidden="true"></div>
+
+  <!-- =========================================================
+       MAIN PORTAL: THE THREE EDITION GATEWAYS
+       ========================================================= -->
+  <main class="flex-1 max-w-7xl w-full mx-auto px-5 sm:px-10 -mt-6 sm:-mt-10 pb-20 space-y-20">
+
+    <!-- Section Label -->
+    <div class="flex flex-col sm:flex-row sm:items-end justify-between gap-3 border-b border-ink/15 pb-4">
+      <div>
+        <p class="font-mono text-[10px] uppercase tracking-[0.26em] text-seal">Select Edition &middot; 选择语言版本 &middot; 選擇語言版本</p>
+        <h2 class="font-serif text-3xl sm:text-4xl font-semibold text-ink mt-1">Three Complete Editions</h2>
+      </div>
+      <p id="linkModeBadge" class="font-mono text-[10px] uppercase tracking-[0.18em] text-ink/55">
+        Ready &middot; 3 Standalone Editions
+      </p>
+    </div>
+
+    <!-- 3-COLUMN EXHIBITION TRIPTYCH -->
+    <div class="grid lg:grid-cols-3 gap-8 xl:gap-10 items-stretch">
+
+      <!-- =====================================================
+           EDITION 01: ENGLISH
+           ===================================================== -->
+      <a data-edition-link="en" href="art_comparison_guide.html"
+         class="edition-card group flex flex-col bg-[#FAF7F0] border border-ink/15 hover:border-ultramarine/60 overflow-hidden">
+        <!-- Curated Diptych Plate 01: Space (Raphael × Guo Xi) -->
+        <div class="relative aspect-[16/10] grid grid-cols-2 bg-[#141413] overflow-hidden">
+          <div class="relative overflow-hidden">
+            <img src="https://commons.wikimedia.org/wiki/Special:FilePath/%22The_School_of_Athens%22_by_Raffaello_Sanzio_da_Urbino.jpg?width=800"
+                 alt="Raphael, The School of Athens" class="plate-img w-full h-full object-cover"
+                 onerror="this.src='https://placehold.co/480x400/22427C/F5F1E8?text=Raphael'" />
+          </div>
+          <div class="relative overflow-hidden border-l border-white/25">
+            <img src="https://commons.wikimedia.org/wiki/Special:FilePath/Guo_Xi_Early_Spring.jpg?width=700"
+                 alt="Guo Xi, Early Spring" class="plate-img w-full h-full object-cover"
+                 onerror="this.src='https://placehold.co/480x400/3A3E3A/F5F1E8?text=Guo+Xi'" />
+          </div>
+          <div class="absolute inset-0 bg-gradient-to-t from-black/70 via-transparent to-black/25 pointer-events-none"></div>
+          <span class="absolute top-3 left-3 px-2.5 py-0.5 bg-[#0D0E10]/85 text-gold font-mono text-[10px] uppercase tracking-[0.2em]">
+            Edition 01 &middot; EN
+          </span>
+          <span class="absolute bottom-2.5 inset-x-3 flex justify-between font-mono text-[9px] uppercase tracking-wider text-white/75">
+            <span>Raphael (1509)</span>
+            <span>Guo Xi (1072)</span>
+          </span>
+        </div>
+
+        <!-- Editorial Card Content -->
+        <div class="flex-1 p-7 sm:p-8 flex flex-col justify-between space-y-6">
+          <div class="space-y-3">
+            <div class="flex items-baseline justify-between gap-2">
+              <span class="font-mono text-[10px] uppercase tracking-[0.22em] text-ultramarine font-medium">English Edition</span>
+              <span class="font-mono text-[10px] text-ink/40">01 / 03</span>
+            </div>
+            <h3 class="font-serif text-3xl sm:text-4xl font-semibold text-ink leading-[1.08] group-hover:text-ultramarine transition-colors">
+              Two Ways of Seeing
+            </h3>
+            <p class="font-serif italic text-base text-ink/65">
+              Chinese &times; Western Painting
+            </p>
+            <p class="text-sm text-ink/75 leading-relaxed pt-1">
+              Explore why Chinese and Western paintings of the same era evolved so differently—and how their philosophies still shape modern UI minimalism, cinema lighting, open-world games, and creative flow.
+            </p>
+          </div>
+
+          <div class="pt-5 border-t border-ink/15 flex items-center justify-between">
+            <span class="font-mono text-[11px] uppercase tracking-[0.18em] text-ultramarine font-semibold">
+              Enter Exhibition <span class="cta-arrow ml-1">&rarr;</span>
+            </span>
+            <span class="w-2 h-2 rounded-full bg-ultramarine/60 group-hover:bg-ultramarine transition"></span>
+          </div>
+        </div>
+      </a>
+
+      <!-- =====================================================
+           EDITION 02: SIMPLIFIED CHINESE (简体中文)
+           ===================================================== -->
+      <a data-edition-link="sc" href="art_comparison_guide_zh.html"
+         class="edition-card group flex flex-col bg-[#FAF7F0] border border-ink/15 hover:border-seal/65 overflow-hidden">
+        <!-- Curated Diptych Plate 02: Light & Ink (Caravaggio × Liang Kai) -->
+        <div class="relative aspect-[16/10] grid grid-cols-2 bg-[#141413] overflow-hidden">
+          <div class="relative overflow-hidden">
+            <img src="https://commons.wikimedia.org/wiki/Special:FilePath/The_Calling_of_Saint_Matthew_by_Carvaggio.jpg?width=800"
+                 alt="卡拉瓦乔《圣马太蒙召》" class="plate-img w-full h-full object-cover"
+                 onerror="this.src='https://placehold.co/480x400/121316/FDE6A8?text=Caravaggio'" />
+          </div>
+          <div class="relative overflow-hidden border-l border-white/25 bg-[#E5DEC9]">
+            <img src="https://commons.wikimedia.org/wiki/Special:FilePath/Immortal_in_Splashed_Ink.jpg?width=700"
+                 alt="梁楷《泼墨仙人图》" class="plate-img w-full h-full object-cover object-top"
+                 onerror="this.src='https://placehold.co/480x400/E5DEC9/171614?text=Liang+Kai'" />
+          </div>
+          <div class="absolute inset-0 bg-gradient-to-t from-black/70 via-transparent to-black/25 pointer-events-none"></div>
+          <span class="absolute top-3 left-3 px-2.5 py-0.5 bg-seal text-white font-mono text-[10px] tracking-[0.16em]">
+            Edition 02 &middot; 简体中文
+          </span>
+          <span class="absolute bottom-2.5 inset-x-3 flex justify-between font-mono text-[9px] tracking-wider text-white/80">
+            <span>卡拉瓦乔 (1600)</span>
+            <span>梁楷 (约1200)</span>
+          </span>
+        </div>
+
+        <!-- Editorial Card Content -->
+        <div class="flex-1 p-7 sm:p-8 flex flex-col justify-between space-y-6">
+          <div class="space-y-3">
+            <div class="flex items-baseline justify-between gap-2">
+              <span class="font-mono text-[10px] tracking-[0.2em] text-seal font-medium">简体中文版</span>
+              <span class="font-mono text-[10px] text-ink/40">02 / 03</span>
+            </div>
+            <h3 class="font-sc text-3xl sm:text-4xl font-semibold text-ink leading-[1.15] group-hover:text-seal transition-colors">
+              观画之道
+            </h3>
+            <p class="font-sc text-base text-ink/65">
+              中西绘画比较视觉导览
+            </p>
+            <p class="text-sm text-ink/75 leading-relaxed pt-1">
+              为什么同一时期的中国画与西方画截然不同？亲手体验透视与笔墨实验室、名作X光解析，更看见古老美学如何悄然塑造现代极简设计、电影光影、游戏世界与创作心流。
+            </p>
+          </div>
+
+          <div class="pt-5 border-t border-ink/15 flex items-center justify-between">
+            <span class="text-xs tracking-[0.18em] text-seal font-semibold">
+              展开长卷 <span class="cta-arrow ml-1">&rarr;</span>
+            </span>
+            <span class="w-2 h-2 rounded-full bg-seal/60 group-hover:bg-seal transition"></span>
+          </div>
+        </div>
+      </a>
+
+      <!-- =====================================================
+           EDITION 03: TRADITIONAL CHINESE (繁體中文)
+           ===================================================== -->
+      <a data-edition-link="tc" href="art_comparison_guide_zh_tw.html"
+         class="edition-card group flex flex-col bg-[#FAF7F0] border border-ink/15 hover:border-seal/65 overflow-hidden">
+        <!-- Curated Diptych Plate 03: Precision & Void (Van Eyck × Ma Yuan) -->
+        <div class="relative aspect-[16/10] grid grid-cols-2 bg-[#141413] overflow-hidden">
+          <div class="relative overflow-hidden">
+            <img src="https://commons.wikimedia.org/wiki/Special:FilePath/Van_Eyck_-_Arnolfini_Portrait.jpg?width=700"
+                 alt="揚·凡·艾克《阿爾諾芬尼夫婦像》" class="plate-img w-full h-full object-cover object-top"
+                 onerror="this.src='https://placehold.co/480x400/221F1C/FDE6A8?text=Van+Eyck'" />
+          </div>
+          <div class="relative overflow-hidden border-l border-white/25 bg-[#DFD7C5]">
+            <img src="https://commons.wikimedia.org/wiki/Special:FilePath/Ma_Yuan_Walking_on_Path_in_Spring.jpg?width=800"
+                 alt="馬遠《山徑春行圖》" class="plate-img w-full h-full object-cover"
+                 onerror="this.src='https://placehold.co/480x400/DFD7C5/171614?text=Ma+Yuan'" />
+          </div>
+          <div class="absolute inset-0 bg-gradient-to-t from-black/70 via-transparent to-black/25 pointer-events-none"></div>
+          <span class="absolute top-3 left-3 px-2.5 py-0.5 bg-[#171614]/90 text-gold font-mono text-[10px] tracking-[0.16em]">
+            Edition 03 &middot; 繁體中文
+          </span>
+          <span class="absolute bottom-2.5 inset-x-3 flex justify-between font-mono text-[9px] tracking-wider text-white/80">
+            <span>凡·艾克 (1434)</span>
+            <span>馬遠 (約1190)</span>
+          </span>
+        </div>
+
+        <!-- Editorial Card Content -->
+        <div class="flex-1 p-7 sm:p-8 flex flex-col justify-between space-y-6">
+          <div class="space-y-3">
+            <div class="flex items-baseline justify-between gap-2">
+              <span class="font-mono text-[10px] tracking-[0.2em] text-seal font-medium">繁體中文版</span>
+              <span class="font-mono text-[10px] text-ink/40">03 / 03</span>
+            </div>
+            <h3 class="font-tc text-3xl sm:text-4xl font-semibold text-ink leading-[1.15] group-hover:text-seal transition-colors">
+              觀畫之道
+            </h3>
+            <p class="font-tc text-base text-ink/65">
+              中西繪畫比較視覺導覽
+            </p>
+            <p class="text-sm text-ink/75 leading-relaxed pt-1">
+              為什麼同一時期的中國畫與西方畫截然不同？親手體驗透視與筆墨實驗室、名作X光解析，更看見古老美學如何悄然塑造現代極簡設計、電影光影、遊戲世界與創作心流。
+            </p>
+          </div>
+
+          <div class="pt-5 border-t border-ink/15 flex items-center justify-between">
+            <span class="text-xs tracking-[0.18em] text-seal font-semibold">
+              展開長卷 <span class="cta-arrow ml-1">&rarr;</span>
+            </span>
+            <span class="w-2 h-2 rounded-full bg-seal/60 group-hover:bg-seal transition"></span>
+          </div>
+        </div>
+      </a>
+    </div>
+
+    <!-- =========================================================
+         WHY ANCIENT ART DECODES MODERN LIFE (VISUAL PAST <-> PRESENT ANCHOR)
+         ========================================================= -->
+    <section id="modernBridge" class="pt-14 border-t border-ink/15 space-y-10">
+      <div class="grid lg:grid-cols-12 gap-8 items-end">
+        <div class="lg:col-span-6 space-y-2.5">
+          <p class="font-mono text-[10px] uppercase tracking-[0.24em] text-seal">
+            The Core Anchor &middot; 古今中西视觉脉络
+          </p>
+          <h2 class="font-serif text-3xl sm:text-5xl font-semibold leading-[1.06] text-ink">
+            Western &times; Chinese.<br />
+            <em class="font-normal text-ink/75">Past Living Inside Present.</em>
+          </h2>
+          <p class="font-sc text-sm text-ink/60">
+            为何对比中西古画？因为两套视觉法则至今仍在塑造你每天看见的世界
+          </p>
+        </div>
+
+        <div class="lg:col-span-6 space-y-4">
+          <p class="text-sm sm:text-base text-ink/80 leading-relaxed">
+            This project exists to make one hidden link visible: the visual habits forged between <strong class="text-ultramarine">Renaissance–Baroque Europe</strong> and <strong class="text-seal">Song–Qing China</strong> didn’t stay in museums—they quietly became the blueprint for 3D engines, minimalist apps, cinema lighting, and social feeds.
+          </p>
+          <div class="flex flex-wrap items-center justify-between gap-3 pt-1">
+            <div class="flex items-center gap-4 font-mono text-[10px] uppercase tracking-[0.16em]">
+              <span class="inline-flex items-center gap-1.5 text-ultramarine"><span class="w-2 h-2 rounded-full bg-ultramarine"></span>Western Lineage</span>
+              <span class="inline-flex items-center gap-1.5 text-seal"><span class="w-2 h-2 rounded-full bg-seal"></span>Chinese Lineage</span>
+            </div>
+            <button id="toggleBridgeTraceBtn" type="button" aria-pressed="true"
+                    class="px-3 py-1.5 bg-ink text-gold hover:bg-seal hover:text-white font-mono text-[10px] uppercase tracking-[0.16em] transition">
+              Visual Links: ON &middot; 显影连线
+            </button>
+          </div>
+        </div>
+      </div>
+
+      <!-- 2x2 VISUAL PAST -> PRESENT MATRIX (2 Western + 2 Chinese Lineages) -->
+      <div id="bridgeGrid" class="grid md:grid-cols-2 gap-x-10 gap-y-12">
+
+        <!-- BRIDGE 01: WEST · RAPHAEL (1509) -> RAY-TRACED 3D -->
+        <article class="bridge-card space-y-3.5">
+          <div class="relative aspect-[16/9] grid grid-cols-2 bg-[#141519] overflow-hidden border border-ink/15">
+            <!-- Past: Raphael -->
+            <div class="relative overflow-hidden">
+              <img src="https://commons.wikimedia.org/wiki/Special:FilePath/%22The_School_of_Athens%22_by_Raffaello_Sanzio_da_Urbino.jpg?width=650"
+                   alt="Raphael, The School of Athens (1509)" class="bridge-img w-full h-full object-cover"
+                   onerror="this.src='https://placehold.co/480x320/22427C/F5F1E8?text=Raphael+1509'" />
+              <div class="absolute inset-0 bg-gradient-to-t from-black/75 via-transparent to-black/25 pointer-events-none"></div>
+              <span class="absolute top-2.5 left-2.5 px-2 py-0.5 bg-[#0D0E10]/85 text-gold font-mono text-[9px] uppercase tracking-wider">Past &middot; 1509</span>
+              <span class="absolute bottom-2 left-2.5 font-mono text-[9px] text-white/85">Raphael · Linear Perspective</span>
+            </div>
+
+            <!-- Present: Ray-Traced 3D -->
+            <div class="relative overflow-hidden border-l border-white/30">
+              <img src="https://commons.wikimedia.org/wiki/Special:FilePath/Rendering_techniques_example,_path_tracing,_realistic,_Blender_Cycles.jpg?width=650"
+                   alt="Ray-traced 3D path-tracing render" class="bridge-img w-full h-full object-cover"
+                   onerror="this.src='https://placehold.co/480x320/131922/FDE6A8?text=Ray-Traced+3D'" />
+              <div class="absolute inset-0 bg-gradient-to-t from-black/75 via-transparent to-black/25 pointer-events-none"></div>
+              <span class="absolute top-2.5 right-2.5 px-2 py-0.5 bg-ultramarine text-white font-mono text-[9px] uppercase tracking-wider">Present &middot; 3D</span>
+              <span class="absolute bottom-2 right-2.5 font-mono text-[9px] text-white/85 text-right">Ray-Traced Camera Space</span>
+            </div>
+
+            <!-- Shared Geometric Trace Overlay -->
+            <svg viewBox="0 0 800 450" class="bridge-trace pointer-events-none absolute inset-0 w-full h-full opacity-80" aria-hidden="true">
+              <g stroke="#FDE6A8" stroke-width="1.4" opacity="0.78">
+                <line x1="200" y1="230" x2="20" y2="50" />
+                <line x1="200" y1="230" x2="380" y2="50" />
+                <line x1="200" y1="230" x2="20" y2="410" />
+                <line x1="200" y1="230" x2="380" y2="410" />
+                <line x1="600" y1="230" x2="420" y2="55" />
+                <line x1="600" y1="230" x2="780" y2="55" />
+                <line x1="600" y1="230" x2="420" y2="405" />
+                <line x1="600" y1="230" x2="780" y2="405" />
+              </g>
+              <line x1="200" y1="230" x2="600" y2="230" stroke="#FDE6A8" stroke-width="1.6" stroke-dasharray="7 6" opacity="0.9" />
+              <circle cx="200" cy="230" r="11" fill="none" stroke="#B83827" stroke-width="2.5" />
+              <circle cx="600" cy="230" r="11" fill="none" stroke="#FDE6A8" stroke-width="2.2" />
+            </svg>
+
+            <!-- Center Past -> Present Link Node -->
+            <div class="pointer-events-none absolute left-1/2 top-1/2 -translate-x-1/2 -translate-y-1/2 w-8 h-8 rounded-full bg-[#0D0E10]/90 border border-gold/80 text-gold flex items-center justify-center font-mono text-xs shadow-lg">
+              &rarr;
+            </div>
+          </div>
+
+          <div class="space-y-1.5">
+            <div class="flex items-center justify-between font-mono text-[10px] uppercase tracking-[0.18em]">
+              <span class="text-ultramarine font-medium">West &middot; Fixed Optics &rarr; Virtual Worlds</span>
+              <span class="font-sc text-ink/50">焦点透视 &rarr; 3D引擎</span>
+            </div>
+            <h3 class="font-serif text-2xl font-semibold text-ink leading-snug">
+              Renaissance Geometry Built Modern 3D Games
+            </h3>
+            <p class="text-xs sm:text-sm text-ink/75 leading-relaxed">
+              The exact 1-point vanishing math Raphael used to construct <em>The School of Athens</em> is the same virtual camera projection powering Unreal Engine, VR headsets, and first-person worlds today.
+            </p>
+          </div>
+        </article>
+
+        <!-- BRIDGE 02: EAST · MA YUAN (c. 1190) -> APPLE MINIMALISM -->
+        <article class="bridge-card space-y-3.5">
+          <div class="relative aspect-[16/9] grid grid-cols-2 bg-[#E5DEC9] overflow-hidden border border-ink/15">
+            <!-- Past: Ma Yuan -->
+            <div class="relative overflow-hidden">
+              <img src="https://commons.wikimedia.org/wiki/Special:FilePath/Ma_Yuan_Walking_on_Path_in_Spring.jpg?width=650"
+                   alt="Ma Yuan, Walking on a Mountain Path in Spring (c. 1190)" class="bridge-img w-full h-full object-cover"
+                   onerror="this.src='https://placehold.co/480x320/DFD7C5/171614?text=Ma+Yuan+1190'" />
+              <div class="absolute inset-0 bg-gradient-to-t from-black/75 via-transparent to-black/20 pointer-events-none"></div>
+              <span class="absolute top-2.5 left-2.5 px-2 py-0.5 bg-[#0D0E10]/85 text-gold font-mono text-[9px] uppercase tracking-wider">Past &middot; c. 1190</span>
+              <span class="absolute bottom-2 left-2.5 font-mono text-[9px] text-white/85">Ma Yuan · Song Liubai</span>
+            </div>
+
+            <!-- Present: Apple Minimalist Architecture -->
+            <div class="relative overflow-hidden border-l border-white/40">
+              <img src="https://commons.wikimedia.org/wiki/Special:FilePath/Apple_Store,_Michigan_Avenue,_Streeterville,_Chicago,_IL.jpg?width=650"
+                   alt="Apple Store minimalist architecture" class="bridge-img w-full h-full object-cover"
+                   onerror="this.src='https://placehold.co/480x320/F5F1E8/171614?text=Apple+Minimalism'" />
+              <div class="absolute inset-0 bg-gradient-to-t from-black/75 via-transparent to-black/20 pointer-events-none"></div>
+              <span class="absolute top-2.5 right-2.5 px-2 py-0.5 bg-seal text-white font-mono text-[9px] uppercase tracking-wider">Present &middot; UI</span>
+              <span class="absolute bottom-2 right-2.5 font-mono text-[9px] text-white/85 text-right">Apple Minimalist Space</span>
+            </div>
+
+            <!-- Shared Liubai Negative Space Trace Overlay -->
+            <svg viewBox="0 0 800 450" class="bridge-trace pointer-events-none absolute inset-0 w-full h-full opacity-80" aria-hidden="true">
+              <line x1="35" y1="415" x2="365" y2="35" stroke="#B83827" stroke-width="2.2" stroke-dasharray="8 6" />
+              <rect x="210" y="54" width="160" height="130" fill="rgba(18,19,22,0.16)" stroke="#FDE6A8" stroke-width="1.6" stroke-dasharray="6 5" />
+              <rect x="435" y="54" width="325" height="130" fill="rgba(18,19,22,0.12)" stroke="#FDE6A8" stroke-width="1.6" stroke-dasharray="6 5" />
+              <line x1="370" y1="119" x2="435" y2="119" stroke="#B83827" stroke-width="2" />
+            </svg>
+
+            <div class="pointer-events-none absolute left-1/2 top-1/2 -translate-x-1/2 -translate-y-1/2 w-8 h-8 rounded-full bg-[#0D0E10]/90 border border-gold/80 text-gold flex items-center justify-center font-mono text-xs shadow-lg">
+              &rarr;
+            </div>
+          </div>
+
+          <div class="space-y-1.5">
+            <div class="flex items-center justify-between font-mono text-[10px] uppercase tracking-[0.18em]">
+              <span class="text-seal font-medium">East &middot; Active Void &rarr; Calm Design</span>
+              <span class="font-sc text-ink/50">宋代留白 &rarr; 极简界面</span>
+            </div>
+            <h3 class="font-serif text-2xl font-semibold text-ink leading-snug">
+              Song Dynasty <em>Liubai</em> Is Modern Minimalist UI
+            </h3>
+            <p class="text-xs sm:text-sm text-ink/75 leading-relaxed">
+              Ma Yuan left 60% of his silk untouched so one willow and poet could breathe. Apple, Muji, and Notion apply the same principle: generous empty space directs calm attention better than clutter.
+            </p>
+          </div>
+        </article>
+
+        <!-- BRIDGE 03: WEST · CARAVAGGIO (1600) -> FILM NOIR & PORTRAIT OPTICS -->
+        <article class="bridge-card space-y-3.5">
+          <div class="relative aspect-[16/9] grid grid-cols-2 bg-[#101114] overflow-hidden border border-ink/15">
+            <!-- Past: Caravaggio -->
+            <div class="relative overflow-hidden">
+              <img src="https://commons.wikimedia.org/wiki/Special:FilePath/The_Calling_of_Saint_Matthew_by_Carvaggio.jpg?width=650"
+                   alt="Caravaggio, The Calling of Saint Matthew (1600)" class="bridge-img w-full h-full object-cover"
+                   onerror="this.src='https://placehold.co/480x320/121316/FDE6A8?text=Caravaggio+1600'" />
+              <div class="absolute inset-0 bg-gradient-to-t from-black/75 via-transparent to-black/25 pointer-events-none"></div>
+              <span class="absolute top-2.5 left-2.5 px-2 py-0.5 bg-[#0D0E10]/85 text-gold font-mono text-[9px] uppercase tracking-wider">Past &middot; 1600</span>
+              <span class="absolute bottom-2 left-2.5 font-mono text-[9px] text-white/85">Caravaggio · Chiaroscuro</span>
+            </div>
+
+            <!-- Present: Film Noir -->
+            <div class="relative overflow-hidden border-l border-white/30 bg-[#111215]">
+              <img src="https://commons.wikimedia.org/wiki/Special:FilePath/BigComboTrailer.jpg?width=650"
+                   alt="The Big Combo (1955) classic film noir chiaroscuro still" class="bridge-img w-full h-full object-cover"
+                   onerror="this.style.opacity='0'" />
+              <div class="absolute inset-0 bg-gradient-to-t from-black/75 via-transparent to-black/25 pointer-events-none"></div>
+              <span class="absolute top-2.5 right-2.5 px-2 py-0.5 bg-ultramarine text-white font-mono text-[9px] uppercase tracking-wider">Present &middot; Film</span>
+              <span class="absolute bottom-2 right-2.5 font-mono text-[9px] text-white/85 text-right">Cinema Noir &amp; Portrait Light</span>
+            </div>
+
+            <!-- Shared Diagonal Spotlight Beam Trace -->
+            <svg viewBox="0 0 800 450" class="bridge-trace pointer-events-none absolute inset-0 w-full h-full opacity-80" aria-hidden="true">
+              <defs>
+                <linearGradient id="portalBeam" x1="1" y1="0" x2="0" y2="1">
+                  <stop offset="0%" stop-color="#FDE6A8" stop-opacity="0.42" />
+                  <stop offset="100%" stop-color="#FDE6A8" stop-opacity="0.02" />
+                </linearGradient>
+              </defs>
+              <polygon points="392,18 398,135 95,380 28,285" fill="url(#portalBeam)" />
+              <line x1="390" y1="28" x2="72" y2="325" stroke="#FDE6A8" stroke-width="2" stroke-dasharray="8 6" />
+              <polygon points="410,18 525,18 765,365 655,400" fill="url(#portalBeam)" opacity="0.7" />
+              <line x1="448" y1="28" x2="718" y2="372" stroke="#FDE6A8" stroke-width="2" stroke-dasharray="8 6" />
+            </svg>
+
+            <div class="pointer-events-none absolute left-1/2 top-1/2 -translate-x-1/2 -translate-y-1/2 w-8 h-8 rounded-full bg-[#0D0E10]/90 border border-gold/80 text-gold flex items-center justify-center font-mono text-xs shadow-lg">
+              &rarr;
+            </div>
+          </div>
+
+          <div class="space-y-1.5">
+            <div class="flex items-center justify-between font-mono text-[10px] uppercase tracking-[0.18em]">
+              <span class="text-ultramarine font-medium">West &middot; Spotlight Drama &rarr; Cinema</span>
+              <span class="font-sc text-ink/50">巴洛克明暗 &rarr; 电影打光</span>
+            </div>
+            <h3 class="font-serif text-2xl font-semibold text-ink leading-snug">
+              Caravaggio Was Hollywood’s First Cinematographer
+            </h3>
+            <p class="text-xs sm:text-sm text-ink/75 leading-relaxed">
+              From film noir and prestige TV to your phone’s Studio Portrait Mode, carving emotion out of pitch-black shadow with one diagonal shaft of light comes straight from Baroque <em>Chiaroscuro</em>.
+            </p>
+          </div>
+        </article>
+
+        <!-- BRIDGE 04: EAST · FUCHUN HANDSCROLL (1350) -> SOCIAL FEED -->
+        <article class="bridge-card space-y-3.5">
+          <div class="relative aspect-[16/9] grid grid-cols-2 bg-[#EFE9DA] overflow-hidden border border-ink/15">
+            <!-- Past: Fuchun Handscroll -->
+            <div class="relative overflow-hidden bg-[#DFD7C5]">
+              <img src="https://commons.wikimedia.org/wiki/Special:FilePath/Dwelling_in_the_Fuchun_Mountains_(first_half).JPG?width=650"
+                   alt="Huang Gongwang, Dwelling in the Fuchun Mountains handscroll (1350)" class="bridge-img w-full h-full object-cover"
+                   onerror="this.style.opacity='0'" />
+              <div class="absolute inset-0 bg-gradient-to-t from-black/75 via-transparent to-black/20 pointer-events-none"></div>
+              <span class="absolute top-2.5 left-2.5 px-2 py-0.5 bg-[#0D0E10]/85 text-gold font-mono text-[9px] uppercase tracking-wider">Past &middot; 1350</span>
+              <span class="absolute bottom-2 left-2.5 font-mono text-[9px] text-white/85">Fuchun Handscroll · Seals</span>
+            </div>
+
+            <!-- Present: Smartphone Scrolling -->
+            <div class="relative overflow-hidden border-l border-white/40 bg-[#18191D]">
+              <img src="https://commons.wikimedia.org/wiki/Special:FilePath/Scrolling_on_phone.jpg?width=650"
+                   alt="Finger scrolling through a smartphone feed" class="bridge-img w-full h-full object-cover"
+                   onerror="this.style.opacity='0'" />
+              <div class="absolute inset-0 bg-gradient-to-t from-black/75 via-transparent to-black/20 pointer-events-none"></div>
+              <span class="absolute top-2.5 right-2.5 px-2 py-0.5 bg-seal text-white font-mono text-[9px] uppercase tracking-wider">Present &middot; Feed</span>
+              <span class="absolute bottom-2 right-2.5 font-mono text-[9px] text-white/85 text-right">Infinite Scroll &amp; Comments</span>
+            </div>
+
+            <!-- Shared Scroll Motion & Social Stamp Trace -->
+            <svg viewBox="0 0 800 450" class="bridge-trace pointer-events-none absolute inset-0 w-full h-full opacity-80" aria-hidden="true">
+              <!-- Horizontal unfolding scroll timeline on left -->
+              <path d="M350 225 L55 225" stroke="#FDE6A8" stroke-width="2" stroke-dasharray="8 6" />
+              <polyline points="72,213 55,225 72,237" fill="none" stroke="#FDE6A8" stroke-width="2" />
+              <rect x="88" y="102" width="18" height="18" fill="none" stroke="#B83827" stroke-width="2.5" />
+              <rect x="278" y="114" width="18" height="18" fill="none" stroke="#B83827" stroke-width="2.5" />
+              <!-- Vertical phone scroll motion on right -->
+              <path d="M600 355 L600 95" stroke="#FDE6A8" stroke-width="2" stroke-dasharray="8 6" />
+              <polyline points="588,112 600,95 612,112" fill="none" stroke="#FDE6A8" stroke-width="2" />
+              <circle cx="655" cy="180" r="9" fill="none" stroke="#B83827" stroke-width="2.5" />
+              <circle cx="655" cy="245" r="9" fill="none" stroke="#B83827" stroke-width="2.5" />
+            </svg>
+
+            <div class="pointer-events-none absolute left-1/2 top-1/2 -translate-x-1/2 -translate-y-1/2 w-8 h-8 rounded-full bg-[#0D0E10]/90 border border-gold/80 text-gold flex items-center justify-center font-mono text-xs shadow-lg">
+              &rarr;
+            </div>
+          </div>
+
+          <div class="space-y-1.5">
+            <div class="flex items-center justify-between font-mono text-[10px] uppercase tracking-[0.18em]">
+              <span class="text-seal font-medium">East &middot; Unfolding Time &rarr; Social Feeds</span>
+              <span class="font-sc text-ink/50">题跋手卷 &rarr; 现代信息流</span>
+            </div>
+            <h3 class="font-serif text-2xl font-semibold text-ink leading-snug">
+              Handscrolls Invented “Scrolling” &amp; Comments
+            </h3>
+            <p class="text-xs sm:text-sm text-ink/75 leading-relaxed">
+              Centuries before TikTok or Instagram, Chinese handscrolls unfolded scene-by-scene through time while friends stamped red seals and added poems—making art a living, collaborative social feed.
+            </p>
+          </div>
+        </article>
+      </div>
+
+      <!-- Compact Visual Coda: Creative Mindset (Oil Iteration vs. Ink Flow) -->
+      <div class="bg-[#FAF7F0] border border-ink/15 p-5 sm:p-6 grid md:grid-cols-12 gap-6 items-center">
+        <div class="md:col-span-4 grid grid-cols-2 gap-1.5 aspect-[16/9] overflow-hidden">
+          <div class="relative overflow-hidden bg-[#182231]">
+            <img src="https://commons.wikimedia.org/wiki/Special:FilePath/Oil_paint_and_supplies_-_38921268931.jpg?width=500"
+                 alt="Layered oil paint and palette supplies" class="w-full h-full object-cover"
+                 onerror="this.style.opacity='0'" />
+            <span class="absolute bottom-1.5 left-1.5 px-1.5 py-0.5 bg-black/75 text-white font-mono text-[8px] uppercase">Oil · Iterate</span>
+          </div>
+          <div class="relative overflow-hidden bg-[#F5EFE2]">
+            <img src="https://commons.wikimedia.org/wiki/Special:FilePath/Enso.jpg?width=500"
+                 alt="One-take Zen Enso ink circle" class="w-full h-full object-cover"
+                 onerror="this.style.opacity='0'" />
+            <span class="absolute bottom-1.5 right-1.5 px-1.5 py-0.5 bg-seal text-white font-mono text-[8px] uppercase">Ink · 1-Take</span>
+          </div>
+        </div>
+        <div class="md:col-span-8 space-y-1.5">
+          <div class="font-mono text-[10px] uppercase tracking-[0.2em] text-ink/55">
+            Creative Habit Takeaway &middot; 创作心法启示
+          </div>
+          <h3 class="font-serif text-2xl font-semibold text-ink">
+            Know When to Paint in Oil—and When to Switch to Ink
+          </h3>
+          <p class="text-xs sm:text-sm text-ink/75 leading-relaxed">
+            Slow-drying <strong>oil paint</strong> rewards patient iteration and pixel-level polish; absorbent <strong>Xuan paper &amp; ink</strong> rewards fearless one-take flow with no Backspace. Inside the guide, you can paint on both surfaces and even scan your own photos to see where your eye naturally lives.
+          </p>
+        </div>
+      </div>
+    </section>
+
+    <!-- =========================================================
+         EXHIBITION OVERVIEW INDEX (UNBOXED EDITORIAL STRIP)
+         ========================================================= -->
+    <section class="pt-10 border-t border-ink/15 space-y-8">
+      <div class="flex flex-col sm:flex-row sm:items-baseline justify-between gap-2">
+        <p class="font-mono text-[10px] uppercase tracking-[0.24em] text-ink/55">Inside Every Edition &middot; 展卷内容一览</p>
+        <p class="font-mono text-[10px] tracking-[0.14em] text-ink/45">7 Chapters &middot; 6 Masterpieces &middot; 100% Interactive</p>
+      </div>
+
+      <div class="grid sm:grid-cols-2 lg:grid-cols-4 gap-8">
+        <div class="space-y-2 border-l border-ultramarine/40 pl-4">
+          <div class="font-mono text-[10px] uppercase tracking-[0.18em] text-ultramarine">01 &middot; Live Labs</div>
+          <h3 class="font-serif text-xl font-semibold text-ink">Space, Light &amp; Medium</h3>
+          <p class="text-xs text-ink/70 leading-relaxed">
+            Morph a Renaissance hall into Guo Xi’s <em>San Yuan</em>, swing a Baroque spotlight, and paint on absorbent Xuan paper vs. oil canvas.
+          </p>
+        </div>
+
+        <div class="space-y-2 border-l border-seal/40 pl-4">
+          <div class="font-mono text-[10px] uppercase tracking-[0.18em] text-seal">02 &middot; Masterpiece X-Rays</div>
+          <h3 class="font-serif text-xl font-semibold text-ink">6 Museum Works</h3>
+          <p class="text-xs text-ink/70 leading-relaxed">
+            Pull synced geometric X-rays across Raphael, Guo Xi, Caravaggio, Liang Kai, Jan van Eyck, and Ma Yuan—plus tap-to-zoom plates.
+          </p>
+        </div>
+
+        <div class="space-y-2 border-l border-ultramarine/40 pl-4">
+          <div class="font-mono text-[10px] uppercase tracking-[0.18em] text-ultramarine">03 &middot; Modern Life</div>
+          <h3 class="font-serif text-xl font-semibold text-ink">Everyday Parallels</h3>
+          <p class="text-xs text-ink/70 leading-relaxed">
+            Crossfade blueprints into real photos—connecting ancient traditions to ray-traced games, Apple minimalism, Ghibli skies, and social feeds.
+          </p>
+        </div>
+
+        <div class="space-y-2 border-l border-seal/40 pl-4">
+          <div class="font-mono text-[10px] uppercase tracking-[0.18em] text-seal">04 &middot; Private Scanner</div>
+          <h3 class="font-serif text-xl font-semibold text-ink">Zero-Upload Math</h3>
+          <p class="text-xs text-ink/70 leading-relaxed">
+            Upload your own photo or sketch to map its East &times; West balance locally in your browser—no AI, no servers, complete privacy.
+          </p>
+        </div>
+      </div>
+    </section>
+
+    <!-- Colophon / Attribution Note -->
+    <section class="pt-6 border-t border-ink/15 flex flex-col sm:flex-row sm:items-center justify-between gap-4 text-[11px] text-ink/55">
+      <p class="leading-relaxed max-w-3xl">
+        Historical plates (Raphael, Guo Xi, Caravaggio, Liang Kai, Jan van Eyck, Ma Yuan, Huang Gongwang) &amp; <em>The Big Combo</em> (1955) via Wikimedia Commons Public Domain archives. Modern photography via Wikimedia Commons CC: Blender Cycles (CC BY-SA 4.0), Apple Chicago (CC), Japanexperterna (CC BY-SA 2.0), Mark Bonica (CC BY 2.0), K. Shibata XX (CC BY-SA 3.0).
+      </p>
+      <button id="openLinkConfigBtn" type="button" class="shrink-0 font-mono text-[10px] uppercase tracking-[0.18em] text-ink/65 hover:text-seal underline underline-offset-4 transition text-left sm:text-right">
+        Configure Share Links &middot; 配置链接
+      </button>
+    </section>
+  </main>
+
+  <!-- =========================================================
+       FOOTER
+       ========================================================= -->
+  <footer class="bg-[#0D0E10] text-paper py-10">
+    <div class="max-w-7xl mx-auto px-5 sm:px-10 flex flex-col sm:flex-row items-center justify-between gap-4">
+      <div class="see-mark-wrap flex items-center gap-3">
+        <svg viewBox="0 0 64 64" class="see-mark w-7 h-7 text-paper shrink-0" aria-hidden="true">
+          <path class="gong-s" fill="currentColor" d="M10.5 13.0 C16.0 12.2, 22.8 11.0, 27.6 10.3 C29.8 10.0, 30.8 11.8, 30.3 13.8 L28.8 25.0 C28.5 26.8, 27.2 27.6, 25.4 27.8 L15.2 28.8 L14.4 49.4 L26.4 48.0 C28.4 47.7, 29.2 50.6, 27.2 51.4 C21.8 52.6, 15.8 53.6, 11.2 54.0 C9.6 54.1, 9.0 52.8, 9.2 50.8 L11.2 27.0 C11.4 25.4, 12.6 24.6, 14.2 24.4 L24.6 23.4 L25.6 14.4 C21.2 15.1, 15.6 15.9, 11.0 16.4 C9.0 16.6, 8.6 13.3, 10.5 13.0 Z" />
+          <path fill="currentColor" d="M35.2 12.8 C40.5 12.2, 48.2 10.8, 54.4 9.6 C56.2 9.3, 57.2 11.6, 55.4 12.6 C50.4 14.0, 42.6 14.9, 38.8 15.3 L38.5 20.1 C42.4 19.6, 47.0 18.9, 51.0 18.2 C52.6 17.9, 53.4 20.1, 51.6 20.9 C47.6 21.8, 42.6 22.4, 38.4 22.8 L38.1 27.4 C43.2 27.0, 49.4 26.1, 54.8 25.0 C56.6 24.7, 57.6 27.2, 55.6 28.0 C49.4 29.4, 41.6 30.3, 35.6 30.6 C34.0 30.7, 33.6 29.3, 33.8 27.6 L34.6 15.0 C34.7 13.7, 34.0 12.9, 35.2 12.8 Z" />
+          <path fill="currentColor" d="M34.4 36.6 C40.2 36.0, 48.6 34.6, 55.6 33.2 C57.4 32.8, 58.6 35.3, 56.6 36.2 C51.2 37.6, 42.6 38.6, 38.4 39.0 L38.0 44.2 C42.4 43.7, 47.8 42.9, 52.2 42.1 C53.8 41.8, 54.6 44.1, 52.8 44.8 C48.4 45.7, 42.4 46.4, 37.9 46.8 L37.6 52.0 C43.6 51.6, 50.8 50.6, 57.2 49.4 C59.2 49.0, 60.2 52.0, 58.0 52.8 C51.0 54.4, 41.8 55.3, 34.8 55.6 C33.0 55.7, 32.8 54.2, 33.0 52.4 L33.8 38.8 C33.9 37.6, 33.2 36.7, 34.4 36.6 Z" />
+          <circle cx="57.2" cy="57.5" r="2.6" fill="#B83827" />
+        </svg>
+        <span class="font-serif text-xl text-paper">Two Ways of Seeing <span class="text-paper/35 mx-1">&middot;</span> <span class="font-sc text-base">观画之道</span></span>
+      </div>
+      <p class="font-mono text-[10px] uppercase tracking-[0.2em] text-paper/45">
+        English &middot; 简体中文 &middot; 繁體中文
+      </p>
+      <a href="#top" class="font-mono text-[10px] uppercase tracking-[0.2em] text-paper/75 hover:text-gold transition">Back to Top &uarr;</a>
+    </div>
+  </footer>
+
+  <!-- =========================================================
+       SHARE LINK CONFIGURATOR MODAL (SUPPORTS GEMINI SHARE OR HOSTED URLS)
+       ========================================================= -->
+  <div id="linkConfigModal" class="hidden fixed inset-0 z-50 bg-black/80 backdrop-blur-sm p-4 sm:p-6 flex items-center justify-center" role="dialog" aria-modal="true" aria-labelledby="configModalTitle">
+    <div class="bg-paper text-ink max-w-xl w-full shadow-2xl border border-ink/15 overflow-hidden">
+      <div class="flex items-center justify-between px-6 py-4 border-b border-ink/15">
+        <div>
+          <span class="font-mono text-[10px] uppercase tracking-[0.2em] text-seal block">Portal Configuration</span>
+          <h3 id="configModalTitle" class="font-serif text-2xl font-semibold">Configure Edition Share Links</h3>
+        </div>
+        <button id="closeConfigBtn" type="button" aria-label="Close configuration modal" class="font-mono text-xs uppercase tracking-widest text-ink/60 hover:text-seal transition">
+          Close &times;
+        </button>
+      </div>
+
+      <form id="linkConfigForm" class="p-6 space-y-4">
+        <p class="text-xs text-ink/75 leading-relaxed">
+          By default, cards link to the relative files (<code class="font-mono text-[11px] bg-mist px-1 py-0.5">art_comparison_guide*.html</code>) when hosted together. If you are sharing via <strong>share.gemini.google</strong>, paste each edition’s share URL below—or edit <code class="font-mono text-[11px] bg-mist px-1 py-0.5">DEFAULT_LINKS</code> in the code to bake them in permanently.
+        </p>
+
+        <div class="space-y-1">
+          <label for="inputLinkEn" class="block font-mono text-[10px] uppercase tracking-wider text-ultramarine font-semibold">01 · English Edition URL</label>
+          <input id="inputLinkEn" type="text" placeholder="art_comparison_guide.html or https://share.gemini.google/..."
+                 class="w-full px-3 py-2 bg-white border border-ink/20 text-xs font-mono text-ink" />
+        </div>
+
+        <div class="space-y-1">
+          <label for="inputLinkSc" class="block font-mono text-[10px] uppercase tracking-wider text-seal font-semibold">02 · Simplified Chinese (简体中文) URL</label>
+          <input id="inputLinkSc" type="text" placeholder="art_comparison_guide_zh.html or https://share.gemini.google/..."
+                 class="w-full px-3 py-2 bg-white border border-ink/20 text-xs font-mono text-ink" />
+        </div>
+
+        <div class="space-y-1">
+          <label for="inputLinkTc" class="block font-mono text-[10px] uppercase tracking-wider text-seal font-semibold">03 · Traditional Chinese (繁體中文) URL</label>
+          <input id="inputLinkTc" type="text" placeholder="art_comparison_guide_zh_tw.html or https://share.gemini.google/..."
+                 class="w-full px-3 py-2 bg-white border border-ink/20 text-xs font-mono text-ink" />
+        </div>
+
+        <!-- Inline status feedback (no alert()) -->
+        <div id="configStatusMsg" class="hidden border-l-2 border-ultramarine bg-mist/70 px-3.5 py-2 text-xs text-ink/85" role="status"></div>
+
+        <div class="pt-3 flex flex-wrap items-center justify-between gap-3 border-t border-ink/15">
+          <button id="resetLinksBtn" type="button" class="font-mono text-[10px] uppercase tracking-widest text-ink/55 hover:text-seal underline underline-offset-4 transition">
+            Reset to Relative Files
+          </button>
+          <div class="flex flex-wrap items-center gap-2.5">
+            <button id="copyShareUrlBtn" type="button" class="px-3.5 py-2 border border-ink/25 hover:border-ink text-ink font-mono text-[10px] uppercase tracking-wider transition">
+              Copy Portal URL
+            </button>
+            <button type="submit" class="px-4 py-2 bg-ink text-paper hover:bg-seal font-mono text-[10px] uppercase tracking-wider font-medium transition">
+              Apply Links
+            </button>
+          </div>
+        </div>
+      </form>
+    </div>
+  </div>
+
+  <script>
+    (function () {
+      'use strict';
+
+      /* =========================================================
+         EDITION LINKS CONFIGURATION
+         ---------------------------------------------------------
+         Hosting all 4 files together (e.g. GitHub Pages / Netlify)?
+           Leave the defaults below as-is!
+         Sharing via Gemini Canvas?
+           Replace each value below with its https://share.gemini.google/... URL.
+         ========================================================= */
+      const DEFAULT_LINKS = {
+        en: 'art_comparison_guide.html',
+        sc: 'art_comparison_guide_zh.html',
+        tc: 'art_comparison_guide_zh_tw.html'
+      };
+
+      const STORAGE_KEY = 'two_ways_portal_links_v1';
+
+      /**
+       * Validates that a link is either a safe relative path or an http(s) URL.
+       * Rejects javascript: or data: URLs.
+       */
+      function sanitizeHref(raw, fallback) {
+        if (!raw || typeof raw !== 'string') return fallback;
+        const trimmed = raw.trim();
+        if (!trimmed) return fallback;
+        if (/^(javascript|data|vbscript):/i.test(trimmed)) return fallback;
+        return trimmed;
+      }
+
+      /**
+       * Reads links with priority: URL query params (?en=&sc=&tc=) > localStorage > DEFAULT_LINKS
+       */
+      function loadActiveLinks() {
+        let saved = {};
+        try {
+          const raw = localStorage.getItem(STORAGE_KEY);
+          if (raw) saved = JSON.parse(raw) || {};
+        } catch (_) {}
+
+        let params = new URLSearchParams();
+        try {
+          params = new URLSearchParams(window.location.search);
+        } catch (_) {}
+
+        return {
+          en: sanitizeHref(params.get('en') || saved.en, DEFAULT_LINKS.en),
+          sc: sanitizeHref(params.get('sc') || saved.sc, DEFAULT_LINKS.sc),
+          tc: sanitizeHref(params.get('tc') || saved.tc, DEFAULT_LINKS.tc)
+        };
+      }
+
+      function applyLinksToDOM(links) {
+        let customCount = 0;
+        (['en', 'sc', 'tc']).forEach((key) => {
+          const href = links[key];
+          const isExternal = /^https?:\/\//i.test(href);
+          if (href !== DEFAULT_LINKS[key]) customCount++;
+
+          document.querySelectorAll(`[data-edition-link="${key}"]`).forEach((el) => {
+            el.setAttribute('href', href);
+            if (isExternal) {
+              el.setAttribute('target', '_blank');
+              el.setAttribute('rel', 'noopener noreferrer');
+            } else {
+              el.removeAttribute('target');
+              el.removeAttribute('rel');
+            }
+          });
+        });
+
+        const badge = document.getElementById('linkModeBadge');
+        if (badge) {
+          badge.textContent = customCount > 0
+            ? 'Custom Share Links Active · 3 Editions'
+            : 'Ready · 3 Standalone Editions';
+        }
+      }
+
+      let activeLinks = loadActiveLinks();
+      applyLinksToDOM(activeLinks);
+
+      /* ---------------------------------------------------------
+         AMBIENT GALLERY SPOTLIGHT IN FOYER HERO
+         --------------------------------------------------------- */
+      const foyerHero = document.getElementById('foyerHero');
+      if (foyerHero) {
+        foyerHero.addEventListener('pointermove', (e) => {
+          const rect = foyerHero.getBoundingClientRect();
+          const x = ((e.clientX - rect.left) / rect.width) * 100;
+          const y = ((e.clientY - rect.top) / rect.height) * 100;
+          foyerHero.style.setProperty('--spot-x', `${x.toFixed(1)}%`);
+          foyerHero.style.setProperty('--spot-y', `${y.toFixed(1)}%`);
+        });
+      }
+
+      /* ---------------------------------------------------------
+         PAST <-> PRESENT VISUAL TRACE OVERLAY TOGGLE
+         --------------------------------------------------------- */
+      const toggleBridgeTraceBtn = document.getElementById('toggleBridgeTraceBtn');
+      const bridgeGrid = document.getElementById('bridgeGrid');
+      if (toggleBridgeTraceBtn && bridgeGrid) {
+        let tracesOn = true;
+        toggleBridgeTraceBtn.addEventListener('click', () => {
+          tracesOn = !tracesOn;
+          bridgeGrid.classList.toggle('traces-off', !tracesOn);
+          toggleBridgeTraceBtn.setAttribute('aria-pressed', String(tracesOn));
+          toggleBridgeTraceBtn.textContent = tracesOn
+            ? 'Visual Links: ON · 显影连线'
+            : 'Visual Links: OFF · 纯净原图';
+          toggleBridgeTraceBtn.className = tracesOn
+            ? 'px-3 py-1.5 bg-ink text-gold hover:bg-seal hover:text-white font-mono text-[10px] uppercase tracking-[0.16em] transition'
+            : 'px-3 py-1.5 border border-ink/30 text-ink/70 hover:border-ink hover:text-ink font-mono text-[10px] uppercase tracking-[0.16em] transition';
+        });
+      }
+
+      /* ---------------------------------------------------------
+         LINK CONFIGURATOR MODAL INTERACTIONS
+         --------------------------------------------------------- */
+      const modal = document.getElementById('linkConfigModal');
+      const openBtn = document.getElementById('openLinkConfigBtn');
+      const closeBtn = document.getElementById('closeConfigBtn');
+      const form = document.getElementById('linkConfigForm');
+      const resetBtn = document.getElementById('resetLinksBtn');
+      const copyBtn = document.getElementById('copyShareUrlBtn');
+      const statusMsg = document.getElementById('configStatusMsg');
+      const inputEn = document.getElementById('inputLinkEn');
+      const inputSc = document.getElementById('inputLinkSc');
+      const inputTc = document.getElementById('inputLinkTc');
+
+      function showConfigStatus(msg) {
+        if (!statusMsg) return;
+        if (!msg) {
+          statusMsg.classList.add('hidden');
+          statusMsg.textContent = '';
+        } else {
+          statusMsg.textContent = msg;
+          statusMsg.classList.remove('hidden');
+        }
+      }
+
+      function openModal() {
+        if (!modal) return;
+        if (inputEn) inputEn.value = activeLinks.en;
+        if (inputSc) inputSc.value = activeLinks.sc;
+        if (inputTc) inputTc.value = activeLinks.tc;
+        showConfigStatus('');
+        modal.classList.remove('hidden');
+        document.body.style.overflow = 'hidden';
+        if (inputEn) inputEn.focus();
+      }
+
+      function closeModal() {
+        if (!modal) return;
+        modal.classList.add('hidden');
+        document.body.style.overflow = '';
+        if (openBtn) openBtn.focus();
+      }
+
+      if (openBtn) openBtn.addEventListener('click', openModal);
+      if (closeBtn) closeBtn.addEventListener('click', closeModal);
+      if (modal) {
+        modal.addEventListener('click', (e) => {
+          if (e.target === modal) closeModal();
+        });
+      }
+      window.addEventListener('keydown', (e) => {
+        if (e.key === 'Escape' && modal && !modal.classList.contains('hidden')) closeModal();
+      });
+
+      if (form) {
+        form.addEventListener('submit', (e) => {
+          e.preventDefault();
+          activeLinks = {
+            en: sanitizeHref(inputEn ? inputEn.value : '', DEFAULT_LINKS.en),
+            sc: sanitizeHref(inputSc ? inputSc.value : '', DEFAULT_LINKS.sc),
+            tc: sanitizeHref(inputTc ? inputTc.value : '', DEFAULT_LINKS.tc)
+          };
+          try {
+            localStorage.setItem(STORAGE_KEY, JSON.stringify(activeLinks));
+          } catch (_) {}
+          applyLinksToDOM(activeLinks);
+          showConfigStatus('Edition links updated! All 3 cards and top-bar pills now point to your saved URLs.');
+        });
+      }
+
+      if (resetBtn) {
+        resetBtn.addEventListener('click', () => {
+          activeLinks = { ...DEFAULT_LINKS };
+          try {
+            localStorage.removeItem(STORAGE_KEY);
+          } catch (_) {}
+          if (inputEn) inputEn.value = activeLinks.en;
+          if (inputSc) inputSc.value = activeLinks.sc;
+          if (inputTc) inputTc.value = activeLinks.tc;
+          applyLinksToDOM(activeLinks);
+          showConfigStatus('Restored default relative filenames (art_comparison_guide*.html).');
+        });
+      }
+
+      if (copyBtn) {
+        copyBtn.addEventListener('click', () => {
+          try {
+            const base = window.location.href.split('?')[0].split('#')[0];
+            const qp = new URLSearchParams();
+            const enVal = sanitizeHref(inputEn ? inputEn.value : '', DEFAULT_LINKS.en);
+            const scVal = sanitizeHref(inputSc ? inputSc.value : '', DEFAULT_LINKS.sc);
+            const tcVal = sanitizeHref(inputTc ? inputTc.value : '', DEFAULT_LINKS.tc);
+            if (enVal !== DEFAULT_LINKS.en) qp.set('en', enVal);
+            if (scVal !== DEFAULT_LINKS.sc) qp.set('sc', scVal);
+            if (tcVal !== DEFAULT_LINKS.tc) qp.set('tc', tcVal);
+            const shareUrl = qp.toString() ? `${base}?${qp.toString()}` : base;
+
+            const ta = document.createElement('textarea');
+            ta.value = shareUrl;
+            ta.setAttribute('readonly', '');
+            ta.style.position = 'fixed';
+            ta.style.opacity = '0';
+            document.body.appendChild(ta);
+            ta.select();
+            const ok = document.execCommand('copy');
+            document.body.removeChild(ta);
+            showConfigStatus(ok
+              ? 'Copied portal URL to clipboard!'
+              : 'Could not copy automatically—please copy the URL from your address bar.');
+          } catch (_) {
+            showConfigStatus('Could not copy automatically in this preview window.');
+          }
+        });
+      }
+    })();
+  </script>
+</body>
+</html>
