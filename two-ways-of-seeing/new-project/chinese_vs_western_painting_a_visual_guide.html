@@ -1,0 +1,2967 @@
+<!DOCTYPE html>
+<html lang="en" class="scroll-smooth">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Two Ways of Seeing — Chinese vs. Western Painting</title>
+  <!-- Tailwind CSS -->
+  <script src="https://cdn.tailwindcss.com"></script>
+  <!-- Fluid Editorial Typography: Cormorant Garamond, Inter, JetBrains Mono, Noto Serif SC -->
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,400;0,500;0,600;0,700;1,400;1,500;1,600&family=Inter:wght@300;400;500;600&family=JetBrains+Mono:wght@400;500&family=Noto+Serif+SC:wght@400;600;700&display=swap" rel="stylesheet" />
+
+  <script>
+    tailwind.config = {
+      theme: {
+        extend: {
+          fontFamily: {
+            sans: ['Inter', 'sans-serif'],
+            serif: ['Cormorant Garamond', 'Georgia', 'serif'],
+            mono: ['JetBrains Mono', 'monospace'],
+            sc: ['Noto Serif SC', 'serif'],
+          },
+          colors: {
+            paper: '#F5F1E8',
+            mist: '#EAE4D7',
+            charcoal: '#121316',
+            ink: '#171614',
+            seal: '#B83827',
+            ultramarine: '#22427C',
+            ochre: '#C8963E',
+          }
+        }
+      }
+    };
+  </script>
+
+  <style>
+    body {
+      background-color: #F5F1E8;
+      color: #171614;
+      font-family: 'Inter', sans-serif;
+    }
+
+    /* Subtle archival Xuan paper grain without template dot-grids */
+    .paper-surface {
+      background-color: #F5F1E8;
+      background-image:
+        radial-gradient(circle at 18% 12%, rgba(255, 255, 255, 0.45), transparent 55%),
+        radial-gradient(circle at 82% 68%, rgba(212, 200, 178, 0.24), transparent 55%);
+    }
+
+    /* Smooth atmospheric wash transitions (Paper -> Gallery Charcoal -> Paper) */
+    .wash-to-dark {
+      background: linear-gradient(180deg, #F5F1E8 0%, #DFD8C8 26%, #2A2C30 68%, #121316 100%);
+    }
+    .wash-to-light {
+      background: linear-gradient(180deg, #121316 0%, #2B2D31 32%, #DED7C8 74%, #F5F1E8 100%);
+    }
+
+    /* Hook-free reversed-S "SEE" hover reveal */
+    .see-mark .rev-s {
+      transition: fill 0.35s ease;
+    }
+    .see-mark-trigger:hover .see-mark .rev-s {
+      fill: #C83E2B;
+    }
+
+    /* Conspicuous, tactile editorial range sliders with live colored fill */
+    input[type="range"] {
+      -webkit-appearance: none;
+      appearance: none;
+      background: transparent;
+      cursor: pointer;
+      height: 26px;
+      --fill: 0%;
+    }
+    input[type="range"]::-webkit-slider-runnable-track {
+      height: 6px;
+      background: linear-gradient(
+        to right,
+        #B83827 0%,
+        #B83827 var(--fill),
+        rgba(23, 22, 20, 0.22) var(--fill),
+        rgba(23, 22, 20, 0.22) 100%
+      );
+      border-radius: 9999px;
+    }
+    input[type="range"]::-moz-range-track {
+      height: 6px;
+      background: rgba(23, 22, 20, 0.22);
+      border-radius: 9999px;
+    }
+    input[type="range"]::-moz-range-progress {
+      height: 6px;
+      background: #B83827;
+      border-radius: 9999px;
+    }
+    input[type="range"]::-webkit-slider-thumb {
+      -webkit-appearance: none;
+      appearance: none;
+      width: 22px;
+      height: 22px;
+      border-radius: 9999px;
+      background: #B83827;
+      border: 3px solid #F5F1E8;
+      box-shadow: 0 2px 8px rgba(23, 22, 20, 0.35), 0 0 0 1px rgba(184, 56, 39, 0.45);
+      margin-top: -8px;
+      transition: transform 0.16s ease, box-shadow 0.16s ease;
+    }
+    input[type="range"]::-moz-range-thumb {
+      width: 22px;
+      height: 22px;
+      border-radius: 9999px;
+      background: #B83827;
+      border: 3px solid #F5F1E8;
+      box-shadow: 0 2px 8px rgba(23, 22, 20, 0.35), 0 0 0 1px rgba(184, 56, 39, 0.45);
+    }
+    input[type="range"]::-webkit-slider-thumb:hover {
+      transform: scale(1.16);
+      box-shadow: 0 3px 12px rgba(184, 56, 39, 0.5), 0 0 0 3px rgba(184, 56, 39, 0.18);
+    }
+
+    /* Dark gallery slider variant (warm gold fill) */
+    .dark-slider::-webkit-slider-runnable-track {
+      background: linear-gradient(
+        to right,
+        #FDE6A8 0%,
+        #FDE6A8 var(--fill),
+        rgba(255, 255, 255, 0.24) var(--fill),
+        rgba(255, 255, 255, 0.24) 100%
+      );
+    }
+    .dark-slider::-moz-range-track {
+      background: rgba(255, 255, 255, 0.24);
+    }
+    .dark-slider::-moz-range-progress {
+      background: #FDE6A8;
+    }
+    .dark-slider::-webkit-slider-thumb {
+      background: #FDE6A8;
+      border: 3px solid #121316;
+      box-shadow: 0 2px 10px rgba(0, 0, 0, 0.6), 0 0 0 1px rgba(253, 230, 168, 0.75);
+    }
+    .dark-slider::-moz-range-thumb {
+      background: #FDE6A8;
+      border: 3px solid #121316;
+      box-shadow: 0 2px 10px rgba(0, 0, 0, 0.6), 0 0 0 1px rgba(253, 230, 168, 0.75);
+    }
+    .dark-slider::-webkit-slider-thumb:hover {
+      transform: scale(1.16);
+      box-shadow: 0 3px 14px rgba(253, 230, 168, 0.45), 0 0 0 3px rgba(253, 230, 168, 0.22);
+    }
+
+    /* Subtle tactile slider docks so interactive controls never blend into the background */
+    .slider-dock {
+      background: rgba(23, 22, 20, 0.045);
+      border-left: 3px solid #B83827;
+      padding: 12px 16px;
+    }
+    .slider-dock-dark {
+      background: rgba(255, 255, 255, 0.06);
+      border-left: 3px solid #FDE6A8;
+      padding: 12px 16px;
+    }
+
+    /* Full-bleed Hero Curtain Stage */
+    .hero-curtain-stage {
+      user-select: none;
+      touch-action: pan-y;
+    }
+    .curtain-handle {
+      box-shadow: 0 0 0 1px rgba(255, 255, 255, 0.35), 0 12px 28px rgba(0, 0, 0, 0.65);
+    }
+
+    /* Responsive canvas wrapper */
+    .canvas-box {
+      position: relative;
+      width: 100%;
+      overflow: hidden;
+      touch-action: none;
+    }
+
+    /* Pulse ring and active/focus styling for SVG canvas hotspots */
+    @keyframes pulseRing {
+      0% { transform: scale(0.92); opacity: 0.85; }
+      70% { transform: scale(1.65); opacity: 0; }
+      100% { transform: scale(1.65); opacity: 0; }
+    }
+    .hotspot-ring {
+      animation: pulseRing 2.3s infinite cubic-bezier(0.4, 0, 0.6, 1);
+      transform-origin: center;
+    }
+    .scroll-hotspot:focus {
+      outline: none;
+    }
+    .scroll-hotspot.is-active .hotspot-core,
+    .scroll-hotspot:focus-visible .hotspot-core {
+      stroke: #FDE6A8;
+      stroke-width: 3;
+    }
+
+    /* Quiet underline nav links */
+    .nav-link {
+      position: relative;
+      padding-bottom: 2px;
+    }
+    .nav-link::after {
+      content: '';
+      position: absolute;
+      left: 0;
+      bottom: -2px;
+      width: 0;
+      height: 1px;
+      background-color: #FDE6A8;
+      transition: width 0.25s ease;
+    }
+    .nav-link:hover::after {
+      width: 100%;
+    }
+
+    /* Inline scholarly citation links & target highlight */
+    .cite-link {
+      font-family: 'JetBrains Mono', monospace;
+      font-size: 0.68em;
+      vertical-align: super;
+      color: #B83827;
+      padding: 0 2px;
+      text-decoration: none;
+      transition: color 0.2s ease, background-color 0.2s ease;
+    }
+    .cite-link:hover {
+      color: #F5F1E8;
+      background-color: #B83827;
+    }
+    .ref-item {
+      scroll-margin-top: 96px;
+      padding: 6px 8px;
+      margin: -6px -8px;
+      transition: background-color 0.4s ease;
+    }
+    .ref-item:target {
+      background-color: rgba(184, 56, 39, 0.11);
+      border-left: 2px solid #B83827;
+      padding-left: 10px;
+    }
+  </style>
+</head>
+
+<body class="paper-surface text-ink font-sans antialiased selection:bg-seal selection:text-white">
+
+  <!-- =========================================================
+       STICKY TRANSLUCENT GALLERY NAVIGATION BAR
+       ========================================================= -->
+  <header class="sticky top-0 z-50 bg-[#0D0E10]/95 backdrop-blur-md text-paper border-b border-white/15">
+    <div class="max-w-7xl mx-auto px-5 sm:px-10 h-16 flex items-center justify-between gap-4">
+      <!-- Hook-Free Reversed-S Square Word "SEE" Mark -->
+      <a href="#top" class="see-mark-trigger flex items-center gap-3.5 focus:outline-none" title="Look closer: reversed S + E + E spells SEE">
+        <svg viewBox="0 0 64 64" class="see-mark w-9 h-9 text-paper shrink-0" role="img" aria-label="Calligraphic reversed-S SEE mark">
+          <!-- Left Radical: Hook-free reversed S (reads like 弓 at first glance, reveals reversed S on closer look) -->
+          <path class="rev-s" fill="currentColor" d="M10.5 13.0 C15.8 12.2, 22.8 11.0, 27.6 10.2 C29.6 9.9, 30.6 11.6, 30.1 13.6 L28.6 28.4 C28.4 30.2, 27.2 31.0, 25.4 31.2 L15.4 32.2 L14.6 50.4 L27.4 49.0 C29.4 48.8, 30.0 51.6, 28.0 52.4 C22.8 53.6, 16.4 54.4, 11.4 54.8 C9.8 54.9, 9.4 53.5, 9.6 51.6 L10.6 30.4 C10.8 28.6, 12.0 27.8, 13.8 27.6 L24.4 26.6 L25.6 14.4 C21.2 15.1, 15.6 15.9, 11.0 16.4 C9.0 16.6, 8.6 13.3, 10.5 13.0 Z" />
+          <!-- Top Right: Kaishu "E" -->
+          <path fill="currentColor" d="M35.2 12.8 C40.5 12.2, 48.2 10.8, 54.4 9.6 C56.2 9.3, 57.2 11.6, 55.4 12.6 C50.4 14.0, 42.6 14.9, 38.8 15.3 L38.5 20.1 C42.4 19.6, 47.0 18.9, 51.0 18.2 C52.6 17.9, 53.4 20.1, 51.6 20.9 C47.6 21.8, 42.6 22.4, 38.4 22.8 L38.1 27.4 C43.2 27.0, 49.4 26.1, 54.8 25.0 C56.6 24.7, 57.6 27.2, 55.6 28.0 C49.4 29.4, 41.6 30.3, 35.6 30.6 C34.0 30.7, 33.6 29.3, 33.8 27.6 L34.6 15.0 C34.7 13.7, 34.0 12.9, 35.2 12.8 Z" />
+          <!-- Bottom Right: Anchoring Kaishu "E" -->
+          <path fill="currentColor" d="M34.4 36.6 C40.2 36.0, 48.6 34.6, 55.6 33.2 C57.4 32.8, 58.6 35.3, 56.6 36.2 C51.2 37.6, 42.6 38.6, 38.4 39.0 L38.0 44.2 C42.4 43.7, 47.8 42.9, 52.2 42.1 C53.8 41.8, 54.6 44.1, 52.8 44.8 C48.4 45.7, 42.4 46.4, 37.9 46.8 L37.6 52.0 C43.6 51.6, 50.8 50.6, 57.2 49.4 C59.2 49.0, 60.2 52.0, 58.0 52.8 C51.0 54.4, 41.8 55.3, 34.8 55.6 C33.0 55.7, 32.8 54.2, 33.0 52.4 L33.8 38.8 C33.9 37.6, 33.2 36.7, 34.4 36.6 Z" />
+          <!-- Vermilion Ink Dot -->
+          <circle cx="57.2" cy="57.6" r="2.4" fill="#C83E2B" />
+        </svg>
+        <div class="leading-tight">
+          <span class="font-serif text-xl sm:text-2xl font-semibold tracking-tight text-paper block">Two Ways of Seeing</span>
+          <span class="font-mono text-[9px] uppercase tracking-[0.22em] text-paper/45 hidden sm:block">East &times; West Visual Essay</span>
+        </div>
+      </a>
+
+      <!-- Uniform Understated Navigation Links -->
+      <nav class="hidden lg:flex items-center gap-7 font-mono text-[11px] uppercase tracking-[0.16em] text-paper/70">
+        <a href="#perspective" class="nav-link hover:text-paper transition">Space</a>
+        <a href="#light" class="nav-link hover:text-paper transition">Light</a>
+        <a href="#materials" class="nav-link hover:text-paper transition">Medium</a>
+        <a href="#culture" class="nav-link hover:text-paper transition">Culture</a>
+        <a href="#modern" class="nav-link hover:text-paper transition">Modern Life</a>
+        <a href="#analyzer" class="nav-link hover:text-paper transition">Analyzer</a>
+        <a href="#quiz" class="nav-link hover:text-paper transition">Quiz</a>
+        <a href="#sources" class="nav-link hover:text-paper transition">Sources</a>
+      </nav>
+
+      <!-- Mobile Menu Toggle -->
+      <button id="mobileMenuBtn" type="button" aria-label="Toggle Menu" class="lg:hidden px-3 py-1.5 border border-paper/25 font-mono text-[10px] uppercase tracking-widest text-paper/85 hover:text-paper transition">
+        Menu
+      </button>
+    </div>
+
+    <!-- Mobile Dropdown -->
+    <div id="mobileMenu" class="hidden lg:hidden border-t border-white/10 bg-[#0D0E10] px-6 py-4 space-y-2.5 font-mono text-xs uppercase tracking-widest">
+      <a href="#perspective" class="block py-1.5 text-paper/75 hover:text-[#FDE6A8]">01 &mdash; Space &amp; Perspective</a>
+      <a href="#light" class="block py-1.5 text-paper/75 hover:text-[#FDE6A8]">02 &mdash; Light vs. Brushwork</a>
+      <a href="#materials" class="block py-1.5 text-paper/75 hover:text-[#FDE6A8]">03 &mdash; Ink vs. Oil Medium</a>
+      <a href="#culture" class="block py-1.5 text-paper/75 hover:text-[#FDE6A8]">04 &mdash; Culture &amp; Anatomy</a>
+      <a href="#modern" class="block py-1.5 text-paper/75 hover:text-[#FDE6A8]">05 &mdash; Modern Everyday Life</a>
+      <a href="#analyzer" class="block py-1.5 text-paper/75 hover:text-[#FDE6A8]">06 &mdash; Scan Your Own Art</a>
+      <a href="#quiz" class="block py-1.5 text-paper/75 hover:text-[#FDE6A8]">07 &mdash; Visual Instinct Quiz</a>
+      <a href="#sources" class="block py-1.5 text-paper/75 hover:text-[#FDE6A8]">Sources &amp; Archives</a>
+    </div>
+  </header>
+
+  <!-- =========================================================
+       FULL-BLEED ROTATING HERO WITH DRAG-TO-UNCOVER CURTAIN
+       ========================================================= -->
+  <section id="top" class="relative w-full bg-[#0C0D0F] text-paper overflow-hidden">
+    <!-- Subtle Plate Switcher Bar -->
+    <div class="max-w-7xl mx-auto px-5 sm:px-10 py-3 flex flex-wrap items-center justify-between gap-3 border-b border-white/10">
+      <div class="font-mono text-[10px] uppercase tracking-[0.22em] text-paper/50">
+        SONG–QING CHINA &nbsp;&middot;&nbsp; RENAISSANCE–BAROQUE EUROPE
+      </div>
+      <div class="flex items-center gap-2 font-mono text-[10px]">
+        <button type="button" data-hero-idx="0" class="hero-dot px-2.5 py-1 border border-white/35 text-white bg-white/10 transition">01 Space</button>
+        <button type="button" data-hero-idx="1" class="hero-dot px-2.5 py-1 border border-white/15 text-white/55 hover:text-white transition">02 Light</button>
+        <button type="button" data-hero-idx="2" class="hero-dot px-2.5 py-1 border border-white/15 text-white/55 hover:text-white transition">03 Void</button>
+        <button id="heroPauseBtn" type="button" class="ml-1 px-3 py-1 border border-[#FDE6A8]/45 text-[#FDE6A8] hover:bg-[#FDE6A8] hover:text-ink transition">
+          &#10074;&#10074; Pause
+        </button>
+      </div>
+    </div>
+
+    <!-- Full-Bleed Interactive Curtain Stage -->
+    <div id="heroStage" class="hero-curtain-stage relative w-full h-[70vh] min-h-[450px] max-h-[680px] cursor-ew-resize overflow-hidden">
+      <!-- SURFACE LAYER: Real Masterpieces -->
+      <div class="absolute inset-0 grid grid-cols-2">
+        <div class="relative overflow-hidden bg-[#161513]">
+          <img id="heroLeftImg" src="" alt="" class="w-full h-full object-cover object-center transition-opacity duration-500" />
+          <div class="absolute inset-0 bg-gradient-to-t from-black/85 via-black/20 to-black/35"></div>
+        </div>
+        <div class="relative overflow-hidden bg-[#1D1B18] border-l border-white/20">
+          <img id="heroRightImg" src="" alt="" class="w-full h-full object-cover object-center transition-opacity duration-500" />
+          <div class="absolute inset-0 bg-gradient-to-t from-black/85 via-black/20 to-black/35"></div>
+        </div>
+      </div>
+
+      <!-- BENEATH THE CURTAIN: Minimal Architectural X-Ray Layer -->
+      <div id="heroRevealLayer" class="absolute inset-0 pointer-events-none" style="clip-path: inset(0 58% 0 0);">
+        <div class="absolute inset-0 bg-[#0A101D]/60 backdrop-blur-[1px]"></div>
+        <svg id="heroRevealSvg" viewBox="0 0 1200 560" preserveAspectRatio="none" class="absolute inset-0 w-full h-full"></svg>
+      </div>
+
+      <!-- Vertical Draggable Curtain Divider -->
+      <div id="heroDivider" class="absolute top-0 bottom-0 w-[1.5px] bg-[#FDE6A8]/90 pointer-events-none z-20" style="left: 42%;">
+        <div class="curtain-handle absolute top-1/2 -translate-y-1/2 -translate-x-1/2 w-11 h-11 rounded-full bg-[#0C0D0F]/95 border border-[#FDE6A8] text-[#FDE6A8] flex items-center justify-center text-sm font-mono">
+          &harr;
+        </div>
+        <div class="absolute top-6 -translate-x-1/2 whitespace-nowrap px-3 py-1 bg-[#0C0D0F]/85 border border-[#FDE6A8]/40 text-[#FDE6A8] font-mono text-[10px] uppercase tracking-[0.2em]">
+          Drag to Uncover
+        </div>
+      </div>
+
+      <!-- Minimal Poetic Headline & Curiosity Teaser -->
+      <div class="pointer-events-none absolute inset-x-0 bottom-0 z-10 max-w-7xl mx-auto px-5 sm:px-10 pb-9 flex flex-col md:flex-row md:items-end justify-between gap-6">
+        <div class="max-w-2xl space-y-2.5">
+          <div id="heroEyebrow" class="font-mono text-[10px] uppercase tracking-[0.26em] text-[#FDE6A8]"></div>
+          <h1 id="heroHeadline" class="font-serif text-4xl sm:text-6xl lg:text-[4.2rem] font-semibold text-white leading-[0.98] tracking-tight drop-shadow"></h1>
+          <p id="heroWhisper" class="text-xs sm:text-sm text-white/80 max-w-xl leading-relaxed font-light"></p>
+        </div>
+
+        <div class="pointer-events-auto flex flex-wrap items-center gap-4 shrink-0">
+          <span id="heroCaptionPair" class="hidden xl:inline font-mono text-[10px] uppercase tracking-wider text-white/55"></span>
+          <a href="#perspective" class="px-5 py-2.5 bg-paper text-ink hover:bg-[#FDE6A8] font-mono text-[11px] uppercase tracking-[0.18em] font-medium transition">
+            Unfold Scroll &darr;
+          </a>
+          <a href="#analyzer" class="px-5 py-2.5 border border-white/35 text-paper hover:border-paper hover:bg-white/10 font-mono text-[11px] uppercase tracking-[0.18em] transition">
+            Scan Your Art
+          </a>
+        </div>
+      </div>
+
+      <!-- Thin Auto-Rotate Progress Bar -->
+      <div class="absolute bottom-0 inset-x-0 h-[2px] bg-white/10 z-20">
+        <div id="heroProgressBar" class="h-full bg-seal transition-all duration-100" style="width: 0%;"></div>
+      </div>
+    </div>
+  </section>
+
+  <!-- =========================================================
+       OPENING PROLOGUE (UNBOXED, GENEROUS LIUBAI)
+       ========================================================= -->
+  <section id="prologue" class="py-16 sm:py-24">
+    <div class="max-w-6xl mx-auto px-5 sm:px-10 space-y-12">
+
+      <!-- The Sparking Question & Core Thesis -->
+      <div class="grid lg:grid-cols-12 gap-10 items-start">
+        <div class="lg:col-span-5 space-y-3">
+          <p class="font-mono text-[10px] uppercase tracking-[0.26em] text-seal">Prologue &mdash; The Guiding Question</p>
+          <h2 class="font-serif text-3xl sm:text-5xl font-semibold leading-[1.06] text-ink">
+            Why do Chinese paintings look so different from Western paintings of the same era?
+          </h2>
+          <p class="font-mono text-[10px] uppercase tracking-[0.18em] text-ink/50 pt-2">
+            Tap any superscript <span class="text-seal">[1–8]</span> to jump to the primary source
+          </p>
+        </div>
+
+        <div class="lg:col-span-7 space-y-5 pt-1">
+          <p class="font-serif text-xl sm:text-2xl leading-relaxed text-ink/95">
+            Traditional Chinese and Western paintings look vastly different because they evolved from opposite philosophical goals:
+            <strong class="font-semibold text-ultramarine">Western art aimed to replicate how the human eye sees the physical world</strong><a href="#ref-alberti" class="cite-link" title="Alberti, De Pictura (1435)">[1]</a><a href="#ref-gombrich" class="cite-link" title="Gombrich, Art and Illusion">[8]</a>,
+            while <strong class="font-semibold text-seal">Chinese art aimed to express the inner spirit of nature and the artist’s mind</strong><a href="#ref-xiehe" class="cite-link" title="Xie He, Six Principles (c. 550 CE)">[2]</a><a href="#ref-sushi" class="cite-link" title="Su Shi, Literati Painting Theory (c. 1080s)">[4]</a>.
+          </p>
+          <p class="text-sm sm:text-base text-ink/80 leading-relaxed">
+            From the Song through the Qing dynasties (roughly matching Europe’s Middle Ages through the 18th century), these diverging goals shaped every technical choice—from how space is mapped<a href="#ref-guoxi" class="cite-link" title="Guo Xi, Linquan Gaozhi (c. 1072)">[3]</a> to the very tools in the artist’s hand<a href="#ref-sullivan" class="cite-link" title="Sullivan, The Meeting of Eastern and Western Art">[5]</a><a href="#ref-fong" class="cite-link" title="Wen C. Fong, Beyond Representation">[6]</a>.
+          </p>
+        </div>
+      </div>
+
+      <!-- Two Currents Summary -->
+      <div class="grid sm:grid-cols-2 gap-8 pt-8 border-t border-ink/12">
+        <div class="space-y-2.5 border-l border-ultramarine/45 pl-5">
+          <div class="font-mono text-[10px] uppercase tracking-[0.2em] text-ultramarine">Western Tradition &middot; The Optical Window</div>
+          <p class="text-sm text-ink/80 leading-relaxed">
+            From the Italian Renaissance onward, European painters treated the canvas like a pane of glass<a href="#ref-alberti" class="cite-link" title="Alberti, De Pictura (1435)">[1]</a>—freezing one exact millisecond through mathematical geometry, directional light, and layered oil glazes.
+          </p>
+        </div>
+        <div class="space-y-2.5 border-l border-seal/45 pl-5">
+          <div class="font-mono text-[10px] uppercase tracking-[0.2em] text-seal">Chinese Tradition &middot; The Living Journey</div>
+          <p class="text-sm text-ink/80 leading-relaxed">
+            From the Song through the Qing dynasties, Chinese painters treated the scroll like a path through time<a href="#ref-guoxi" class="cite-link" title="Guo Xi, Linquan Gaozhi (c. 1072)">[3]</a>—capturing the inner breath (<em>Qi</em>) of nature<a href="#ref-xiehe" class="cite-link" title="Xie He, Six Principles (c. 550 CE)">[2]</a><a href="#ref-bush" class="cite-link" title="Bush & Shih, Early Chinese Texts on Painting">[7]</a> with shifting viewpoints, expressive ink, and luminous open void.
+          </p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- =========================================================
+       CHAPTER 01: SPACE & PERSPECTIVE (FLOWING ARCHIVAL PAPER)
+       ========================================================= -->
+  <section id="perspective" class="py-12 sm:py-20">
+    <div class="max-w-6xl mx-auto px-5 sm:px-10 space-y-16">
+
+      <!-- Asymmetric Editorial Header -->
+      <div class="grid lg:grid-cols-12 gap-8 items-end">
+        <div class="lg:col-span-8 space-y-3">
+          <p class="font-mono text-[10px] uppercase tracking-[0.26em] text-ultramarine">01 &mdash; Space &amp; Perspective</p>
+          <h2 class="font-serif text-4xl sm:text-6xl font-semibold leading-[1.02] tracking-tight">
+            A Fixed Camera.<br /><em class="font-normal text-seal">An Open-World Scroll.</em>
+          </h2>
+        </div>
+        <p class="lg:col-span-4 text-sm text-ink/75 leading-relaxed pb-1">
+          Renaissance painters invented <strong>Linear Perspective</strong> (like a locked tripod). Song Dynasty painters invented <strong>Shifting Perspective</strong> (like a drone gliding up a peak, pausing at a temple, and drifting over mist—all in one frame).
+        </p>
+      </div>
+
+      <!-- INTERACTIVE PERSPECTIVE LAB (Borderless, Floating directly on Paper) -->
+      <div class="grid lg:grid-cols-12 gap-10 items-center">
+        <div class="lg:col-span-8 space-y-4">
+          <div class="flex flex-wrap items-center justify-between gap-3">
+            <span class="font-mono text-[10px] uppercase tracking-[0.2em] text-ink/55">Interactive Lab 01 &mdash; Drag to Morph Space</span>
+            <div class="flex items-center gap-4 font-mono text-[10px] uppercase tracking-widest">
+              <button id="btnWestPersp" type="button" class="pb-1 border-b border-ultramarine text-ultramarine font-medium transition">Western Linear</button>
+              <button id="btnEastPersp" type="button" class="pb-1 border-b border-transparent text-ink/50 hover:text-ink transition">Chinese San Yuan</button>
+            </div>
+          </div>
+
+          <div class="canvas-box bg-[#E8E2D4] aspect-[16/10] shadow-sm">
+            <canvas id="perspectiveCanvas" class="w-full h-full block"></canvas>
+          </div>
+
+          <div class="slider-dock space-y-2">
+            <div class="flex items-center justify-between gap-2 font-mono text-[10px] uppercase tracking-wider">
+              <span class="text-seal font-semibold">&harr; Drag to Morph</span>
+              <span class="px-2 py-0.5 bg-ink/10 text-ink/75">Controls This Lab</span>
+            </div>
+            <div class="flex items-center gap-4">
+              <span class="font-mono text-[10px] uppercase tracking-wider text-ultramarine font-medium whitespace-nowrap">1-Point Window</span>
+              <input id="perspMorphSlider" type="range" min="0" max="100" value="0" class="w-full" aria-label="Morph between Western and Chinese perspective" />
+              <span class="font-mono text-[10px] uppercase tracking-wider text-seal font-medium whitespace-nowrap">3-Distance Scroll</span>
+            </div>
+          </div>
+        </div>
+
+        <div class="lg:col-span-4 space-y-6 lg:pl-4">
+          <div id="perspInfoBox" class="space-y-4"></div>
+          <p class="font-mono text-[10px] uppercase tracking-wider text-ink/45 leading-relaxed pt-4 border-t border-ink/12">
+            Move your cursor or finger across the canvas to steer the vanishing point or explore each elevation zone.
+          </p>
+        </div>
+      </div>
+
+      <!-- Guo Xi's San Yuan (Quiet Typographic Columns — Zero Boxes) -->
+      <div class="grid md:grid-cols-3 gap-10 pt-6 border-t border-ink/12">
+        <div class="space-y-2">
+          <div class="flex items-baseline gap-3">
+            <span class="font-sc text-2xl text-seal">高远</span>
+            <span class="font-mono text-[10px] uppercase tracking-[0.2em] text-ink/50">High Distance</span>
+          </div>
+          <h4 class="font-serif text-xl font-semibold">Looking Up from the Foot</h4>
+          <p class="text-xs sm:text-sm text-ink/75 leading-relaxed">
+            In 1072 CE, Song master <strong>Guo Xi</strong> wrote that gazing up at a towering cliff creates awe and monumentality—like standing beneath a skyscraper.
+          </p>
+        </div>
+
+        <div class="space-y-2">
+          <div class="flex items-baseline gap-3">
+            <span class="font-sc text-2xl text-seal">深远</span>
+            <span class="font-mono text-[10px] uppercase tracking-[0.2em] text-ink/50">Deep Distance</span>
+          </div>
+          <h4 class="font-serif text-xl font-semibold">Peeking Behind Layers</h4>
+          <p class="text-xs sm:text-sm text-ink/75 leading-relaxed">
+            Looking from the front of one mountain into hidden valleys behind it. Unpainted mist (<em>Liubai</em>) separates each ridge so space feels boundless.
+          </p>
+        </div>
+
+        <div class="space-y-2">
+          <div class="flex items-baseline gap-3">
+            <span class="font-sc text-2xl text-seal">平远</span>
+            <span class="font-mono text-[10px] uppercase tracking-[0.2em] text-ink/50">Level Distance</span>
+          </div>
+          <h4 class="font-serif text-xl font-semibold">Gazing Across to the Horizon</h4>
+          <p class="text-xs sm:text-sm text-ink/75 leading-relaxed">
+            Looking calmly from a nearby hill toward faint distant peaks. Guo Xi stacked <em>all three</em> viewpoints into one scroll so your eye hikes through time.
+          </p>
+        </div>
+      </div>
+
+      <!-- REAL MASTERPIECES PLATE 01: ASYMMETRIC 7/5 FLOATING PLATES + X-RAY SLIDER -->
+      <div class="space-y-6 pt-6">
+        <div class="space-y-1">
+          <span class="font-mono text-[10px] uppercase tracking-[0.24em] text-ultramarine">Plate 01 &mdash; Real Masterpieces</span>
+          <h3 class="font-serif text-3xl sm:text-4xl font-semibold">Seeing the Geometry Beneath Real Paint</h3>
+        </div>
+
+        <!-- Conspicuous Full-Width Shared X-Ray Control Dock -->
+        <div class="slider-dock space-y-2.5">
+          <div class="flex flex-wrap items-center justify-between gap-2 font-mono text-[10px] uppercase tracking-wider">
+            <div class="flex flex-wrap items-center gap-2.5">
+              <span class="px-2 py-0.5 bg-seal text-white font-semibold">&rlarr; Syncs Both Paintings Below</span>
+              <span class="text-ink/70">X-Ray Overlay</span>
+            </div>
+            <span id="xrayLabel1" class="text-seal font-semibold">35% Partial</span>
+          </div>
+          <div class="flex items-center gap-4">
+            <span class="font-mono text-[10px] uppercase text-ink/60 whitespace-nowrap">Pure Art</span>
+            <input type="range" min="0" max="100" value="35" data-xray-group="1" class="xray-slider w-full" aria-label="Reveal perspective overlays on Raphael and Guo Xi" />
+            <span class="font-mono text-[10px] uppercase text-seal font-medium whitespace-nowrap">Full X-Ray</span>
+          </div>
+          <p id="xrayInsight1" class="text-xs sm:text-sm text-ink/80 leading-relaxed"></p>
+        </div>
+
+        <!-- Asymmetric 7/5 Floating Plates -->
+        <div class="grid lg:grid-cols-12 gap-10 items-start">
+          <!-- Western: Raphael (Wide 7 cols) -->
+          <figure class="lg:col-span-7 group space-y-3.5">
+            <div class="relative aspect-[16/10] bg-[#DFD8C8] overflow-hidden cursor-zoom-in lightbox-trigger"
+                 data-title="The School of Athens (1509–1511) — Raphael"
+                 data-caption="Apostolic Palace, Vatican City. Every architectural arch and floor tile locks onto a single mathematical vanishing point right between Plato and Aristotle.">
+              <img
+                src="https://commons.wikimedia.org/wiki/Special:FilePath/%22The_School_of_Athens%22_by_Raffaello_Sanzio_da_Urbino.jpg?width=1000"
+                onerror="this.onerror=null;this.src='https://commons.wikimedia.org/wiki/Special:FilePath/The_School_of_Athens_by_Raphael.jpg?width=900';"
+                alt="Raphael, The School of Athens (1509–1511)"
+                loading="lazy"
+                class="w-full h-full object-cover object-center group-hover:scale-[1.02] transition duration-700" />
+              <svg viewBox="0 0 400 250" preserveAspectRatio="none" class="xray-overlay pointer-events-none absolute inset-0 w-full h-full transition-opacity duration-150" data-xray-group="1" style="opacity: 0.35">
+                <rect x="0" y="0" width="400" height="250" fill="#0E1729" opacity="0.28" />
+                <line x1="0" y1="135" x2="400" y2="135" stroke="#FDE6A8" stroke-width="1.4" stroke-dasharray="6 4" />
+                <g stroke="#FDE6A8" stroke-width="1.3" opacity="0.9">
+                  <line x1="200" y1="135" x2="0" y2="8" /><line x1="200" y1="135" x2="400" y2="8" />
+                  <line x1="200" y1="135" x2="0" y2="74" /><line x1="200" y1="135" x2="400" y2="74" />
+                  <line x1="200" y1="135" x2="0" y2="245" /><line x1="200" y1="135" x2="400" y2="245" />
+                  <line x1="200" y1="135" x2="95" y2="250" /><line x1="200" y1="135" x2="305" y2="250" />
+                </g>
+                <circle cx="200" cy="135" r="13" fill="none" stroke="#C83E2B" stroke-width="2.2" />
+                <circle cx="200" cy="135" r="4.5" fill="#C83E2B" stroke="#FFFFFF" stroke-width="1.2" />
+                <rect x="116" y="102" width="168" height="18" fill="#121316" opacity="0.88" />
+                <text x="200" y="114" text-anchor="middle" fill="#FDE6A8" font-size="9" font-family="JetBrains Mono, monospace">1 FIXED VANISHING POINT</text>
+              </svg>
+              <span class="absolute bottom-3 right-3 px-2.5 py-1 bg-[#121316]/75 text-paper font-mono text-[9px] uppercase tracking-widest opacity-0 group-hover:opacity-100 transition">Tap to Zoom</span>
+            </div>
+            <figcaption class="space-y-1.5">
+              <div class="flex flex-wrap items-baseline justify-between gap-2">
+                <h4 class="font-serif text-2xl font-semibold">Raphael &mdash; <em>The School of Athens</em></h4>
+                <span class="font-mono text-[10px] uppercase tracking-wider text-ultramarine">1509–1511 &middot; Vatican City</span>
+              </div>
+              <p class="text-xs sm:text-sm text-ink/75 leading-relaxed">
+                Every barrel vault and floor tile converges on one mathematical bullseye between Plato and Aristotle—anchoring you to a single standing point.
+              </p>
+            </figcaption>
+          </figure>
+
+          <!-- Chinese: Guo Xi (Vertical 5 cols, top-aligned with Raphael) -->
+          <figure class="lg:col-span-5 group space-y-3.5">
+            <div class="relative aspect-[4/5] bg-[#DFD8C8] overflow-hidden cursor-zoom-in lightbox-trigger"
+                 data-title="Early Spring (早春图, 1072) — Guo Xi"
+                 data-caption="National Palace Museum, Taipei. Ink and light color on silk. Guo Xi stacks High, Deep, and Level distances vertically so your eye climbs from the bottom boats up through mist to the central peak.">
+              <img
+                src="https://commons.wikimedia.org/wiki/Special:FilePath/Guo_Xi_Early_Spring.jpg?width=800"
+                onerror="this.onerror=null;this.src='https://placehold.co/640x800/30322E/F5F1E8?text=Guo+Xi+-+Early+Spring+(1072)';"
+                alt="Guo Xi, Early Spring (1072), Northern Song Dynasty"
+                loading="lazy"
+                class="w-full h-full object-cover group-hover:scale-[1.02] transition duration-700" />
+              <svg viewBox="0 0 320 400" preserveAspectRatio="none" class="xray-overlay pointer-events-none absolute inset-0 w-full h-full transition-opacity duration-150" data-xray-group="1" style="opacity: 0.35">
+                <line x1="24" y1="135" x2="296" y2="135" stroke="#B83827" stroke-width="1.2" stroke-dasharray="5 4" />
+                <line x1="24" y1="272" x2="296" y2="272" stroke="#B83827" stroke-width="1.2" stroke-dasharray="5 4" />
+                <path d="M148 372 C108 318, 224 282, 182 212 C136 150, 206 112, 168 48" fill="none" stroke="#B83827" stroke-width="2.8" stroke-linecap="round" stroke-dasharray="7 5" />
+                <polygon points="168,36 161,52 175,52" fill="#B83827" />
+                <rect x="176" y="34" width="128" height="18" fill="#B83827" opacity="0.92" />
+                <text x="240" y="46" text-anchor="middle" fill="#FFFFFF" font-size="8.5" font-family="JetBrains Mono, monospace">01 HIGH (LOOK UP)</text>
+                <rect x="16" y="188" width="132" height="18" fill="#121316" opacity="0.88" />
+                <text x="82" y="200" text-anchor="middle" fill="#F5F1E8" font-size="8.5" font-family="JetBrains Mono, monospace">02 DEEP (MIST GAP)</text>
+                <rect x="16" y="334" width="132" height="18" fill="#B83827" opacity="0.92" />
+                <text x="82" y="346" text-anchor="middle" fill="#FFFFFF" font-size="8.5" font-family="JetBrains Mono, monospace">03 LEVEL (START)</text>
+              </svg>
+              <span class="absolute bottom-3 right-3 px-2.5 py-1 bg-[#121316]/75 text-paper font-mono text-[9px] uppercase tracking-widest opacity-0 group-hover:opacity-100 transition">Tap to Zoom</span>
+            </div>
+            <figcaption class="space-y-1.5">
+              <div class="flex flex-wrap items-baseline justify-between gap-2">
+                <h4 class="font-serif text-2xl font-semibold">Guo Xi &mdash; <em>Early Spring</em> <span class="font-sc text-base font-normal text-ink/65">早春图</span></h4>
+                <span class="font-mono text-[10px] uppercase tracking-wider text-seal">1072 CE &middot; Taipei</span>
+              </div>
+              <p class="text-xs sm:text-sm text-ink/75 leading-relaxed">
+                Start at the bottom boats, climb past twisting pines, peek into the misty temple valley, and gaze up at the writhing summit—multiple viewpoints living inside one scroll.
+              </p>
+            </figcaption>
+          </figure>
+        </div>
+      </div>
+
+      <!-- Mutual Inspiration Ribbon: Perspective Ray dissolving into an Ink Brushstroke -->
+      <div class="pt-10 pb-4 flex flex-col items-center text-center space-y-4">
+        <svg viewBox="0 0 600 44" class="w-full max-w-xl h-11 overflow-visible" aria-hidden="true">
+          <line x1="0" y1="22" x2="275" y2="22" stroke="#22427C" stroke-width="1" />
+          <line x1="160" y1="8" x2="275" y2="22" stroke="#22427C" stroke-width="0.7" opacity="0.45" />
+          <line x1="160" y1="36" x2="275" y2="22" stroke="#22427C" stroke-width="0.7" opacity="0.45" />
+          <circle cx="275" cy="22" r="3.5" fill="#B83827" />
+          <path d="M275 22 C335 22, 370 10, 440 18 C500 25, 545 20, 600 22" fill="none" stroke="#171614" stroke-width="3" stroke-linecap="round" opacity="0.72" />
+          <path d="M295 22 C355 24, 395 14, 465 21" fill="none" stroke="#171614" stroke-width="8" stroke-linecap="round" opacity="0.1" />
+        </svg>
+        <p class="font-serif italic text-xl sm:text-2xl text-ink/75 max-w-xl leading-snug">
+          "Not rivals locked in separate boxes—two visual languages that cross-pollinated, quietly shaping modern cinema, minimalist design, and open-world games."
+        </p>
+      </div>
+    </div>
+  </section>
+
+  <!-- SMOOTH ATMOSPHERIC INK-WASH TRANSITION: PAPER -> GALLERY CHARCOAL -->
+  <div class="wash-to-dark h-28 sm:h-40 w-full" aria-hidden="true"></div>
+
+  <!-- =========================================================
+       CHAPTER 02: LIGHT VS. LINE (DARK GALLERY ATMOSPHERE)
+       ========================================================= -->
+  <section id="light" class="py-12 sm:py-20 bg-charcoal text-paper">
+    <div class="max-w-6xl mx-auto px-5 sm:px-10 space-y-16">
+
+      <!-- Asymmetric Dark Editorial Header -->
+      <div class="grid lg:grid-cols-12 gap-8 items-end">
+        <div class="lg:col-span-8 space-y-3">
+          <p class="font-mono text-[10px] uppercase tracking-[0.26em] text-[#FDE6A8]/85">02 &mdash; Light &amp; Breath</p>
+          <h2 class="font-serif text-4xl sm:text-6xl font-semibold leading-[1.02] text-white">
+            Sculpted by Spotlights.<br /><em class="font-normal text-[#FDE6A8]">Drawn in One Breath.</em>
+          </h2>
+        </div>
+        <p class="lg:col-span-4 text-sm text-paper/70 leading-relaxed pb-1">
+          Western painters treated light like a cinema gaffer—carving 3D volume out of darkness (<strong>Chiaroscuro</strong>). Chinese painters rarely painted cast shadows; instead, wet and dry <strong>calligraphic strokes</strong> give forms pulse and weight.
+        </p>
+      </div>
+
+      <!-- Dual Interactive Simulators (Unboxed, Floating in Darkness) -->
+      <div class="grid lg:grid-cols-2 gap-12 items-start">
+        <!-- Western Chiaroscuro Simulator -->
+        <div class="space-y-4">
+          <div class="flex items-baseline justify-between gap-2">
+            <div>
+              <span class="font-mono text-[10px] uppercase tracking-[0.2em] text-[#FDE6A8]/80">Western Chiaroscuro</span>
+              <h3 class="font-serif text-2xl sm:text-3xl font-semibold text-white">Drag the Baroque Spotlight</h3>
+            </div>
+            <span id="lightAngleLabel" class="font-mono text-[10px] text-[#FDE6A8]">-35° Left</span>
+          </div>
+
+          <div class="canvas-box bg-black aspect-[16/10]">
+            <canvas id="chiaroscuroCanvas" class="w-full h-full block"></canvas>
+          </div>
+
+          <div class="slider-dock-dark space-y-2">
+            <div class="flex items-center justify-between gap-2 font-mono text-[10px] uppercase tracking-wider">
+              <span class="text-[#FDE6A8] font-semibold">&harr; Spotlight Angle</span>
+              <span class="px-2 py-0.5 bg-white/10 text-paper/80">This Simulator Only</span>
+            </div>
+            <div class="flex items-center gap-3 font-mono text-[10px] uppercase text-paper/70">
+              <span>Left</span>
+              <input id="lightAngleSlider" type="range" min="-65" max="65" value="-35" class="dark-slider w-full" aria-label="Adjust Western spotlight angle" />
+              <span>Right</span>
+            </div>
+          </div>
+          <p class="text-xs sm:text-sm text-paper/70 leading-relaxed">
+            Watch the <strong>cast shadow</strong> swing opposite the light while bright highlights sculpt roundness—the exact physics behind photography and 3D computer graphics.
+          </p>
+        </div>
+
+        <!-- Chinese Brushwork Simulator (Top-aligned with Western Chiaroscuro) -->
+        <div class="space-y-4">
+          <div class="flex items-baseline justify-between gap-2">
+            <div>
+              <span class="font-mono text-[10px] uppercase tracking-[0.2em] text-seal">Chinese Bone Method (骨法用笔)</span>
+              <h3 class="font-serif text-2xl sm:text-3xl font-semibold text-white">Adjust Ink Wetness &amp; Rhythm</h3>
+            </div>
+            <span id="inkStyleLabel" class="font-mono text-[10px] text-[#FDE6A8]">Balanced Ink</span>
+          </div>
+
+          <div class="canvas-box bg-[#EFECE3] aspect-[16/10]">
+            <canvas id="brushworkCanvas" class="w-full h-full block"></canvas>
+          </div>
+
+          <div class="slider-dock-dark space-y-2">
+            <div class="flex items-center justify-between gap-2 font-mono text-[10px] uppercase tracking-wider">
+              <span class="text-[#FDE6A8] font-semibold">&harr; Ink Wetness</span>
+              <span class="px-2 py-0.5 bg-white/10 text-paper/80">This Simulator Only</span>
+            </div>
+            <div class="flex items-center gap-3 font-mono text-[10px] uppercase text-paper/70">
+              <span>Dry (枯)</span>
+              <input id="inkStyleSlider" type="range" min="0" max="100" value="45" class="dark-slider w-full" aria-label="Adjust Chinese ink wetness" />
+              <span>Wet (湿)</span>
+            </div>
+          </div>
+          <p class="text-xs sm:text-sm text-paper/70 leading-relaxed">
+            Rooted in <strong>calligraphy</strong>, Chinese painting prizes <em>Qiyun Shengdong</em> ("Spirit Resonance"). Scratchy dry strokes evoke ancient rock; wet washes evoke mist—zero spotlight needed.
+          </p>
+        </div>
+      </div>
+
+      <!-- REAL MASTERPIECES PLATE 02: CARAVAGGIO VS LIANG KAI -->
+      <div class="space-y-6 pt-10 border-t border-white/15">
+        <div class="space-y-1">
+          <span class="font-mono text-[10px] uppercase tracking-[0.24em] text-[#FDE6A8]/80">Plate 02 &mdash; Real Masterpieces</span>
+          <h3 class="font-serif text-3xl sm:text-4xl font-semibold text-white">Spotlight vs. Splashed Ink</h3>
+        </div>
+
+        <div class="slider-dock-dark space-y-2.5">
+          <div class="flex flex-wrap items-center justify-between gap-2 font-mono text-[10px] uppercase tracking-wider">
+            <div class="flex flex-wrap items-center gap-2.5">
+              <span class="px-2 py-0.5 bg-[#FDE6A8] text-ink font-semibold">&rlarr; Syncs Both Paintings Below</span>
+              <span class="text-paper/75">X-Ray Overlay</span>
+            </div>
+            <span id="xrayLabel2" class="text-[#FDE6A8] font-semibold">35% Partial</span>
+          </div>
+          <div class="flex items-center gap-4">
+            <span class="font-mono text-[10px] uppercase text-paper/60 whitespace-nowrap">Pure Art</span>
+            <input type="range" min="0" max="100" value="35" data-xray-group="2" class="xray-slider dark-slider w-full" aria-label="Reveal lighting and brushwork overlays on Caravaggio and Liang Kai" />
+            <span class="font-mono text-[10px] uppercase text-[#FDE6A8] font-medium whitespace-nowrap">Full X-Ray</span>
+          </div>
+          <p id="xrayInsight2" class="text-xs sm:text-sm text-paper/75 leading-relaxed"></p>
+        </div>
+
+        <div class="grid lg:grid-cols-12 gap-10 items-start">
+          <!-- Western: Caravaggio (7 cols) -->
+          <figure class="lg:col-span-7 group space-y-3.5">
+            <div class="relative aspect-[16/11] bg-black overflow-hidden cursor-zoom-in lightbox-trigger"
+                 data-title="The Calling of Saint Matthew (1599–1600) — Caravaggio"
+                 data-caption="San Luigi dei Francesi, Rome. Oil on canvas. One diagonal shaft of light slices a pitch-black room to sculpt faces, hands, and emotional drama.">
+              <img
+                src="https://commons.wikimedia.org/wiki/Special:FilePath/The_Calling_of_Saint_Matthew_by_Carvaggio.jpg?width=900"
+                onerror="this.onerror=null;this.src='https://placehold.co/800x600/181816/C8963E?text=Caravaggio+(1600)';"
+                alt="Caravaggio, The Calling of Saint Matthew (1599–1600)"
+                loading="lazy"
+                class="w-full h-full object-cover group-hover:scale-[1.02] transition duration-700" />
+              <svg viewBox="0 0 400 275" preserveAspectRatio="none" class="xray-overlay pointer-events-none absolute inset-0 w-full h-full transition-opacity duration-150" data-xray-group="2" style="opacity: 0.35">
+                <defs>
+                  <linearGradient id="caravaggioBeam" x1="1" y1="0" x2="0" y2="1">
+                    <stop offset="0%" stop-color="#FDE6A8" stop-opacity="0.5" />
+                    <stop offset="100%" stop-color="#FDE6A8" stop-opacity="0.05" />
+                  </linearGradient>
+                </defs>
+                <polygon points="395,10 400,88 140,242 45,180" fill="url(#caravaggioBeam)" />
+                <line x1="388" y1="20" x2="88" y2="195" stroke="#FDE6A8" stroke-width="1.8" stroke-dasharray="6 4" />
+                <polygon points="82,200 97,196 90,186" fill="#FDE6A8" />
+                <circle cx="155" cy="168" r="22" fill="none" stroke="#FDE6A8" stroke-width="1.8" />
+                <rect x="200" y="28" width="186" height="18" fill="#FDE6A8" opacity="0.92" />
+                <text x="293" y="40" text-anchor="middle" fill="#121316" font-size="8.5" font-family="JetBrains Mono, monospace" font-weight="700">SINGLE DIAGONAL LIGHT BEAM</text>
+              </svg>
+              <span class="absolute bottom-3 right-3 px-2.5 py-1 bg-black/75 text-paper font-mono text-[9px] uppercase tracking-widest opacity-0 group-hover:opacity-100 transition">Tap to Zoom</span>
+            </div>
+            <figcaption class="space-y-1.5">
+              <div class="flex flex-wrap items-baseline justify-between gap-2">
+                <h4 class="font-serif text-2xl font-semibold text-white">Caravaggio &mdash; <em>The Calling of Saint Matthew</em></h4>
+                <span class="font-mono text-[10px] uppercase tracking-wider text-[#FDE6A8]/80">1599–1600 &middot; Rome</span>
+              </div>
+              <p class="text-xs sm:text-sm text-paper/70 leading-relaxed">
+                Extreme <em>Chiaroscuro</em> (tenebrism): one theatrical beam cuts across darkness, carving 3D faces and velvet sleeves out of shadow like a modern noir film.
+              </p>
+            </figcaption>
+          </figure>
+
+          <!-- Chinese: Liang Kai (5 cols, top-aligned with Caravaggio) -->
+          <figure class="lg:col-span-5 group space-y-3.5">
+            <div class="relative aspect-[4/5] bg-[#E5DEC9] overflow-hidden cursor-zoom-in lightbox-trigger"
+                 data-title="Immortal in Splashed Ink (泼墨仙人图, c. 1200) — Liang Kai"
+                 data-caption="National Palace Museum, Taipei. Ink on paper. With roughly a dozen fearless wet strokes—and zero cast shadows—Liang Kai captures the carefree swagger of a Daoist immortal.">
+              <img
+                src="https://commons.wikimedia.org/wiki/Special:FilePath/Immortal_in_Splashed_Ink.jpg?width=800"
+                onerror="this.onerror=null;this.src='https://placehold.co/640x800/EFECE3/171614?text=Liang+Kai+(c.+1200)';"
+                alt="Liang Kai, Immortal in Splashed Ink (c. 1200)"
+                loading="lazy"
+                class="w-full h-full object-contain bg-[#E5DEC9] group-hover:scale-[1.02] transition duration-700" />
+              <svg viewBox="0 0 320 400" preserveAspectRatio="none" class="xray-overlay pointer-events-none absolute inset-0 w-full h-full transition-opacity duration-150" data-xray-group="2" style="opacity: 0.35">
+                <path d="M128 148 Q106 232 142 312" fill="none" stroke="#B83827" stroke-width="2.6" stroke-dasharray="6 4" />
+                <polygon points="145,322 135,308 148,306" fill="#B83827" />
+                <path d="M196 150 Q218 228 184 306" fill="none" stroke="#B83827" stroke-width="2.6" stroke-dasharray="6 4" />
+                <polygon points="181,316 178,302 191,305" fill="#B83827" />
+                <rect x="14" y="210" width="136" height="18" fill="#B83827" opacity="0.92" />
+                <text x="82" y="222" text-anchor="middle" fill="#FFFFFF" font-size="8.5" font-family="JetBrains Mono, monospace">1-TAKE SPLASHED INK</text>
+                <rect x="14" y="346" width="136" height="18" fill="#121316" opacity="0.88" />
+                <text x="82" y="358" text-anchor="middle" fill="#F5F1E8" font-size="8.5" font-family="JetBrains Mono, monospace">ZERO CAST SHADOWS</text>
+              </svg>
+              <span class="absolute bottom-3 right-3 px-2.5 py-1 bg-black/75 text-paper font-mono text-[9px] uppercase tracking-widest opacity-0 group-hover:opacity-100 transition">Tap to Zoom</span>
+            </div>
+            <figcaption class="space-y-1.5">
+              <div class="flex flex-wrap items-baseline justify-between gap-2">
+                <h4 class="font-serif text-2xl font-semibold text-white">Liang Kai &mdash; <em>Immortal in Splashed Ink</em></h4>
+                <span class="font-mono text-[10px] uppercase tracking-wider text-seal">c. 1200 CE &middot; Taipei</span>
+              </div>
+              <p class="text-xs sm:text-sm text-paper/70 leading-relaxed">
+                Zero directional lighting, zero anatomy textbook—just pure ink rhythm. In a dozen fearless wet strokes, Liang Kai captures a wobbling, blissful spirit.
+              </p>
+            </figcaption>
+          </figure>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- SMOOTH ATMOSPHERIC WASH TRANSITION: GALLERY CHARCOAL -> ARCHIVAL PAPER -->
+  <div class="wash-to-light h-28 sm:h-40 w-full" aria-hidden="true"></div>
+
+  <!-- =========================================================
+       CHAPTER 03: MATERIALS & MINDSET (DUAL DRAWING SANDBOX)
+       ========================================================= -->
+  <section id="materials" class="py-12 sm:py-20">
+    <div class="max-w-6xl mx-auto px-5 sm:px-10 space-y-14">
+
+      <div class="grid lg:grid-cols-12 gap-8 items-end">
+        <div class="lg:col-span-8 space-y-3">
+          <p class="font-mono text-[10px] uppercase tracking-[0.26em] text-ultramarine">03 &mdash; Medium &amp; Flow</p>
+          <h2 class="font-serif text-4xl sm:text-6xl font-semibold leading-[1.02]">
+            The Oil "Undo."<br /><em class="font-normal text-seal">The One-Take Ink Show.</em>
+          </h2>
+        </div>
+        <p class="lg:col-span-4 text-sm text-ink/75 leading-relaxed pb-1">
+          Your tools quietly rewire your brain. Draw on both surfaces below: absorbent <strong>Xuan paper</strong> (zero undo—hesitate and ink bleeds) alongside opaque <strong>oil paint</strong> (layer over mistakes and hit Undo freely).
+        </p>
+      </div>
+
+      <div class="grid lg:grid-cols-2 gap-12 items-start">
+        <!-- Xuan Paper Ink Sandbox -->
+        <div class="space-y-4">
+          <div class="flex items-baseline justify-between gap-2">
+            <div>
+              <span class="font-mono text-[10px] uppercase tracking-[0.2em] text-seal">No Undo Button</span>
+              <h3 class="font-serif text-2xl sm:text-3xl font-semibold">Xuan Paper &amp; Carbon Ink</h3>
+            </div>
+            <button id="clearInkBtn" type="button" class="font-mono text-[10px] uppercase tracking-widest text-ink/60 hover:text-seal underline underline-offset-4 transition">
+              Fresh Sheet
+            </button>
+          </div>
+
+          <!-- Matching-Height Ink Indicator Row (keeps both canvases perfectly level) -->
+          <div class="flex items-center gap-3 min-h-[24px]">
+            <span class="font-mono text-[10px] uppercase tracking-wider text-ink/50">Ink</span>
+            <span class="w-5 h-5 rounded-full bg-ink inline-block ring-2 ring-offset-2 ring-offset-paper ring-ink/40" aria-hidden="true"></span>
+            <span class="font-mono text-[10px] text-ink/55">Sumi Carbon &middot; Speed controls thickness &amp; bleed</span>
+          </div>
+
+          <div class="canvas-box bg-[#EFE9DA] aspect-[4/3] shadow-inner">
+            <canvas id="inkDrawCanvas" class="w-full h-full block cursor-crosshair"></canvas>
+            <div id="inkHint" class="pointer-events-none absolute inset-0 flex items-center justify-center font-mono text-[11px] uppercase tracking-widest text-ink/40">
+              Draw slow to bleed &middot; Draw fast for dry brush
+            </div>
+          </div>
+
+          <p class="text-xs sm:text-sm text-ink/75 border-l border-seal/50 pl-4 leading-relaxed">
+            <strong>Mindset:</strong> Decisive, meditative flow. Like a live jazz solo—you never erase a note; you harmonize with it.
+          </p>
+        </div>
+
+        <!-- Oil Paint Sandbox -->
+        <div class="space-y-4">
+          <div class="flex flex-wrap items-baseline justify-between gap-2">
+            <div>
+              <span class="font-mono text-[10px] uppercase tracking-[0.2em] text-ultramarine">Opaque &amp; Iterative</span>
+              <h3 class="font-serif text-2xl sm:text-3xl font-semibold">Oil Paint on Primed Canvas</h3>
+            </div>
+            <div class="flex items-center gap-4 font-mono text-[10px] uppercase tracking-widest">
+              <button id="undoOilBtn" type="button" class="text-ultramarine hover:text-ink font-medium underline underline-offset-4 transition">&larr; Undo</button>
+              <button id="clearOilBtn" type="button" class="text-ink/55 hover:text-ink underline underline-offset-4 transition">Clear</button>
+            </div>
+          </div>
+
+          <!-- Pigment Swatches -->
+          <div class="flex items-center gap-3 min-h-[24px]">
+            <span class="font-mono text-[10px] uppercase tracking-wider text-ink/50">Pigments</span>
+            <button type="button" data-oil-color="#22427C" class="oil-swatch w-5 h-5 rounded-full bg-[#22427C] ring-2 ring-offset-2 ring-offset-paper ring-ink transition" aria-label="Ultramarine Blue"></button>
+            <button type="button" data-oil-color="#C8963E" class="oil-swatch w-5 h-5 rounded-full bg-[#C8963E] transition" aria-label="Yellow Ochre"></button>
+            <button type="button" data-oil-color="#9E2A2B" class="oil-swatch w-5 h-5 rounded-full bg-[#9E2A2B] transition" aria-label="Venetian Red"></button>
+            <button type="button" data-oil-color="#F7F4EC" class="oil-swatch w-5 h-5 rounded-full bg-[#F7F4EC] border border-ink/20 transition" aria-label="Lead White"></button>
+            <button type="button" data-oil-color="#3B5249" class="oil-swatch w-5 h-5 rounded-full bg-[#3B5249] transition" aria-label="Viridian Green"></button>
+          </div>
+
+          <div class="canvas-box bg-[#27231F] aspect-[4/3] shadow-inner">
+            <canvas id="oilDrawCanvas" class="w-full h-full block cursor-crosshair"></canvas>
+            <div id="oilHint" class="pointer-events-none absolute inset-0 flex items-center justify-center font-mono text-[11px] uppercase tracking-widest text-paper/45">
+              Layer thick pigments &middot; Paint right over mistakes
+            </div>
+          </div>
+
+          <p class="text-xs sm:text-sm text-ink/75 border-l border-ultramarine/50 pl-4 leading-relaxed">
+            <strong>Mindset:</strong> Iterative engineering. Slow-drying oil let Renaissance masters glaze, scrape, and sculpt hyper-realism over months.
+          </p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- =========================================================
+       CHAPTER 04: CULTURE, PURPOSE & CANVAS ANATOMY
+       ========================================================= -->
+  <section id="culture" class="py-16 sm:py-24">
+    <div class="max-w-6xl mx-auto px-5 sm:px-10 space-y-16">
+
+      <div class="grid lg:grid-cols-12 gap-8 items-end">
+        <div class="lg:col-span-8 space-y-3">
+          <p class="font-mono text-[10px] uppercase tracking-[0.26em] text-seal">04 &mdash; Culture &amp; Anatomy</p>
+          <h2 class="font-serif text-4xl sm:text-6xl font-semibold leading-[1.02]">
+            Commissioned Altar.<br /><em class="font-normal text-ink/75">Scholar’s Living Diary.</em>
+          </h2>
+        </div>
+        <p class="lg:col-span-4 text-sm text-ink/75 leading-relaxed pb-1">
+          European masters fulfilled public commissions for popes and kings. Chinese <strong>literati scholars (文人)</strong> painted among friends—fusing poetry, calligraphy, and red collector seals onto one scroll.
+        </p>
+      </div>
+
+      <!-- Dual Interactive Canvas Anatomy (Borderless, Clean Readout) -->
+      <div class="space-y-8">
+        <div class="flex flex-wrap items-baseline justify-between gap-2">
+          <h3 class="font-serif text-2xl sm:text-3xl font-semibold">Tap the Markers to Compare Both Canvases</h3>
+          <div class="flex items-center gap-4 font-mono text-[10px] uppercase tracking-widest">
+            <span class="text-ultramarine">West: W1–W4</span>
+            <span class="text-ink/30">&middot;</span>
+            <span class="text-seal">China: C1–C4</span>
+          </div>
+        </div>
+
+        <div class="grid lg:grid-cols-2 gap-10">
+          <!-- Western Framed Oil Canvas -->
+          <div class="space-y-2.5">
+            <span class="font-mono text-[10px] uppercase tracking-[0.2em] text-ultramarine block">Western Framed Oil Painting</span>
+            <svg viewBox="0 0 420 270" class="w-full h-auto bg-[#231F1B] shadow-sm" role="img" aria-label="Interactive Western Framed Oil Painting Diagram">
+              <rect x="6" y="6" width="408" height="258" fill="none" stroke="#C8963E" stroke-width="12" />
+              <rect x="14" y="14" width="392" height="242" fill="none" stroke="#8F6523" stroke-width="2" />
+              <defs>
+                <linearGradient id="westCanvasBg" x1="0" y1="0" x2="1" y2="1">
+                  <stop offset="0%" stop-color="#1E3557" /><stop offset="55%" stop-color="#486382" /><stop offset="100%" stop-color="#2B2118" />
+                </linearGradient>
+                <radialGradient id="westSpotlight" cx="35%" cy="28%" r="55%">
+                  <stop offset="0%" stop-color="#FDE6A8" stop-opacity="0.45" /><stop offset="100%" stop-color="#181816" stop-opacity="0" />
+                </radialGradient>
+              </defs>
+              <rect x="15" y="15" width="390" height="240" fill="url(#westCanvasBg)" />
+              <rect x="15" y="15" width="390" height="240" fill="url(#westSpotlight)" />
+              <path d="M55 255 L55 88 Q210 18 365 88 L365 255" fill="none" stroke="#B59F82" stroke-width="3" opacity="0.45" />
+              <rect x="15" y="195" width="390" height="60" fill="#2A2018" opacity="0.85" />
+              <g stroke="#C8963E" stroke-width="0.9" opacity="0.45">
+                <line x1="210" y1="145" x2="15" y2="225" /><line x1="210" y1="145" x2="95" y2="255" />
+                <line x1="210" y1="145" x2="325" y2="255" /><line x1="210" y1="145" x2="405" y2="225" />
+              </g>
+              <ellipse cx="210" cy="236" rx="48" ry="10" fill="#0B0907" opacity="0.7" />
+              <path d="M168 234 L182 142 Q210 132 238 142 L252 234 Z" fill="#8E2F26" />
+              <path d="M210 136 L238 142 L252 234 L210 234 Z" fill="#4E1612" opacity="0.65" />
+              <circle cx="210" cy="108" r="24" fill="#E8C7A0" />
+              <path d="M210 84 A24 24 0 0 1 210 132 Z" fill="#8C6746" opacity="0.55" />
+              <text x="336" y="244" font-family="Cormorant Garamond, serif" font-style="italic" font-size="12" fill="#FDE6A8" opacity="0.85">Fecit 1510</text>
+
+              <g class="scroll-hotspot cursor-pointer" data-spot="w_frame">
+                <circle cx="48" cy="24" r="15" fill="#22427C" opacity="0.35" class="hotspot-ring" />
+                <circle cx="48" cy="24" r="11.5" fill="#22427C" stroke="#F5F1E8" stroke-width="1.8" />
+                <text x="48" y="27.5" text-anchor="middle" fill="#F5F1E8" font-size="8.5" font-family="JetBrains Mono, monospace">W1</text>
+              </g>
+              <g class="scroll-hotspot cursor-pointer" data-spot="w_human">
+                <circle cx="210" cy="162" r="15" fill="#22427C" opacity="0.35" class="hotspot-ring" />
+                <circle cx="210" cy="162" r="11.5" fill="#22427C" stroke="#F5F1E8" stroke-width="1.8" />
+                <text x="210" y="165.5" text-anchor="middle" fill="#F5F1E8" font-size="8.5" font-family="JetBrains Mono, monospace">W2</text>
+              </g>
+              <g class="scroll-hotspot cursor-pointer" data-spot="w_full">
+                <circle cx="342" cy="76" r="15" fill="#22427C" opacity="0.35" class="hotspot-ring" />
+                <circle cx="342" cy="76" r="11.5" fill="#22427C" stroke="#F5F1E8" stroke-width="1.8" />
+                <text x="342" y="79.5" text-anchor="middle" fill="#F5F1E8" font-size="8.5" font-family="JetBrains Mono, monospace">W3</text>
+              </g>
+              <g class="scroll-hotspot cursor-pointer" data-spot="w_sign">
+                <circle cx="364" cy="232" r="15" fill="#22427C" opacity="0.35" class="hotspot-ring" />
+                <circle cx="364" cy="232" r="11.5" fill="#22427C" stroke="#F5F1E8" stroke-width="1.8" />
+                <text x="364" y="235.5" text-anchor="middle" fill="#F5F1E8" font-size="8.5" font-family="JetBrains Mono, monospace">W4</text>
+              </g>
+            </svg>
+          </div>
+
+          <!-- Chinese Handscroll -->
+          <div class="space-y-2.5">
+            <span class="font-mono text-[10px] uppercase tracking-[0.2em] text-seal block">Chinese Silk Handscroll</span>
+            <svg viewBox="0 0 420 270" class="w-full h-auto bg-[#EFE9DA] shadow-sm" role="img" aria-label="Interactive Chinese Handscroll Diagram">
+              <rect x="0" y="0" width="24" height="270" fill="#D5C8B0" />
+              <rect x="396" y="0" width="24" height="270" fill="#D5C8B0" />
+              <line x1="24" y1="0" x2="24" y2="270" stroke="#B6A68C" stroke-width="1.5" />
+              <line x1="396" y1="0" x2="396" y2="270" stroke="#B6A68C" stroke-width="1.5" />
+              <path d="M135 235 Q185 80 235 140 Q278 65 328 175 L355 235 Z" fill="#2A2B28" opacity="0.82" />
+              <path d="M78 235 Q122 162 168 195 Q205 160 245 235 Z" fill="#181816" opacity="0.9" />
+              <ellipse cx="225" cy="195" rx="115" ry="20" fill="#EFE9DA" opacity="0.86" />
+              <path d="M98 228 Q122 212 146 228" fill="none" stroke="#181816" stroke-width="2.4" />
+              <circle cx="122" cy="210" r="3.5" fill="#181816" />
+              <line x1="122" y1="214" x2="122" y2="222" stroke="#181816" stroke-width="1.6" />
+              <g font-family="Noto Serif SC, serif" font-size="13" fill="#181816" opacity="0.85">
+                <text x="64" y="58">空</text><text x="64" y="78">山</text><text x="64" y="98">新</text><text x="64" y="118">雨</text><text x="64" y="138">后</text>
+                <text x="42" y="68">天</text><text x="42" y="88">气</text><text x="42" y="108">晚</text><text x="42" y="128">来</text><text x="42" y="148">秋</text>
+              </g>
+              <rect x="40" y="164" width="18" height="18" fill="#B83827" opacity="0.9" />
+              <text x="49" y="177" text-anchor="middle" font-family="Noto Serif SC, serif" font-size="10" fill="#F5F1E8">雅</text>
+              <rect x="358" y="48" width="22" height="22" fill="#B83827" opacity="0.85" />
+              <text x="369" y="63" text-anchor="middle" font-family="Noto Serif SC, serif" font-size="11" fill="#F5F1E8">鉴</text>
+              <rect x="360" y="78" width="18" height="18" fill="#B83827" opacity="0.8" />
+              <text x="369" y="91" text-anchor="middle" font-family="Noto Serif SC, serif" font-size="9.5" fill="#F5F1E8">赏</text>
+
+              <g class="scroll-hotspot cursor-pointer" data-spot="poem">
+                <circle cx="56" cy="102" r="15" fill="#B83827" opacity="0.25" class="hotspot-ring" />
+                <circle cx="56" cy="102" r="11.5" fill="#B83827" stroke="#F5F1E8" stroke-width="1.8" />
+                <text x="56" y="105.5" text-anchor="middle" fill="#F5F1E8" font-size="8.5" font-family="JetBrains Mono, monospace">C1</text>
+              </g>
+              <g class="scroll-hotspot cursor-pointer" data-spot="human">
+                <circle cx="122" cy="214" r="15" fill="#B83827" opacity="0.25" class="hotspot-ring" />
+                <circle cx="122" cy="214" r="11.5" fill="#B83827" stroke="#F5F1E8" stroke-width="1.8" />
+                <text x="122" y="217.5" text-anchor="middle" fill="#F5F1E8" font-size="8.5" font-family="JetBrains Mono, monospace">C2</text>
+              </g>
+              <g class="scroll-hotspot cursor-pointer" data-spot="liubai">
+                <circle cx="315" cy="96" r="15" fill="#B83827" opacity="0.25" class="hotspot-ring" />
+                <circle cx="315" cy="96" r="11.5" fill="#B83827" stroke="#F5F1E8" stroke-width="1.8" />
+                <text x="315" y="99.5" text-anchor="middle" fill="#F5F1E8" font-size="8.5" font-family="JetBrains Mono, monospace">C3</text>
+              </g>
+              <g class="scroll-hotspot cursor-pointer" data-spot="seals">
+                <circle cx="369" cy="68" r="15" fill="#B83827" opacity="0.25" class="hotspot-ring" />
+                <circle cx="369" cy="68" r="11.5" fill="#B83827" stroke="#F5F1E8" stroke-width="1.8" />
+                <text x="369" y="71.5" text-anchor="middle" fill="#F5F1E8" font-size="8.5" font-family="JetBrains Mono, monospace">C4</text>
+              </g>
+            </svg>
+          </div>
+        </div>
+
+        <!-- Quiet Gallery Wall-Plaque Readout -->
+        <div id="hotspotPanel" class="grid md:grid-cols-12 gap-6 items-start pt-6 border-t border-ink/15">
+          <div class="md:col-span-8 space-y-1.5">
+            <div class="font-mono text-[10px] uppercase tracking-[0.2em] text-seal">Chinese Scroll &middot; Marker C1</div>
+            <h4 class="font-serif text-2xl sm:text-3xl font-semibold">The "Three Perfections" (三绝) vs. Pure Optical Illusion</h4>
+            <p class="text-sm text-ink/80 leading-relaxed">
+              Writing a poem onto the sky of the <em>Mona Lisa</em> would be vandalism. In Chinese art, <strong>Poetry + Calligraphy + Painting</strong> belong together as one unified multimedia experience.
+            </p>
+          </div>
+          <div class="md:col-span-4 border-l border-ink/20 pl-5 text-xs sm:text-sm text-ink/75 leading-relaxed">
+            <span class="font-mono text-[10px] uppercase tracking-wider block text-ink/50 mb-1">Modern Echo</span>
+            Adding lyric captions and expressive typography directly onto a photo edit—words and visuals amplify each other.
+          </div>
+        </div>
+      </div>
+
+      <!-- REAL MASTERPIECES PLATE 03: VAN EYCK VS MA YUAN -->
+      <div class="space-y-6 pt-8 border-t border-ink/12">
+        <div class="space-y-1">
+          <span class="font-mono text-[10px] uppercase tracking-[0.24em] text-seal">Plate 03 &mdash; Real Masterpieces</span>
+          <h3 class="font-serif text-3xl sm:text-4xl font-semibold">Oil Precision vs. Poetic Void (<em>Liubai</em>)</h3>
+        </div>
+
+        <div class="slider-dock space-y-2.5">
+          <div class="flex flex-wrap items-center justify-between gap-2 font-mono text-[10px] uppercase tracking-wider">
+            <div class="flex flex-wrap items-center gap-2.5">
+              <span class="px-2 py-0.5 bg-seal text-white font-semibold">&rlarr; Syncs Both Paintings Below</span>
+              <span class="text-ink/70">X-Ray Overlay</span>
+            </div>
+            <span id="xrayLabel3" class="text-seal font-semibold">35% Partial</span>
+          </div>
+          <div class="flex items-center gap-4">
+            <span class="font-mono text-[10px] uppercase text-ink/60 whitespace-nowrap">Pure Art</span>
+            <input type="range" min="0" max="100" value="35" data-xray-group="3" class="xray-slider w-full" aria-label="Reveal composition and human scale overlays on Van Eyck and Ma Yuan" />
+            <span class="font-mono text-[10px] uppercase text-seal font-medium whitespace-nowrap">Full X-Ray</span>
+          </div>
+          <p id="xrayInsight3" class="text-xs sm:text-sm text-ink/80 leading-relaxed"></p>
+        </div>
+
+        <div class="grid lg:grid-cols-12 gap-10 items-start">
+          <!-- Western: Jan van Eyck (5 cols vertical) -->
+          <figure class="lg:col-span-5 group space-y-3.5">
+            <div class="relative aspect-[4/5] bg-[#221F1C] overflow-hidden cursor-zoom-in lightbox-trigger"
+                 data-title="The Arnolfini Portrait (1434) — Jan van Eyck"
+                 data-caption="National Gallery, London. Oil on oak panel. Early oil glazes let Van Eyck render brass reflections, fur trim, and a convex mirror reflecting the room behind the couple.">
+              <img
+                src="https://commons.wikimedia.org/wiki/Special:FilePath/Van_Eyck_-_Arnolfini_Portrait.jpg?width=800"
+                onerror="this.onerror=null;this.src='https://placehold.co/640x800/2A2622/F5F1E8?text=Jan+van+Eyck+(1434)';"
+                alt="Jan van Eyck, The Arnolfini Portrait (1434)"
+                loading="lazy"
+                class="w-full h-full object-cover group-hover:scale-[1.02] transition duration-700" />
+              <svg viewBox="0 0 320 400" preserveAspectRatio="none" class="xray-overlay pointer-events-none absolute inset-0 w-full h-full transition-opacity duration-150" data-xray-group="3" style="opacity: 0.35">
+                <line x1="52" y1="84" x2="52" y2="365" stroke="#FDE6A8" stroke-width="1.8" />
+                <line x1="46" y1="84" x2="58" y2="84" stroke="#FDE6A8" stroke-width="1.8" />
+                <line x1="46" y1="365" x2="58" y2="365" stroke="#FDE6A8" stroke-width="1.8" />
+                <circle cx="160" cy="235" r="18" fill="none" stroke="#FDE6A8" stroke-width="2" />
+                <rect x="64" y="196" width="96" height="32" fill="#22427C" opacity="0.9" />
+                <text x="112" y="210" text-anchor="middle" fill="#FFFFFF" font-size="8.5" font-family="JetBrains Mono, monospace">HUMANS FILL</text>
+                <text x="112" y="222" text-anchor="middle" fill="#FDE6A8" font-size="8.5" font-family="JetBrains Mono, monospace">~80% HEIGHT</text>
+              </svg>
+              <span class="absolute bottom-3 right-3 px-2.5 py-1 bg-black/75 text-paper font-mono text-[9px] uppercase tracking-widest opacity-0 group-hover:opacity-100 transition">Tap to Zoom</span>
+            </div>
+            <figcaption class="space-y-1.5">
+              <div class="flex flex-wrap items-baseline justify-between gap-2">
+                <h4 class="font-serif text-2xl font-semibold">Jan van Eyck &mdash; <em>The Arnolfini Portrait</em></h4>
+                <span class="font-mono text-[10px] uppercase tracking-wider text-ultramarine">1434 &middot; London</span>
+              </div>
+              <p class="text-xs sm:text-sm text-ink/75 leading-relaxed">
+                Slow-drying oil enabled microscopic realism: gleam on brass, fur trim, and a convex mirror reflecting the painter himself. Humans command the room.
+              </p>
+            </figcaption>
+          </figure>
+
+          <!-- Chinese: Ma Yuan (7 cols wide, top-aligned with Van Eyck) -->
+          <figure class="lg:col-span-7 group space-y-3.5">
+            <div class="relative aspect-[16/11] bg-[#DFD7C5] overflow-hidden cursor-zoom-in lightbox-trigger"
+                 data-title="Walking on a Mountain Path in Spring (山径春行图, c. 1190) — Ma Yuan"
+                 data-caption="National Palace Museum, Taipei. Over half the silk is luminous Liubai negative space, balanced by a strolling scholar and an imperial poem written in the sky.">
+              <img
+                src="https://commons.wikimedia.org/wiki/Special:FilePath/Ma_Yuan_Walking_on_Path_in_Spring.jpg?width=900"
+                onerror="this.onerror=null;this.src='https://placehold.co/800x600/DFD7C5/171614?text=Ma+Yuan+(c.+1190)';"
+                alt="Ma Yuan, Walking on a Mountain Path in Spring (c. 1190)"
+                loading="lazy"
+                class="w-full h-full object-cover group-hover:scale-[1.02] transition duration-700" />
+              <svg viewBox="0 0 400 275" preserveAspectRatio="none" class="xray-overlay pointer-events-none absolute inset-0 w-full h-full transition-opacity duration-150" data-xray-group="3" style="opacity: 0.35">
+                <line x1="35" y1="265" x2="365" y2="15" stroke="#B83827" stroke-width="2" stroke-dasharray="7 5" />
+                <rect x="255" y="26" width="122" height="84" fill="none" stroke="#B83827" stroke-width="1.8" stroke-dasharray="4 3" />
+                <circle cx="155" cy="195" r="22" fill="none" stroke="#171614" stroke-width="2" />
+                <rect x="216" y="122" width="168" height="20" fill="#B83827" opacity="0.92" />
+                <text x="300" y="135" text-anchor="middle" fill="#FFFFFF" font-size="8.5" font-family="JetBrains Mono, monospace">~60% LIUBAI ACTIVE VOID</text>
+              </svg>
+              <span class="absolute bottom-3 right-3 px-2.5 py-1 bg-black/75 text-paper font-mono text-[9px] uppercase tracking-widest opacity-0 group-hover:opacity-100 transition">Tap to Zoom</span>
+            </div>
+            <figcaption class="space-y-1.5">
+              <div class="flex flex-wrap items-baseline justify-between gap-2">
+                <h4 class="font-serif text-2xl font-semibold">Ma Yuan &mdash; <em>Walking on a Mountain Path in Spring</em></h4>
+                <span class="font-mono text-[10px] uppercase tracking-wider text-seal">c. 1190 CE &middot; Taipei</span>
+              </div>
+              <p class="text-xs sm:text-sm text-ink/75 leading-relaxed">
+                "One-Corner Ma" tucks the willow and scholar into the lower left—leaving the entire upper right as luminous <strong><em>Liubai</em> negative space</strong> crowned by poetry and red seals.
+              </p>
+            </figcaption>
+          </figure>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- =========================================================
+       CHAPTER 05: MODERN EVERYDAY LIFE (EXPANDED 2x3 BORDERLESS SPREAD)
+       ========================================================= -->
+  <section id="modern" class="py-16 sm:py-24 border-t border-ink/12">
+    <div class="max-w-6xl mx-auto px-5 sm:px-10 space-y-12">
+
+      <div class="flex flex-col lg:flex-row lg:items-end justify-between gap-6">
+        <div class="space-y-2 max-w-2xl">
+          <p class="font-mono text-[10px] uppercase tracking-[0.26em] text-seal">05 &mdash; Everyday Visual Culture</p>
+          <h2 class="font-serif text-4xl sm:text-6xl font-semibold leading-[1.02]">
+            Two Traditions,<br /><em class="font-normal text-ink/75">Seen Every Single Day</em>
+          </h2>
+        </div>
+
+        <!-- Understated Filter Tabs -->
+        <div class="flex flex-wrap gap-5 font-mono text-[11px] uppercase tracking-widest">
+          <button type="button" data-filter="all" class="filter-btn pb-1 border-b border-ink text-ink font-medium transition">All (6)</button>
+          <button type="button" data-filter="games" class="filter-btn pb-1 border-b border-transparent text-ink/50 hover:text-ink transition">Gaming</button>
+          <button type="button" data-filter="design" class="filter-btn pb-1 border-b border-transparent text-ink/50 hover:text-ink transition">UI &amp; Photo</button>
+          <button type="button" data-filter="film" class="filter-btn pb-1 border-b border-transparent text-ink/50 hover:text-ink transition">Film</button>
+          <button type="button" data-filter="life" class="filter-btn pb-1 border-b border-transparent text-ink/50 hover:text-ink transition">Mindset</button>
+        </div>
+      </div>
+
+      <!-- Concept Diagram <-> Real-World Photo X-Ray Control (Sticky beneath navbar across all 3 rows) -->
+      <div class="sticky top-16 z-30 bg-[#EFE9DC]/95 backdrop-blur-md py-4 -mx-5 px-5 sm:-mx-10 sm:px-10 border-y-2 border-seal/40 space-y-2.5 shadow-md">
+        <div class="flex flex-wrap items-center justify-between gap-3 font-mono text-[10px] uppercase tracking-widest">
+          <div class="flex flex-wrap items-center gap-2.5">
+            <span class="px-2 py-0.5 bg-seal text-white font-semibold">&rlarr; Syncs All 6 Comparisons Below</span>
+            <span class="text-ink font-medium">Concept Blueprint &harr; Real-World Photo</span>
+          </div>
+          <div class="flex items-center gap-4">
+            <button type="button" data-modern-preset="0" class="modern-preset-btn text-ink/55 hover:text-ink transition">Concept (0%)</button>
+            <button type="button" data-modern-preset="50" class="modern-preset-btn text-ink/55 hover:text-ink transition">X-Ray (50%)</button>
+            <button type="button" data-modern-preset="100" class="modern-preset-btn text-seal font-semibold underline underline-offset-4 transition">Photos (100%)</button>
+          </div>
+        </div>
+        <div class="flex items-center gap-4">
+          <span class="font-mono text-[10px] uppercase text-ink/65 font-medium whitespace-nowrap">Blueprint</span>
+          <input id="modernXraySlider" type="range" min="0" max="100" value="100" class="w-full" aria-label="Crossfade between conceptual illustrations and real-world photos" />
+          <span class="font-mono text-[10px] uppercase text-seal font-semibold whitespace-nowrap">Real Photos</span>
+        </div>
+        <p id="modernXrayInsight" class="text-xs text-ink/75 leading-relaxed hidden sm:block"></p>
+      </div>
+
+      <!-- EXPANDED 2x3 LARGE-FORMAT BORDERLESS SPREAD -->
+      <div class="grid md:grid-cols-2 gap-x-12 gap-y-16">
+        <!-- 01: Video Games -->
+        <article data-category="games" class="modern-card space-y-4">
+          <div class="relative aspect-[16/9] bg-charcoal overflow-hidden">
+            <div class="grid grid-cols-2 w-full h-full">
+              <div class="relative overflow-hidden bg-[#121722]">
+                <img src="https://commons.wikimedia.org/wiki/Special:FilePath/Rendering_techniques_example,_path_tracing,_realistic,_Blender_Cycles.jpg?width=640"
+                     onerror="this.onerror=null;this.src='https://placehold.co/400x300/121722/60A5FA?text=3D+Path+Tracing';"
+                     alt="Realistic 3D path-traced render in Blender Cycles"
+                     loading="lazy"
+                     class="w-full h-full object-cover" />
+                <span class="absolute top-3 left-3 px-2 py-0.5 bg-charcoal/80 text-paper font-mono text-[9px] uppercase tracking-wider">Ray-Traced 3D</span>
+              </div>
+              <div class="relative overflow-hidden bg-[#E8F0EB] border-l border-paper/40">
+                <img src="https://commons.wikimedia.org/wiki/Special:FilePath/Huangshan,_China_(YELLOW_MOUNTAIN-LANDSCAPE)_XI_(1071940502).jpg?width=640"
+                     onerror="this.onerror=null;this.src='https://placehold.co/400x300/6D8B7A/F5F1E8?text=Misty+Peaks';"
+                     alt="Misty peaks of Huangshan mountains"
+                     loading="lazy"
+                     class="w-full h-full object-cover" />
+                <span class="absolute top-3 right-3 px-2 py-0.5 bg-seal/90 text-white font-mono text-[9px] uppercase tracking-wider">Misty World</span>
+              </div>
+            </div>
+            <svg viewBox="0 0 320 180" preserveAspectRatio="none" class="modern-concept-svg absolute inset-0 w-full h-full block transition-opacity duration-150 pointer-events-none" style="opacity: 0">
+              <rect x="0" y="0" width="160" height="180" fill="#121722" />
+              <g stroke="#3B82F6" stroke-width="0.9" opacity="0.55">
+                <line x1="80" y1="88" x2="0" y2="0" /><line x1="80" y1="88" x2="160" y2="0" />
+                <line x1="80" y1="88" x2="0" y2="180" /><line x1="80" y1="88" x2="160" y2="180" />
+              </g>
+              <rect x="46" y="54" width="68" height="68" fill="#1E293B" stroke="#60A5FA" stroke-width="1.2" opacity="0.85" />
+              <polygon points="80,54 22,180 138,180" fill="#FDE6A8" opacity="0.18" />
+              <circle cx="80" cy="88" r="8" fill="none" stroke="#FDE6A8" stroke-width="1.4" />
+              <rect x="160" y="0" width="160" height="180" fill="#E8F0EB" />
+              <circle cx="282" cy="44" r="14" fill="#FDE6A8" opacity="0.9" />
+              <path d="M160 136 Q212 64 252 102 Q286 70 320 116 L320 180 L160 180 Z" fill="#6D8B7A" opacity="0.65" />
+              <ellipse cx="242" cy="134" rx="82" ry="18" fill="#F5F1E8" opacity="0.88" />
+              <path d="M160 180 L160 140 L206 146 L218 180 Z" fill="#2B3A33" />
+              <circle cx="192" cy="132" r="3.2" fill="#B83827" />
+              <line x1="160" y1="0" x2="160" y2="180" stroke="#F5F1E8" stroke-width="1.5" />
+            </svg>
+            <div class="modern-photo-credit absolute bottom-0 inset-x-0 bg-charcoal/75 text-paper/85 font-mono text-[9px] px-3 py-1.5 flex justify-between transition-opacity duration-150">
+              <span>Blender Cycles (CC BY-SA 4.0)</span>
+              <span>Huangshan &middot; Chi King (CC BY 2.0)</span>
+            </div>
+          </div>
+          <div class="space-y-2">
+            <div class="font-mono text-[10px] uppercase tracking-[0.2em] text-ultramarine">01 &middot; Gaming</div>
+            <h3 class="font-serif text-3xl font-semibold leading-tight">Ray-Tracing vs. Stylized Worlds</h3>
+            <p class="text-sm text-ink/75 leading-relaxed">
+              First-person games like <em>Cyberpunk 2077</em> inherit <strong>Renaissance perspective + Chiaroscuro</strong> (ray-traced shadows locked to one camera). Games like <em>Zelda: Breath of the Wild</em> and <em>Black Myth: Wukong</em> channel <strong>East Asian mist, open sky, and tiny human scale</strong>.
+            </p>
+          </div>
+        </article>
+
+        <!-- 02: UI & Architecture -->
+        <article data-category="design" class="modern-card space-y-4">
+          <div class="relative aspect-[16/9] bg-charcoal overflow-hidden">
+            <div class="grid grid-cols-2 w-full h-full">
+              <div class="relative overflow-hidden bg-[#1E293B]">
+                <img src="https://commons.wikimedia.org/wiki/Special:FilePath/New_York_City_-_Times_Square_(16727268647).jpg?width=640"
+                     onerror="this.onerror=null;this.src='https://placehold.co/400x300/1E293B/FACC15?text=Visual+Clutter';"
+                     alt="Crowded neon billboards of Times Square"
+                     loading="lazy"
+                     class="w-full h-full object-cover" />
+                <span class="absolute top-3 left-3 px-2 py-0.5 bg-charcoal/80 text-paper font-mono text-[9px] uppercase tracking-wider">Maximal Fill</span>
+              </div>
+              <div class="relative overflow-hidden bg-white border-l border-paper/40">
+                <img src="https://commons.wikimedia.org/wiki/Special:FilePath/Apple_Store,_Michigan_Avenue,_Streeterville,_Chicago,_IL.jpg?width=640"
+                     onerror="this.onerror=null;this.src='https://placehold.co/400x300/FFFFFF/171614?text=Apple+Minimalism';"
+                     alt="Minimalist Apple Store glass architecture"
+                     loading="lazy"
+                     class="w-full h-full object-cover" />
+                <span class="absolute top-3 right-3 px-2 py-0.5 bg-seal/90 text-white font-mono text-[9px] uppercase tracking-wider">Apple Liubai</span>
+              </div>
+            </div>
+            <svg viewBox="0 0 320 180" preserveAspectRatio="none" class="modern-concept-svg absolute inset-0 w-full h-full block transition-opacity duration-150 pointer-events-none" style="opacity: 0">
+              <rect x="0" y="0" width="160" height="180" fill="#DDE3EC" />
+              <rect x="8" y="34" width="144" height="22" fill="#EAB308" />
+              <text x="80" y="49" text-anchor="middle" fill="#171614" font-size="8" font-family="JetBrains Mono, monospace">BUY NOW! 50% OFF!</text>
+              <rect x="8" y="62" width="42" height="106" fill="#94A3B8" />
+              <rect x="54" y="62" width="54" height="48" fill="#3B82F6" />
+              <rect x="112" y="62" width="40" height="48" fill="#EF4444" />
+              <rect x="54" y="114" width="98" height="24" fill="#FFFFFF" stroke="#94A3B8" />
+              <rect x="54" y="142" width="46" height="26" fill="#10B981" />
+              <rect x="104" y="142" width="48" height="26" fill="#8B5CF6" />
+              <rect x="160" y="0" width="160" height="180" fill="#FFFFFF" />
+              <text x="240" y="54" text-anchor="middle" fill="#171614" font-size="12" font-weight="600">Pro. Beyond.</text>
+              <rect x="221" y="66" width="38" height="68" rx="6" fill="#171614" />
+              <rect x="225" y="71" width="30" height="58" rx="3" fill="#334155" />
+              <rect x="220" y="144" width="40" height="16" rx="8" fill="#2563EB" />
+              <text x="240" y="155" text-anchor="middle" fill="#FFFFFF" font-size="8">Buy</text>
+              <line x1="160" y1="0" x2="160" y2="180" stroke="#F5F1E8" stroke-width="1.5" />
+            </svg>
+            <div class="modern-photo-credit absolute bottom-0 inset-x-0 bg-charcoal/75 text-paper/85 font-mono text-[9px] px-3 py-1.5 flex justify-between transition-opacity duration-150">
+              <span>Sam Valadi (CC BY 2.0)</span>
+              <span>Apple Chicago (Wikimedia CC)</span>
+            </div>
+          </div>
+          <div class="space-y-2">
+            <div class="font-mono text-[10px] uppercase tracking-[0.2em] text-seal">02 &middot; UI &amp; Architecture</div>
+            <h3 class="font-serif text-3xl font-semibold leading-tight">Apple Minimalism = Digital <em>Liubai</em></h3>
+            <p class="text-sm text-ink/75 leading-relaxed">
+              <strong>What is Apple Minimalism?</strong> Old 2000s sites crammed banners into every pixel like Times Square billboards. Apple, Notion, and Muji leave ~70% open breathing room so one sleek object commands total calm—pure Song Dynasty <strong><em>Liubai</em></strong>.
+            </p>
+          </div>
+        </article>
+
+        <!-- 03: Film & Anime -->
+        <article data-category="film" class="modern-card space-y-4">
+          <div class="relative aspect-[16/9] bg-charcoal overflow-hidden">
+            <div class="grid grid-cols-2 w-full h-full">
+              <div class="relative overflow-hidden bg-[#0B0C10]">
+                <img src="https://commons.wikimedia.org/wiki/Special:FilePath/Film_Noir.jpg?width=640"
+                     onerror="this.onerror=null;this.src='https://placehold.co/400x300/0B0C10/E6B87A?text=Film+Noir';"
+                     alt="High-contrast film noir lighting"
+                     loading="lazy"
+                     class="w-full h-full object-cover" />
+                <span class="absolute top-3 left-3 px-2 py-0.5 bg-charcoal/80 text-paper font-mono text-[9px] uppercase tracking-wider">Noir Lighting</span>
+              </div>
+              <div class="relative overflow-hidden bg-[#7FB5E6] border-l border-paper/40">
+                <img src="https://commons.wikimedia.org/wiki/Special:FilePath/Cumulus_clouds_panorama.jpg?width=640"
+                     onerror="this.onerror=null;this.src='https://placehold.co/400x300/7FB5E6/FFFFFF?text=Cumulus+Sky';"
+                     alt="Billowing cumulus clouds over meadow"
+                     loading="lazy"
+                     class="w-full h-full object-cover" />
+                <span class="absolute top-3 right-3 px-2 py-0.5 bg-seal/90 text-white font-mono text-[9px] uppercase tracking-wider">Open Stillness</span>
+              </div>
+            </div>
+            <svg viewBox="0 0 320 180" preserveAspectRatio="none" class="modern-concept-svg absolute inset-0 w-full h-full block transition-opacity duration-150 pointer-events-none" style="opacity: 0">
+              <rect x="0" y="0" width="160" height="180" fill="#0B0C10" />
+              <polygon points="0,42 130,96 130,110 0,56" fill="#FDE6A8" opacity="0.25" />
+              <polygon points="0,74 130,128 130,142 0,88" fill="#FDE6A8" opacity="0.25" />
+              <circle cx="95" cy="98" r="28" fill="#1F242D" />
+              <path d="M95 70 A28 28 0 0 0 95 126 Z" fill="#E6B87A" opacity="0.88" />
+              <rect x="160" y="0" width="160" height="180" fill="#7FB5E6" />
+              <g fill="#FFFFFF" opacity="0.95">
+                <circle cx="215" cy="96" r="24" /><circle cx="240" cy="84" r="30" /><circle cx="268" cy="96" r="22" />
+              </g>
+              <path d="M160 152 Q240 138 320 152 L320 180 L160 180 Z" fill="#4E8C57" />
+              <rect x="228" y="144" width="24" height="7" fill="#B83827" />
+              <line x1="160" y1="0" x2="160" y2="180" stroke="#F5F1E8" stroke-width="1.5" />
+            </svg>
+            <div class="modern-photo-credit absolute bottom-0 inset-x-0 bg-charcoal/75 text-paper/85 font-mono text-[9px] px-3 py-1.5 flex justify-between transition-opacity duration-150">
+              <span>J. &Oslash;stby (CC BY-SA 2.0)</span>
+              <span>Fir0002 (CC BY-NC 3.0)</span>
+            </div>
+          </div>
+          <div class="space-y-2">
+            <div class="font-mono text-[10px] uppercase tracking-[0.2em] text-ultramarine">03 &middot; Film &amp; Anime</div>
+            <h3 class="font-serif text-3xl font-semibold leading-tight">Hollywood Noir vs. Studio Ghibli</h3>
+            <p class="text-sm text-ink/75 leading-relaxed">
+              Noir and superhero films rely on <strong>Caravaggio-style chiaroscuro</strong> (hard light slicing dark shadows) to build tension. Studio Ghibli and Chinese donghua pause the plot for quiet drifting clouds and rain—pure <strong><em>Shanshui</em> stillness</strong>.
+            </p>
+          </div>
+        </article>
+
+        <!-- 04: Social Culture -->
+        <article data-category="life" class="modern-card space-y-4">
+          <div class="relative aspect-[16/9] bg-charcoal overflow-hidden">
+            <div class="grid grid-cols-2 w-full h-full">
+              <div class="relative overflow-hidden bg-[#F2ECE0]">
+                <img src="https://commons.wikimedia.org/wiki/Special:FilePath/Dwelling_in_the_Fuchun_Mountains_(first_half).JPG?width=640"
+                     onerror="this.onerror=null;this.src='https://placehold.co/400x300/F2ECE0/171614?text=Fuchun+Scroll';"
+                     alt="Huang Gongwang handscroll with red collector seals"
+                     loading="lazy"
+                     class="w-full h-full object-cover" />
+                <span class="absolute top-3 left-3 px-2 py-0.5 bg-seal/90 text-white font-mono text-[9px] uppercase tracking-wider">Handscroll</span>
+              </div>
+              <div class="relative overflow-hidden bg-[#181816] border-l border-paper/40">
+                <img src="https://commons.wikimedia.org/wiki/Special:FilePath/Scrolling_on_phone.jpg?width=640"
+                     onerror="this.onerror=null;this.src='https://placehold.co/400x300/181816/94A3B8?text=Phone+Feed';"
+                     alt="Person scrolling a smartphone feed"
+                     loading="lazy"
+                     class="w-full h-full object-cover" />
+                <span class="absolute top-3 right-3 px-2 py-0.5 bg-charcoal/80 text-paper font-mono text-[9px] uppercase tracking-wider">Social Feed</span>
+              </div>
+            </div>
+            <svg viewBox="0 0 320 180" preserveAspectRatio="none" class="modern-concept-svg absolute inset-0 w-full h-full block transition-opacity duration-150 pointer-events-none" style="opacity: 0">
+              <rect x="0" y="0" width="160" height="180" fill="#F2ECE0" />
+              <rect x="10" y="42" width="140" height="104" fill="#FAF6EE" stroke="#171614" stroke-width="1.5" />
+              <path d="M56 144 Q86 80 112 112 Q130 92 148 144 Z" fill="#2A2B28" opacity="0.75" />
+              <rect x="22" y="56" width="16" height="16" fill="#B83827" />
+              <rect x="22" y="78" width="16" height="16" fill="#B83827" opacity="0.8" />
+              <rect x="124" y="54" width="16" height="16" fill="#B83827" />
+              <rect x="160" y="0" width="160" height="180" fill="#F1F5F9" />
+              <rect x="196" y="34" width="88" height="128" rx="10" fill="#171614" />
+              <rect x="202" y="42" width="76" height="72" fill="#3B82F6" opacity="0.85" />
+              <circle cx="212" cy="128" r="5.5" fill="#B83827" />
+              <rect x="224" y="125" width="32" height="6" fill="#94A3B8" />
+              <line x1="160" y1="0" x2="160" y2="180" stroke="#F5F1E8" stroke-width="1.5" />
+            </svg>
+            <div class="modern-photo-credit absolute bottom-0 inset-x-0 bg-charcoal/75 text-paper/85 font-mono text-[9px] px-3 py-1.5 flex justify-between transition-opacity duration-150">
+              <span>Huang Gongwang (Public Domain)</span>
+              <span>Japanexperterna (CC BY-SA 2.0)</span>
+            </div>
+          </div>
+          <div class="space-y-2">
+            <div class="font-mono text-[10px] uppercase tracking-[0.2em] text-seal">04 &middot; Social Culture</div>
+            <h3 class="font-serif text-3xl font-semibold leading-tight">Scrolls Were the Original Social Feed</h3>
+            <p class="text-sm text-ink/75 leading-relaxed">
+              You literally <strong>"scroll"</strong> through TikTok and Instagram. Just like Chinese handscrolls unfolded scene-by-scene with friends stamping red seals and poems, modern posts evolve as likes, comments, and stitches layer onto them.
+            </p>
+          </div>
+        </article>
+
+        <!-- 05: Photography -->
+        <article data-category="design" class="modern-card space-y-4">
+          <div class="relative aspect-[16/9] bg-charcoal overflow-hidden">
+            <div class="grid grid-cols-2 w-full h-full">
+              <div class="relative overflow-hidden bg-[#293241]">
+                <img src="https://commons.wikimedia.org/wiki/Special:FilePath/Shallow_Depth_of_Field_with_Bokeh.jpg?width=640"
+                     onerror="this.onerror=null;this.src='https://placehold.co/400x300/293241/FDE6A8?text=Portrait+Bokeh';"
+                     alt="Portrait photo with shallow depth of field bokeh"
+                     loading="lazy"
+                     class="w-full h-full object-cover" />
+                <span class="absolute top-3 left-3 px-2 py-0.5 bg-charcoal/80 text-paper font-mono text-[9px] uppercase tracking-wider">Portrait f/1.4</span>
+              </div>
+              <div class="relative overflow-hidden bg-[#EDEBE4] border-l border-paper/40">
+                <img src="https://commons.wikimedia.org/wiki/Special:FilePath/Li_River,_mountain_tops_in_the_fog_(6169746265).jpg?width=640"
+                     onerror="this.onerror=null;this.src='https://placehold.co/400x300/EDEBE4/4B5563?text=Li+River+Fog';"
+                     alt="Misty peaks along the Li River"
+                     loading="lazy"
+                     class="w-full h-full object-cover" />
+                <span class="absolute top-3 right-3 px-2 py-0.5 bg-seal/90 text-white font-mono text-[9px] uppercase tracking-wider">Misty Panorama</span>
+              </div>
+            </div>
+            <svg viewBox="0 0 320 180" preserveAspectRatio="none" class="modern-concept-svg absolute inset-0 w-full h-full block transition-opacity duration-150 pointer-events-none" style="opacity: 0">
+              <rect x="0" y="0" width="160" height="180" fill="#293241" />
+              <circle cx="30" cy="60" r="16" fill="#FDE6A8" opacity="0.22" />
+              <circle cx="132" cy="54" r="20" fill="#60A5FA" opacity="0.22" />
+              <circle cx="80" cy="88" r="28" fill="#E6C29F" />
+              <path d="M36 180 Q80 124 124 180 Z" fill="#3D5A80" />
+              <rect x="48" y="56" width="64" height="64" fill="none" stroke="#FACC15" stroke-width="1.6" stroke-dasharray="10 4" />
+              <rect x="160" y="0" width="160" height="180" fill="#EDEBE4" />
+              <path d="M160 132 Q204 66 244 98 Q284 58 320 116 L320 180 L160 180 Z" fill="#4B5563" opacity="0.55" />
+              <ellipse cx="240" cy="128" rx="78" ry="18" fill="#F5F1E8" opacity="0.92" />
+              <path d="M160 156 Q216 144 272 162 L320 156 L320 180 L160 180 Z" fill="#1F2937" opacity="0.88" />
+              <circle cx="222" cy="144" r="2.8" fill="#B83827" />
+              <line x1="160" y1="0" x2="160" y2="180" stroke="#F5F1E8" stroke-width="1.5" />
+            </svg>
+            <div class="modern-photo-credit absolute bottom-0 inset-x-0 bg-charcoal/75 text-paper/85 font-mono text-[9px] px-3 py-1.5 flex justify-between transition-opacity duration-150">
+              <span>Chokity (CC BY 3.0)</span>
+              <span>A. Zwegers (CC BY 2.0)</span>
+            </div>
+          </div>
+          <div class="space-y-2">
+            <div class="font-mono text-[10px] uppercase tracking-[0.2em] text-ultramarine">05 &middot; Photography</div>
+            <h3 class="font-serif text-3xl font-semibold leading-tight">Portrait Mode vs. Misty Panoramas</h3>
+            <p class="text-sm text-ink/75 leading-relaxed">
+              Your phone’s <strong>Portrait Mode</strong> blurs the background to put one illuminated face center stage (Western humanism + optics). A wide, foggy mountain shot with a tiny silhouette taps straight into Chinese landscape philosophy.
+            </p>
+          </div>
+        </article>
+
+        <!-- 06: Creative Flow -->
+        <article data-category="life" class="modern-card space-y-4">
+          <div class="relative aspect-[16/9] bg-charcoal overflow-hidden">
+            <div class="grid grid-cols-2 w-full h-full">
+              <div class="relative overflow-hidden bg-[#1E293B]">
+                <img src="https://commons.wikimedia.org/wiki/Special:FilePath/Oil_paints,_one_with_wax_(30791).jpg?width=640"
+                     onerror="this.onerror=null;this.src='https://placehold.co/400x300/1E293B/C8963E?text=Oil+Pigments';"
+                     alt="Thick layered oil paints"
+                     loading="lazy"
+                     class="w-full h-full object-cover" />
+                <span class="absolute top-3 left-3 px-2 py-0.5 bg-charcoal/80 text-paper font-mono text-[9px] uppercase tracking-wider">Oil Layers</span>
+              </div>
+              <div class="relative overflow-hidden bg-[#EFE9DA] border-l border-paper/40">
+                <img src="https://commons.wikimedia.org/wiki/Special:FilePath/Enso.jpg?width=640"
+                     onerror="this.onerror=null;this.src='https://placehold.co/400x300/EFE9DA/171614?text=Zen+Enso';"
+                     alt="One-stroke Zen Enso ink calligraphy"
+                     loading="lazy"
+                     class="w-full h-full object-contain bg-[#EFE9DA]" />
+                <span class="absolute top-3 right-3 px-2 py-0.5 bg-seal/90 text-white font-mono text-[9px] uppercase tracking-wider">1-Take Ink</span>
+              </div>
+            </div>
+            <svg viewBox="0 0 320 180" preserveAspectRatio="none" class="modern-concept-svg absolute inset-0 w-full h-full block transition-opacity duration-150 pointer-events-none" style="opacity: 0">
+              <rect x="0" y="0" width="160" height="180" fill="#1E293B" />
+              <rect x="16" y="48" width="128" height="24" fill="#334155" stroke="#60A5FA" />
+              <text x="26" y="64" fill="#E2E8F0" font-size="8.5" font-family="JetBrains Mono, monospace">Layer 47 - Retouch</text>
+              <rect x="16" y="78" width="128" height="24" fill="#334155" />
+              <text x="26" y="94" fill="#94A3B8" font-size="8.5" font-family="JetBrains Mono, monospace">Layer 46 - Shadows</text>
+              <rect x="16" y="108" width="128" height="24" fill="#334155" />
+              <text x="26" y="124" fill="#94A3B8" font-size="8.5" font-family="JetBrains Mono, monospace">Ctrl+Z (Undo x12)</text>
+              <rect x="160" y="0" width="160" height="180" fill="#EFE9DA" />
+              <path d="M214 64 A38 38 0 1 1 206 118" fill="none" stroke="#171614" stroke-width="12" stroke-linecap="round" opacity="0.9" />
+              <rect x="278" y="124" width="16" height="16" fill="#B83827" />
+              <line x1="160" y1="0" x2="160" y2="180" stroke="#F5F1E8" stroke-width="1.5" />
+            </svg>
+            <div class="modern-photo-credit absolute bottom-0 inset-x-0 bg-charcoal/75 text-paper/85 font-mono text-[9px] px-3 py-1.5 flex justify-between transition-opacity duration-150">
+              <span>Rhododendrites (CC BY-SA 4.0)</span>
+              <span>K. Shibata XX (CC BY-SA 3.0)</span>
+            </div>
+          </div>
+          <div class="space-y-2">
+            <div class="font-mono text-[10px] uppercase tracking-[0.2em] text-seal">06 &middot; Creative Flow</div>
+            <h3 class="font-serif text-3xl font-semibold leading-tight">Perfectionism (Oil) vs. Flow State (Ink)</h3>
+            <p class="text-sm text-ink/75 leading-relaxed">
+              Stuck over-editing an essay, beat, or sketch? That’s the "oil paint" trap—endless tweaking. Sometimes you need the <strong>Xuan paper mindset</strong>: commit to one fearless draft without hitting Backspace, and trust the raw energy.
+            </p>
+          </div>
+        </article>
+      </div>
+    </div>
+  </section>
+
+  <!-- =========================================================
+       CHAPTER 06: UPLOAD & ANALYZE YOUR OWN PHOTO OR DRAWING
+       ========================================================= -->
+  <section id="analyzer" class="py-16 sm:py-24 border-t border-ink/12 bg-mist/45">
+    <div class="max-w-6xl mx-auto px-5 sm:px-10 space-y-12">
+
+      <div class="grid lg:grid-cols-12 gap-8 items-end">
+        <div class="lg:col-span-8 space-y-3">
+          <p class="font-mono text-[10px] uppercase tracking-[0.26em] text-seal">06 &mdash; Personal Aesthetic Scanner</p>
+          <h2 class="font-serif text-4xl sm:text-6xl font-semibold leading-[1.02]">
+            Scan Your Own<br /><em class="font-normal text-ink/75">Photo or Drawing</em>
+          </h2>
+        </div>
+        <p class="lg:col-span-4 text-sm text-ink/75 leading-relaxed pb-1">
+          Upload any photo or sketch—or import your drawing from Chapter 3—to see where it sits on the <strong>East &times; West visual spectrum</strong>.
+        </p>
+      </div>
+
+      <!-- Clear Privacy & Local Pixel-Math Transparency Note -->
+      <div class="border-l-2 border-ultramarine bg-paper/75 px-5 py-4 flex flex-col sm:flex-row sm:items-center gap-3 sm:gap-5">
+        <div class="font-mono text-[10px] uppercase tracking-[0.2em] text-ultramarine font-semibold shrink-0">
+          No AI &middot; No Cloud Uploads
+        </div>
+        <p class="text-xs sm:text-sm text-ink/80 leading-relaxed">
+          <strong>Your image never leaves your device.</strong> This scanner runs 100% locally in your browser using pixel math (measuring open negative space, shadow contrast, color saturation, and line edges) as a playful lens to spark visual reflection—nothing is sent to a server or AI model.
+        </p>
+      </div>
+
+      <div class="grid lg:grid-cols-12 gap-12 items-start">
+        <!-- Left: Dropzone & Diagnostic Lenses -->
+        <div class="lg:col-span-6 space-y-5">
+          <label id="uploadDropzone" for="artFileInput" class="block border border-dashed border-ink/35 hover:border-seal bg-paper/80 p-10 text-center cursor-pointer transition">
+            <input id="artFileInput" type="file" accept="image/*" class="hidden" />
+            <div class="font-mono text-[10px] uppercase tracking-[0.22em] text-seal mb-2">Upload Image</div>
+            <p class="font-serif text-2xl sm:text-3xl font-semibold text-ink">Drop a photo or sketch here, or click to browse</p>
+            <p class="font-mono text-[10px] uppercase tracking-wider text-ink/50 mt-2">JPG / PNG / WEBP &middot; 100% Private In-Browser</p>
+          </label>
+          <p id="uploadErrorMsg" class="hidden text-xs text-seal font-medium" role="alert"></p>
+
+          <div class="flex flex-wrap items-center gap-4 font-mono text-[10px] uppercase tracking-widest">
+            <span class="text-ink/50">Or test Chapter 3:</span>
+            <button id="importInkBtn" type="button" class="text-seal hover:text-ink underline underline-offset-4 transition">Import Ink Drawing</button>
+            <button id="importOilBtn" type="button" class="text-ultramarine hover:text-ink underline underline-offset-4 transition">Import Oil Drawing</button>
+          </div>
+
+          <div id="analyzerPreviewWrap" class="hidden space-y-3 pt-2">
+            <div class="flex flex-wrap items-center justify-between gap-2">
+              <span class="font-mono text-[10px] uppercase tracking-widest text-ink/55">Diagnostic Lens</span>
+              <div class="flex items-center gap-4 font-mono text-[10px] uppercase tracking-wider">
+                <button type="button" data-lens="original" class="lens-btn pb-0.5 border-b border-ink text-ink font-medium transition">Original</button>
+                <button type="button" data-lens="edges" class="lens-btn pb-0.5 border-b border-transparent text-ink/50 hover:text-ink transition">Line / Ink</button>
+                <button type="button" data-lens="chiaroscuro" class="lens-btn pb-0.5 border-b border-transparent text-ink/50 hover:text-ink transition">Light / Shadow</button>
+              </div>
+            </div>
+            <div class="bg-[#E5DFD2] aspect-[4/3] flex items-center justify-center overflow-hidden">
+              <canvas id="analyzerDisplayCanvas" class="max-w-full max-h-full block"></canvas>
+            </div>
+          </div>
+        </div>
+
+        <!-- Right: Results Readout -->
+        <div class="lg:col-span-6 lg:border-l lg:border-ink/15 lg:pl-10">
+          <div id="analyzerEmptyState" class="py-10 space-y-3">
+            <p class="font-mono text-[10px] uppercase tracking-[0.22em] text-ink/45">Awaiting Image</p>
+            <h3 class="font-serif text-3xl font-semibold">Ready to Map Your Aesthetic</h3>
+            <p class="text-sm text-ink/70 leading-relaxed max-w-md">
+              Try a sunset photo, a portrait, a pencil drawing, or a game screenshot to see how strongly it channels <strong>Renaissance optical realism</strong> vs. <strong>Song Dynasty poetic minimalism</strong>.
+            </p>
+          </div>
+
+          <div id="analyzerResults" class="hidden space-y-6">
+            <div class="flex items-start justify-between gap-4 border-b border-ink/15 pb-4">
+              <div>
+                <span id="analyzerBadge" class="font-mono text-[10px] uppercase tracking-[0.2em] block mb-1"></span>
+                <h3 id="analyzerVerdict" class="font-serif text-3xl sm:text-4xl font-semibold leading-tight"></h3>
+              </div>
+              <div id="analyzerSplitNumbers" class="font-mono text-xs text-ink/70 shrink-0 pt-1"></div>
+            </div>
+
+            <!-- Master East-West Spectrum Bar -->
+            <div class="space-y-1.5">
+              <div class="flex justify-between font-mono text-[10px] uppercase tracking-wider">
+                <span class="text-ultramarine">West (<span id="westPctLabel">50%</span>)</span>
+                <span class="text-seal">East (<span id="eastPctLabel">50%</span>)</span>
+              </div>
+              <div class="w-full h-2 bg-ultramarine/20 overflow-hidden flex">
+                <div id="westBarFill" class="h-full bg-ultramarine transition-all duration-700" style="width: 50%"></div>
+                <div id="eastBarFill" class="h-full bg-seal transition-all duration-700" style="width: 50%"></div>
+              </div>
+            </div>
+
+            <div id="metricBreakdown" class="space-y-4"></div>
+
+            <div id="analyzerAdvice" class="border-l border-ink/35 pl-4 text-xs sm:text-sm text-ink/80 leading-relaxed"></div>
+
+            <p class="font-mono text-[10px] text-ink/45 leading-relaxed">
+              Measures pixel-level heuristics (luminance contrast, saturation, calm open space, and edge clarity) to spark visual reflection.
+            </p>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- =========================================================
+       CHAPTER 07: VISUAL INSTINCT QUIZ
+       ========================================================= -->
+  <section id="quiz" class="py-16 sm:py-24 border-t border-ink/12">
+    <div class="max-w-2xl mx-auto px-5 sm:px-10 space-y-8">
+      <div class="text-center space-y-2">
+        <p class="font-mono text-[10px] uppercase tracking-[0.26em] text-seal">07 &mdash; 4-Question Reflection</p>
+        <h2 class="font-serif text-4xl sm:text-5xl font-semibold leading-tight">Which Visual Instinct Drives You?</h2>
+        <p class="text-sm text-ink/70">Discover whether your eye leans <em>Renaissance Architect</em>, <em>Song Dynasty Wanderer</em>, or <em>Modern Fusionist</em>.</p>
+      </div>
+
+      <div id="quizContainer" class="space-y-6 pt-2"></div>
+
+      <div id="quizResult" class="hidden text-center space-y-5 py-4">
+        <div id="resultBadge" class="font-mono text-[10px] uppercase tracking-[0.24em] text-seal"></div>
+        <h3 id="resultTitle" class="font-serif text-4xl sm:text-5xl font-semibold leading-tight"></h3>
+        <p id="resultDesc" class="text-sm sm:text-base text-ink/80 leading-relaxed"></p>
+        <div id="resultTip" class="border-l-2 border-seal pl-4 text-xs sm:text-sm text-ink/80 text-left max-w-lg mx-auto"></div>
+        <button id="retakeQuizBtn" type="button" class="mt-2 font-mono text-[11px] uppercase tracking-[0.2em] text-ink hover:text-seal underline underline-offset-4 transition">
+          Retake Reflection
+        </button>
+      </div>
+    </div>
+  </section>
+
+  <!-- =========================================================
+       SOURCES, PRIMARY TREATISES & OPEN ARCHIVES
+       ========================================================= -->
+  <section id="sources" class="py-16 sm:py-24 border-t border-ink/12">
+    <div class="max-w-6xl mx-auto px-5 sm:px-10 space-y-12">
+      <div class="flex flex-col sm:flex-row sm:items-end justify-between gap-4">
+        <div class="space-y-2">
+          <p class="font-mono text-[10px] uppercase tracking-[0.26em] text-ultramarine">Bibliography &amp; Open Archives</p>
+          <h2 class="font-serif text-3xl sm:text-5xl font-semibold">References &amp; Further Exploration</h2>
+        </div>
+        <a href="#prologue" class="font-mono text-[10px] uppercase tracking-[0.2em] text-ink/60 hover:text-seal underline underline-offset-4 transition">
+          &uarr; Return to Prologue
+        </a>
+      </div>
+
+      <div class="grid md:grid-cols-3 gap-10">
+        <div class="space-y-4">
+          <h3 class="font-mono text-[10px] uppercase tracking-[0.2em] text-ink/55 border-b border-ink/15 pb-2">01 &middot; Primary Treatises [1–4]</h3>
+          <ul class="space-y-4 text-sm text-ink/85">
+            <li id="ref-alberti" class="ref-item">
+              <strong class="block font-medium text-ink"><span class="font-mono text-[11px] text-seal mr-1">[1]</span> Leon Battista Alberti, <em>De Pictura</em> (1435)</strong>
+              <span class="text-xs text-ink/65">The foundational Italian Renaissance treatise defining the painting as an optical "open window" (<em>finestra aperta</em>) governed by mathematical linear perspective.</span>
+            </li>
+            <li id="ref-xiehe" class="ref-item">
+              <strong class="block font-medium text-ink"><span class="font-mono text-[11px] text-seal mr-1">[2]</span> Xie He (谢赫), <em>Gu Huapin Lu</em> (c. 550 CE)</strong>
+              <span class="text-xs text-ink/65"><em>Classified Record of Painters of Former Times</em> — Establishes the Six Principles of Chinese Painting, ranking <em>Qiyun Shengdong</em> ("Spirit Resonance / Vitality") above physical likeness.</span>
+            </li>
+            <li id="ref-guoxi" class="ref-item">
+              <strong class="block font-medium text-ink"><span class="font-mono text-[11px] text-seal mr-1">[3]</span> Guo Xi (郭熙), <em>Linquan Gaozhi</em> (c. 1072)</strong>
+              <span class="text-xs text-ink/65"><em>The Lofty Message of Forests and Streams</em> — Articulates the "Three Distances" (<em>San Yuan</em>) and explains how a landscape scroll should be "walked through and dwelled in."</span>
+            </li>
+            <li id="ref-sushi" class="ref-item">
+              <strong class="block font-medium text-ink"><span class="font-mono text-[11px] text-seal mr-1">[4]</span> Su Shi (苏轼), <em>Colophons on Painting</em> (c. 1080s)</strong>
+              <span class="text-xs text-ink/65">Northern Song poet-statesman who famously wrote that judging painting by outward likeness (<em>xingsi</em>) is "the understanding of a child"—cementing literati painting as an expression of the artist's mind.</span>
+            </li>
+          </ul>
+        </div>
+
+        <div class="space-y-4">
+          <h3 class="font-mono text-[10px] uppercase tracking-[0.2em] text-ink/55 border-b border-ink/15 pb-2">02 &middot; Authoritative Scholarship [5–8]</h3>
+          <ul class="space-y-4 text-sm text-ink/85">
+            <li id="ref-sullivan" class="ref-item">
+              <strong class="block font-medium text-ink"><span class="font-mono text-[11px] text-seal mr-1">[5]</span> Michael Sullivan, <em>The Meeting of Eastern and Western Art</em> (1989)</strong>
+              <span class="text-xs text-ink/65">University of California Press. Landmark comparative history of how Chinese and European painting diverged in philosophy, materials, and technique—and later inspired one another.</span>
+            </li>
+            <li id="ref-fong" class="ref-item">
+              <strong class="block font-medium text-ink"><span class="font-mono text-[11px] text-seal mr-1">[6]</span> Wen C. Fong, <em>Beyond Representation</em> (1992)</strong>
+              <span class="text-xs text-ink/65">Metropolitan Museum of Art / Yale University Press. Authoritative analysis of how Song–Yuan brushwork, ink, and calligraphy transformed landscape into "mind-landscape."</span>
+            </li>
+            <li id="ref-bush" class="ref-item">
+              <strong class="block font-medium text-ink"><span class="font-mono text-[11px] text-seal mr-1">[7]</span> Susan Bush &amp; Hsio-yen Shih (eds.), <em>Early Chinese Texts on Painting</em></strong>
+              <span class="text-xs text-ink/65">Harvard-Yenching Institute / Hong Kong University Press (1985; rev. 2012). Standard scholarly English translations of Xie He, Guo Xi, and Su Shi.</span>
+            </li>
+            <li id="ref-gombrich" class="ref-item">
+              <strong class="block font-medium text-ink"><span class="font-mono text-[11px] text-seal mr-1">[8]</span> E. H. Gombrich, <em>Art and Illusion</em> (1960) &amp; <em>The Story of Art</em></strong>
+              <span class="text-xs text-ink/65">Phaidon Press. Classic study of Western optical naturalism, perspective, light, and how European painters solved the puzzle of replicating human sight.</span>
+            </li>
+          </ul>
+        </div>
+
+        <div class="space-y-4">
+          <h3 class="font-mono text-[10px] uppercase tracking-[0.2em] text-ink/55 border-b border-ink/15 pb-2">03 &middot; Free Digital Archives</h3>
+          <ul class="space-y-3.5 text-sm">
+            <li>
+              <a href="https://www.npm.gov.tw/?l=2" target="_blank" rel="noopener noreferrer" class="font-medium text-ultramarine hover:text-seal underline underline-offset-4 transition">National Palace Museum, Taipei &rarr;</a>
+              <p class="text-xs text-ink/65 mt-0.5">Home to Guo Xi’s <em>Early Spring</em>, Liang Kai’s <em>Immortal in Splashed Ink</em>, and Ma Yuan’s scrolls.</p>
+            </li>
+            <li>
+              <a href="https://www.metmuseum.org/toah/" target="_blank" rel="noopener noreferrer" class="font-medium text-ultramarine hover:text-seal underline underline-offset-4 transition">The Met: Heilbrunn Timeline &rarr;</a>
+              <p class="text-xs text-ink/65 mt-0.5">Curator essays on Chinese landscape painting, literati theory, Renaissance perspective, and Baroque light.</p>
+            </li>
+            <li>
+              <a href="https://www.nationalgallery.org.uk/paintings/explore-the-paintings" target="_blank" rel="noopener noreferrer" class="font-medium text-ultramarine hover:text-seal underline underline-offset-4 transition">The National Gallery, London &rarr;</a>
+              <p class="text-xs text-ink/65 mt-0.5">High-resolution zoom on Jan van Eyck’s <em>Arnolfini Portrait</em> and European oil masters.</p>
+            </li>
+            <li>
+              <a href="https://artsandculture.google.com/" target="_blank" rel="noopener noreferrer" class="font-medium text-ultramarine hover:text-seal underline underline-offset-4 transition">Google Arts &amp; Culture &rarr;</a>
+              <p class="text-xs text-ink/65 mt-0.5">Gigapixel views down to individual oil glazes and silk fibers.</p>
+            </li>
+          </ul>
+        </div>
+      </div>
+
+      <!-- Quiet Image Credits & Copyright Attributions -->
+      <div class="pt-6 border-t border-ink/12 font-mono text-[10px] text-ink/55 leading-relaxed space-y-2">
+        <p>
+          <strong class="text-ink/80 uppercase">Historical Masterpieces (Public Domain via Wikimedia Commons):</strong>
+          Raphael, <em>The School of Athens</em> (1509–1511, Apostolic Palace, Vatican City);
+          Guo Xi, <em>Early Spring</em> (1072, National Palace Museum, Taipei);
+          Caravaggio, <em>The Calling of Saint Matthew</em> (1599–1600, San Luigi dei Francesi, Rome);
+          Liang Kai, <em>Immortal in Splashed Ink</em> (c. 1200, National Palace Museum, Taipei);
+          Jan van Eyck, <em>The Arnolfini Portrait</em> (1434, National Gallery, London);
+          Ma Yuan, <em>Walking on a Mountain Path in Spring</em> (c. 1190, National Palace Museum, Taipei);
+          Huang Gongwang, <em>Dwelling in the Fuchun Mountains</em> (1350, Zhejiang Provincial Museum).
+        </p>
+        <p>
+          <strong class="text-ink/80 uppercase">Modern Everyday Life Photos (Creative Commons via Wikimedia Commons):</strong>
+          Blender Cycles path-tracing render (CC BY-SA 4.0);
+          Huangshan mountains by Chi King (CC BY 2.0);
+          Times Square by Sam Valadi (CC BY 2.0);
+          Apple Store Michigan Avenue, Chicago (Wikimedia Commons CC BY-SA 4.0);
+          <em>Film Noir</em> by Johannes &Oslash;stby (CC BY-SA 2.0);
+          <em>Cumulus clouds panorama</em> by Fir0002/Flagstaffotos (CC BY-NC 3.0 / GFDL);
+          <em>Scrolling on phone</em> by Japanexperterna.se (CC BY-SA 2.0);
+          <em>Shallow Depth of Field with Bokeh</em> by Chokity (CC BY 3.0);
+          <em>Li River, mountain tops in the fog</em> by Arian Zwegers (CC BY 2.0);
+          <em>Oil paints, one with wax</em> by Rhododendrites (CC BY-SA 4.0);
+          <em>Ens&#333;</em> calligraphy by Kanjuro Shibata XX (CC BY-SA 3.0).
+        </p>
+      </div>
+    </div>
+  </section>
+
+  <!-- =========================================================
+       LIGHTBOX MODAL FOR ZOOMING REAL MASTERPIECES
+       ========================================================= -->
+  <div id="artLightbox" class="fixed inset-0 z-50 hidden bg-charcoal/95 backdrop-blur-sm p-4 sm:p-8 flex items-center justify-center" role="dialog" aria-modal="true" aria-labelledby="lightboxTitle">
+    <div class="relative max-w-4xl w-full bg-paper overflow-hidden shadow-2xl flex flex-col max-h-[90vh]">
+      <div class="flex items-center justify-between px-6 py-4 border-b border-ink/15">
+        <h3 id="lightboxTitle" class="font-serif text-xl sm:text-2xl font-semibold text-ink pr-4"></h3>
+        <button id="closeLightboxBtn" type="button" aria-label="Close zoom modal" class="font-mono text-xs uppercase tracking-widest text-ink/65 hover:text-seal transition">
+          Close &times;
+        </button>
+      </div>
+      <div class="flex-1 overflow-auto bg-[#111214] flex items-center justify-center p-4">
+        <img id="lightboxImg" src="" alt="" class="max-h-[65vh] w-auto object-contain" />
+      </div>
+      <div class="px-6 py-4 bg-paper border-t border-ink/12">
+        <p id="lightboxCaption" class="text-xs sm:text-sm text-ink/80 leading-relaxed"></p>
+      </div>
+    </div>
+  </div>
+
+  <!-- =========================================================
+       FOOTER
+       ========================================================= -->
+  <footer class="py-12 bg-charcoal text-paper/70">
+    <div class="max-w-6xl mx-auto px-5 sm:px-10 flex flex-col sm:flex-row items-center justify-between gap-4">
+      <div class="see-mark-trigger flex items-center gap-3">
+        <svg viewBox="0 0 64 64" class="see-mark w-7 h-7 text-paper shrink-0" aria-hidden="true">
+          <path class="rev-s" fill="currentColor" d="M10.5 13.0 C15.8 12.2, 22.8 11.0, 27.6 10.2 C29.6 9.9, 30.6 11.6, 30.1 13.6 L28.6 28.4 C28.4 30.2, 27.2 31.0, 25.4 31.2 L15.4 32.2 L14.6 50.4 L27.4 49.0 C29.4 48.8, 30.0 51.6, 28.0 52.4 C22.8 53.6, 16.4 54.4, 11.4 54.8 C9.8 54.9, 9.4 53.5, 9.6 51.6 L10.6 30.4 C10.8 28.6, 12.0 27.8, 13.8 27.6 L24.4 26.6 L25.6 14.4 C21.2 15.1, 15.6 15.9, 11.0 16.4 C9.0 16.6, 8.6 13.3, 10.5 13.0 Z" />
+          <path fill="currentColor" d="M35.2 12.8 C40.5 12.2, 48.2 10.8, 54.4 9.6 C56.2 9.3, 57.2 11.6, 55.4 12.6 C50.4 14.0, 42.6 14.9, 38.8 15.3 L38.5 20.1 C42.4 19.6, 47.0 18.9, 51.0 18.2 C52.6 17.9, 53.4 20.1, 51.6 20.9 C47.6 21.8, 42.6 22.4, 38.4 22.8 L38.1 27.4 C43.2 27.0, 49.4 26.1, 54.8 25.0 C56.6 24.7, 57.6 27.2, 55.6 28.0 C49.4 29.4, 41.6 30.3, 35.6 30.6 C34.0 30.7, 33.6 29.3, 33.8 27.6 L34.6 15.0 C34.7 13.7, 34.0 12.9, 35.2 12.8 Z" />
+          <path fill="currentColor" d="M34.4 36.6 C40.2 36.0, 48.6 34.6, 55.6 33.2 C57.4 32.8, 58.6 35.3, 56.6 36.2 C51.2 37.6, 42.6 38.6, 38.4 39.0 L38.0 44.2 C42.4 43.7, 47.8 42.9, 52.2 42.1 C53.8 41.8, 54.6 44.1, 52.8 44.8 C48.4 45.7, 42.4 46.4, 37.9 46.8 L37.6 52.0 C43.6 51.6, 50.8 50.6, 57.2 49.4 C59.2 49.0, 60.2 52.0, 58.0 52.8 C51.0 54.4, 41.8 55.3, 34.8 55.6 C33.0 55.7, 32.8 54.2, 33.0 52.4 L33.8 38.8 C33.9 37.6, 33.2 36.7, 34.4 36.6 Z" />
+          <circle cx="57.2" cy="57.6" r="2.4" fill="#C83E2B" />
+        </svg>
+        <span class="font-serif text-xl text-paper">Two Ways of Seeing</span>
+      </div>
+      <p class="font-mono text-[10px] uppercase tracking-[0.2em] text-paper/45">Chinese &times; Western Painting Visual Essay</p>
+      <a href="#top" class="font-mono text-[10px] uppercase tracking-[0.2em] text-paper/75 hover:text-[#FDE6A8] transition">Back to Top &uarr;</a>
+    </div>
+  </footer>
+
+  <script>
+    (function () {
+      'use strict';
+
+      /* ---------------------------------------------------------
+         0. MOBILE MENU & CANVAS DPI HELPER
+         --------------------------------------------------------- */
+      const mobileMenuBtn = document.getElementById('mobileMenuBtn');
+      const mobileMenu = document.getElementById('mobileMenu');
+      if (mobileMenuBtn && mobileMenu) {
+        mobileMenuBtn.addEventListener('click', () => mobileMenu.classList.toggle('hidden'));
+        mobileMenu.querySelectorAll('a').forEach(link => {
+          link.addEventListener('click', () => mobileMenu.classList.add('hidden'));
+        });
+      }
+
+      function sizeCanvas(canvas) {
+        if (!canvas || !canvas.parentElement) return { ctx: null, w: 0, h: 0 };
+        const rect = canvas.parentElement.getBoundingClientRect();
+        const w = Math.max(Math.round(rect.width), 300);
+        const h = Math.max(Math.round(rect.height), 180);
+        const dpr = Math.min(window.devicePixelRatio || 1, 2);
+        canvas.width = Math.round(w * dpr);
+        canvas.height = Math.round(h * dpr);
+        const ctx = canvas.getContext('2d');
+        ctx.setTransform(dpr, 0, 0, dpr, 0, 0);
+        return { ctx, w, h };
+      }
+
+      /* ---------------------------------------------------------
+         0B. FULL-BLEED ROTATING HERO WITH DRAG-TO-UNCOVER CURTAIN
+         --------------------------------------------------------- */
+      const heroSlides = [
+        {
+          eyebrow: '01 / Space & Perspective',
+          headline: 'One Fixed Window. Or a World You Walk Inside.',
+          whisper: 'Pull the curtain across the paintings to uncover the hidden geometry beneath.',
+          pair: 'Raphael (1509)  ×  Guo Xi (1072)',
+          leftAlt: 'Raphael, The School of Athens (1509–1511)',
+          rightAlt: 'Guo Xi, Early Spring (1072)',
+          leftImg: 'https://commons.wikimedia.org/wiki/Special:FilePath/%22The_School_of_Athens%22_by_Raffaello_Sanzio_da_Urbino.jpg?width=1000',
+          rightImg: 'https://commons.wikimedia.org/wiki/Special:FilePath/Guo_Xi_Early_Spring.jpg?width=900',
+          svg: `
+            <g stroke="#FDE6A8" stroke-width="1.5" opacity="0.82">
+              <line x1="300" y1="290" x2="0" y2="30" /><line x1="300" y1="290" x2="600" y2="30" />
+              <line x1="300" y1="290" x2="0" y2="165" /><line x1="300" y1="290" x2="600" y2="165" />
+              <line x1="300" y1="290" x2="0" y2="540" /><line x1="300" y1="290" x2="600" y2="540" />
+              <line x1="300" y1="290" x2="155" y2="560" /><line x1="300" y1="290" x2="445" y2="560" />
+              <line x1="0" y1="290" x2="600" y2="290" stroke-dasharray="8 6" opacity="0.6" />
+            </g>
+            <circle cx="300" cy="290" r="18" fill="none" stroke="#C83E2B" stroke-width="2.5" />
+            <circle cx="300" cy="290" r="5.5" fill="#C83E2B" />
+            <g stroke="#F5F1E8" stroke-width="1.2" stroke-dasharray="6 6" opacity="0.45">
+              <line x1="650" y1="185" x2="1150" y2="185" /><line x1="650" y1="375" x2="1150" y2="375" />
+            </g>
+            <path d="M880 510 C800 420, 1020 355, 920 265 C830 185, 975 130, 910 55" fill="none" stroke="#C83E2B" stroke-width="3.8" stroke-linecap="round" stroke-dasharray="10 8" />
+            <circle cx="880" cy="510" r="5.5" fill="#FDE6A8" /><circle cx="920" cy="265" r="5.5" fill="#FDE6A8" /><circle cx="910" cy="55" r="6.5" fill="#C83E2B" />
+          `
+        },
+        {
+          eyebrow: '02 / Light & Breath',
+          headline: 'Sculpted by Spotlights. Or Drawn in One Breath.',
+          whisper: 'Drag left or right—no textbooks yet, just trace how light and ink move.',
+          pair: 'Caravaggio (1600)  ×  Liang Kai (c. 1200)',
+          leftAlt: 'Caravaggio, The Calling of Saint Matthew (1599–1600)',
+          rightAlt: 'Liang Kai, Immortal in Splashed Ink (c. 1200)',
+          leftImg: 'https://commons.wikimedia.org/wiki/Special:FilePath/The_Calling_of_Saint_Matthew_by_Carvaggio.jpg?width=1000',
+          rightImg: 'https://commons.wikimedia.org/wiki/Special:FilePath/Immortal_in_Splashed_Ink.jpg?width=900',
+          svg: `
+            <defs>
+              <linearGradient id="heroBeam" x1="1" y1="0" x2="0" y2="1">
+                <stop offset="0%" stop-color="#FDE6A8" stop-opacity="0.52" /><stop offset="100%" stop-color="#FDE6A8" stop-opacity="0.02" />
+              </linearGradient>
+            </defs>
+            <polygon points="595,15 600,190 190,480 45,350" fill="url(#heroBeam)" />
+            <line x1="590" y1="30" x2="110" y2="395" stroke="#FDE6A8" stroke-width="2.2" stroke-dasharray="10 7" />
+            <circle cx="220" cy="335" r="38" fill="none" stroke="#FDE6A8" stroke-width="1.8" />
+            <circle cx="465" cy="305" r="28" fill="none" stroke="#FDE6A8" stroke-width="1.8" stroke-dasharray="5 5" />
+            <path d="M845 180 Q795 315 865 445" fill="none" stroke="#C83E2B" stroke-width="4" stroke-linecap="round" stroke-dasharray="12 8" />
+            <path d="M975 185 Q1035 310 955 440" fill="none" stroke="#C83E2B" stroke-width="4" stroke-linecap="round" stroke-dasharray="12 8" />
+            <circle cx="910" cy="145" r="34" fill="none" stroke="#F5F1E8" stroke-width="1.8" stroke-dasharray="5 5" />
+          `
+        },
+        {
+          eyebrow: '03 / Active Void (Liubai)',
+          headline: 'Why Empty Space Still Runs Modern Design.',
+          whisper: 'From 12th-century silk scrolls to the screen in your pocket—pull to see the void.',
+          pair: 'Ma Yuan (c. 1190)  ×  Apple Minimalism',
+          leftAlt: 'Ma Yuan, Walking on a Mountain Path in Spring (c. 1190)',
+          rightAlt: 'Apple Store Michigan Avenue, Chicago',
+          leftImg: 'https://commons.wikimedia.org/wiki/Special:FilePath/Ma_Yuan_Walking_on_Path_in_Spring.jpg?width=1000',
+          rightImg: 'https://commons.wikimedia.org/wiki/Special:FilePath/Apple_Store,_Michigan_Avenue,_Streeterville,_Chicago,_IL.jpg?width=1000',
+          svg: `
+            <line x1="55" y1="535" x2="555" y2="35" stroke="#C83E2B" stroke-width="2.8" stroke-dasharray="10 8" />
+            <rect x="360" y="65" width="185" height="140" fill="none" stroke="#FDE6A8" stroke-width="1.8" stroke-dasharray="6 5" />
+            <circle cx="235" cy="385" r="34" fill="none" stroke="#FDE6A8" stroke-width="2.2" />
+            <rect x="660" y="75" width="480" height="390" fill="none" stroke="#F5F1E8" stroke-width="1.4" stroke-dasharray="8 8" opacity="0.6" />
+            <line x1="600" y1="280" x2="1200" y2="280" stroke="#C83E2B" stroke-width="1.8" stroke-dasharray="8 6" opacity="0.85" />
+            <circle cx="900" cy="280" r="56" fill="none" stroke="#FDE6A8" stroke-width="2.2" />
+          `
+        }
+      ];
+
+      let heroIndex = 0, heroPaused = false, heroCurtainPct = 42, heroDragging = false, heroElapsed = 0;
+      const HERO_DURATION = 6500;
+      const heroStage = document.getElementById('heroStage');
+      const heroLeftImg = document.getElementById('heroLeftImg');
+      const heroRightImg = document.getElementById('heroRightImg');
+      const heroRevealLayer = document.getElementById('heroRevealLayer');
+      const heroRevealSvg = document.getElementById('heroRevealSvg');
+      const heroDivider = document.getElementById('heroDivider');
+      const heroEyebrow = document.getElementById('heroEyebrow');
+      const heroHeadline = document.getElementById('heroHeadline');
+      const heroWhisper = document.getElementById('heroWhisper');
+      const heroCaptionPair = document.getElementById('heroCaptionPair');
+      const heroPauseBtn = document.getElementById('heroPauseBtn');
+      const heroProgressBar = document.getElementById('heroProgressBar');
+
+      function setHeroCurtain(pct) {
+        heroCurtainPct = Math.max(4, Math.min(96, pct));
+        if (heroRevealLayer) heroRevealLayer.style.clipPath = `inset(0 ${100 - heroCurtainPct}% 0 0)`;
+        if (heroDivider) heroDivider.style.left = `${heroCurtainPct}%`;
+      }
+
+      function renderHeroSlide(idx) {
+        heroIndex = idx % heroSlides.length;
+        heroElapsed = 0;
+        if (heroProgressBar) heroProgressBar.style.width = '0%';
+        const s = heroSlides[heroIndex];
+        if (heroLeftImg) {
+          heroLeftImg.onerror = () => {
+            heroLeftImg.onerror = null;
+            heroLeftImg.src = `https://placehold.co/800x600/161513/F5F1E8?text=${encodeURIComponent(s.leftAlt)}`;
+          };
+          heroLeftImg.alt = s.leftAlt;
+          heroLeftImg.src = s.leftImg;
+        }
+        if (heroRightImg) {
+          heroRightImg.onerror = () => {
+            heroRightImg.onerror = null;
+            heroRightImg.src = `https://placehold.co/800x600/1D1B18/F5F1E8?text=${encodeURIComponent(s.rightAlt)}`;
+          };
+          heroRightImg.alt = s.rightAlt;
+          heroRightImg.src = s.rightImg;
+        }
+        if (heroRevealSvg) heroRevealSvg.innerHTML = s.svg;
+        if (heroEyebrow) heroEyebrow.textContent = s.eyebrow;
+        if (heroHeadline) heroHeadline.textContent = s.headline;
+        if (heroWhisper) heroWhisper.textContent = s.whisper;
+        if (heroCaptionPair) heroCaptionPair.textContent = s.pair;
+
+        document.querySelectorAll('.hero-dot').forEach(btn => {
+          const active = Number(btn.dataset.heroIdx) === heroIndex;
+          btn.className = active
+            ? 'hero-dot px-2.5 py-1 border border-white/40 text-white bg-white/10 transition'
+            : 'hero-dot px-2.5 py-1 border border-white/15 text-white/55 hover:text-white transition';
+        });
+      }
+
+      function updatePauseBtnUI() {
+        if (heroPauseBtn) heroPauseBtn.innerHTML = heroPaused ? '&#9654; Play' : '&#10074;&#10074; Pause';
+      }
+
+      if (heroPauseBtn) {
+        heroPauseBtn.addEventListener('click', () => {
+          heroPaused = !heroPaused;
+          updatePauseBtnUI();
+        });
+      }
+      document.querySelectorAll('.hero-dot').forEach(btn => {
+        btn.addEventListener('click', () => renderHeroSlide(Number(btn.dataset.heroIdx)));
+      });
+
+      if (heroStage) {
+        const updateFromEvent = (e) => {
+          const rect = heroStage.getBoundingClientRect();
+          const clientX = e.touches ? e.touches[0].clientX : e.clientX;
+          setHeroCurtain(((clientX - rect.left) / rect.width) * 100);
+        };
+        heroStage.addEventListener('pointerdown', (e) => {
+          if (e.target.closest('a, button')) return;
+          heroDragging = true;
+          heroPaused = true;
+          updatePauseBtnUI();
+          heroStage.setPointerCapture(e.pointerId);
+          updateFromEvent(e);
+        });
+        heroStage.addEventListener('pointermove', (e) => { if (heroDragging) updateFromEvent(e); });
+        const stopHeroDrag = () => { heroDragging = false; };
+        heroStage.addEventListener('pointerup', stopHeroDrag);
+        heroStage.addEventListener('pointercancel', stopHeroDrag);
+      }
+
+      setInterval(() => {
+        if (heroPaused || heroDragging) return;
+        heroElapsed += 100;
+        if (heroProgressBar) heroProgressBar.style.width = `${Math.min(100, (heroElapsed / HERO_DURATION) * 100)}%`;
+        if (heroElapsed >= HERO_DURATION) renderHeroSlide(heroIndex + 1);
+      }, 100);
+
+      /* ---------------------------------------------------------
+         1. CHAPTER 1: INTERACTIVE PERSPECTIVE MORPH LAB
+         --------------------------------------------------------- */
+      const perspectiveCanvas = document.getElementById('perspectiveCanvas');
+      const perspMorphSlider = document.getElementById('perspMorphSlider');
+      const btnWestPersp = document.getElementById('btnWestPersp');
+      const btnEastPersp = document.getElementById('btnEastPersp');
+      const perspInfoBox = document.getElementById('perspInfoBox');
+      let perspPointer = { x: 0.5, y: 0.5, active: false };
+
+      function updatePerspUI(val) {
+        const isEast = val >= 50;
+        if (btnWestPersp && btnEastPersp) {
+          btnWestPersp.className = !isEast
+            ? 'pb-1 border-b border-ultramarine text-ultramarine font-medium transition'
+            : 'pb-1 border-b border-transparent text-ink/50 hover:text-ink transition';
+          btnEastPersp.className = isEast
+            ? 'pb-1 border-b border-seal text-seal font-medium transition'
+            : 'pb-1 border-b border-transparent text-ink/50 hover:text-ink transition';
+        }
+        if (!perspInfoBox) return;
+
+        if (val < 35) {
+          perspInfoBox.innerHTML = `
+            <p class="font-mono text-[10px] uppercase tracking-[0.2em] text-ultramarine">Western Linear Perspective &middot; c. 1415</p>
+            <h4 class="font-serif text-3xl font-semibold leading-tight">Locked to One Pair of Eyes</h4>
+            <p class="text-sm text-ink/75 leading-relaxed">Pioneered by <strong>Brunelleschi</strong> and <strong>Alberti</strong>, this treats the canvas like a transparent glass window. All parallel lines shrink mathematically toward one <strong>Vanishing Point</strong>.</p>
+            <ul class="space-y-1.5 text-xs sm:text-sm text-ink/75 pt-1">
+              <li><strong>Time is frozen:</strong> One exact millisecond, from one standing spot.</li>
+              <li><strong>Edge-to-edge fill:</strong> Every millimeter is painted to preserve optical realism.</li>
+            </ul>
+          `;
+        } else if (val <= 65) {
+          perspInfoBox.innerHTML = `
+            <p class="font-mono text-[10px] uppercase tracking-[0.2em] text-ink/60">Morphing Space &middot; ${val}%</p>
+            <h4 class="font-serif text-3xl font-semibold leading-tight">Unanchoring the Camera</h4>
+            <p class="text-sm text-ink/75 leading-relaxed">Watch the rigid mathematical floor grid dissolve into <strong>floating mist bands</strong> and stacked vertical elevation planes as the single horizon opens up.</p>
+          `;
+        } else {
+          perspInfoBox.innerHTML = `
+            <p class="font-mono text-[10px] uppercase tracking-[0.2em] text-seal">Chinese San Yuan &middot; 1072 CE</p>
+            <h4 class="font-serif text-3xl font-semibold leading-tight">A Scroll You Walk Inside</h4>
+            <p class="text-sm text-ink/75 leading-relaxed">Song master <strong>Guo Xi</strong> combined <strong>High, Deep, and Level</strong> vantage points in one scroll. Your eye hikes from river to misty valley to peak over time.</p>
+            <ul class="space-y-1.5 text-xs sm:text-sm text-ink/75 pt-1">
+              <li><strong>Time flows:</strong> Reading a scroll unfolds like a real journey.</li>
+              <li><strong>Active Void (Liubai):</strong> Unpainted mist creates boundless atmospheric depth.</li>
+            </ul>
+          `;
+        }
+      }
+
+      function drawPerspectiveLab() {
+        const { ctx, w, h } = sizeCanvas(perspectiveCanvas);
+        if (!ctx) return;
+
+        const t = (perspMorphSlider ? Number(perspMorphSlider.value) : 0) / 100;
+        const lerp = (a, b, k) => a + (b - a) * k;
+
+        const skyGrad = ctx.createLinearGradient(0, 0, 0, h);
+        skyGrad.addColorStop(0, `rgb(${Math.round(lerp(34, 242, t))}, ${Math.round(lerp(66, 236, t))}, ${Math.round(lerp(124, 224, t))})`);
+        skyGrad.addColorStop(0.58, `rgb(${Math.round(lerp(122, 245, t))}, ${Math.round(lerp(156, 240, t))}, ${Math.round(lerp(196, 230, t))})`);
+        skyGrad.addColorStop(1, `rgb(${Math.round(lerp(228, 236, t))}, ${Math.round(lerp(192, 228, t))}, ${Math.round(lerp(144, 212, t))})`);
+        ctx.fillStyle = skyGrad;
+        ctx.fillRect(0, 0, w, h);
+
+        const horizonY = h * lerp(0.56, 0.42, t);
+        const vpX = w * (0.5 + (perspPointer.active ? (perspPointer.x - 0.5) * 0.25 * (1 - t) : 0));
+
+        if (t < 0.95) {
+          ctx.save();
+          ctx.globalAlpha = Math.max(0, 1 - t * 1.15);
+          ctx.fillStyle = '#3A3228';
+          ctx.fillRect(0, horizonY, w, h - horizonY);
+          ctx.strokeStyle = '#E6B87A';
+          ctx.lineWidth = 1;
+          for (let i = -5; i <= 5; i++) {
+            ctx.beginPath();
+            ctx.moveTo(vpX, horizonY);
+            ctx.lineTo(vpX + i * w * 0.22, h);
+            ctx.stroke();
+          }
+          for (let j = 1; j <= 5; j++) {
+            const y = horizonY + Math.pow(j / 5, 1.8) * (h - horizonY);
+            ctx.beginPath();
+            ctx.moveTo(0, y);
+            ctx.lineTo(w, y);
+            ctx.stroke();
+          }
+          ctx.setLineDash([5, 4]);
+          ctx.strokeStyle = '#FDE6A8';
+          ctx.beginPath();
+          ctx.moveTo(0, horizonY);
+          ctx.lineTo(w, horizonY);
+          ctx.stroke();
+          ctx.setLineDash([]);
+          ctx.fillStyle = '#B83827';
+          ctx.beginPath();
+          ctx.arc(vpX, horizonY, 5.5, 0, Math.PI * 2);
+          ctx.fill();
+          ctx.strokeStyle = '#FFFFFF';
+          ctx.lineWidth = 1.8;
+          ctx.stroke();
+          ctx.restore();
+        }
+
+        ctx.save();
+        const peakLift = lerp(0, -h * 0.22, t);
+        const peakGrad = ctx.createLinearGradient(0, h * 0.08, 0, h * 0.65);
+        peakGrad.addColorStop(0, t > 0.5 ? 'rgba(32, 34, 31, 0.88)' : 'rgba(46, 68, 102, 0.75)');
+        peakGrad.addColorStop(1, t > 0.5 ? 'rgba(242, 236, 224, 0.05)' : 'rgba(98, 122, 152, 0.4)');
+        ctx.fillStyle = peakGrad;
+        ctx.beginPath();
+        ctx.moveTo(w * 0.14, horizonY + 12);
+        ctx.quadraticCurveTo(w * 0.34, h * 0.34 + peakLift, w * 0.52, h * 0.42 + peakLift * 0.7);
+        ctx.quadraticCurveTo(w * 0.68, h * 0.24 + peakLift, w * 0.86, horizonY + 12);
+        ctx.closePath();
+        ctx.fill();
+        ctx.restore();
+
+        if (t > 0.1) {
+          ctx.save();
+          ctx.globalAlpha = t * 0.88;
+          ctx.fillStyle = '#F3EDE0';
+          ctx.beginPath();
+          ctx.ellipse(w * 0.5, h * 0.54, w * 0.55, h * 0.08, 0, 0, Math.PI * 2);
+          ctx.fill();
+          ctx.restore();
+        }
+
+        ctx.save();
+        const midGrad = ctx.createLinearGradient(0, h * 0.45, 0, h * 0.85);
+        midGrad.addColorStop(0, t > 0.5 ? 'rgba(24, 24, 22, 0.92)' : 'rgba(54, 74, 58, 0.9)');
+        midGrad.addColorStop(1, t > 0.5 ? 'rgba(48, 50, 46, 0.18)' : 'rgba(36, 48, 38, 0.95)');
+        ctx.fillStyle = midGrad;
+        ctx.beginPath();
+        ctx.moveTo(0, h * 0.82);
+        ctx.quadraticCurveTo(w * 0.22, h * lerp(0.58, 0.52, t), w * 0.44, h * lerp(0.68, 0.62, t));
+        ctx.quadraticCurveTo(w * 0.72, h * lerp(0.55, 0.49, t), w, h * 0.76);
+        ctx.lineTo(w, h);
+        ctx.lineTo(0, h);
+        ctx.closePath();
+        ctx.fill();
+
+        const pavX = w * 0.68;
+        const pavY = h * lerp(0.61, 0.56, t);
+        ctx.fillStyle = '#171614';
+        ctx.beginPath();
+        ctx.moveTo(pavX - 16, pavY);
+        ctx.lineTo(pavX, pavY - 9);
+        ctx.lineTo(pavX + 16, pavY);
+        ctx.closePath();
+        ctx.fill();
+        ctx.fillRect(pavX - 10, pavY, 2, 11);
+        ctx.fillRect(pavX + 8, pavY, 2, 11);
+        ctx.restore();
+
+        if (t > 0.35) {
+          ctx.save();
+          ctx.globalAlpha = Math.min(1, (t - 0.35) * 1.5);
+          ctx.strokeStyle = '#B83827';
+          ctx.lineWidth = 1.8;
+          ctx.setLineDash([6, 4]);
+          ctx.beginPath();
+          ctx.moveTo(w * 0.24, h * 0.86);
+          ctx.bezierCurveTo(w * 0.18, h * 0.68, w * 0.68, h * 0.64, w * 0.64, h * 0.25);
+          ctx.stroke();
+          ctx.setLineDash([]);
+
+          const zoneLabels = [
+            { y: h * 0.18, text: '高远 HIGH DISTANCE', band: 0 },
+            { y: h * 0.52, text: '深远 DEEP DISTANCE', band: 1 },
+            { y: h * 0.85, text: '平远 LEVEL DISTANCE', band: 2 }
+          ];
+          const activeBand = perspPointer.active ? Math.min(2, Math.floor(perspPointer.y * 3)) : -1;
+          zoneLabels.forEach(z => {
+            const isHot = z.band === activeBand;
+            ctx.fillStyle = isHot ? '#B83827' : 'rgba(18, 19, 22, 0.82)';
+            ctx.fillRect(14, z.y - 10, 148, 19);
+            ctx.fillStyle = '#F5F1E8';
+            ctx.font = '500 9.5px "JetBrains Mono", monospace';
+            ctx.fillText(z.text, 22, z.y + 3);
+          });
+          ctx.restore();
+        }
+      }
+
+      if (perspMorphSlider) {
+        perspMorphSlider.addEventListener('input', () => {
+          updatePerspUI(Number(perspMorphSlider.value));
+          drawPerspectiveLab();
+        });
+      }
+      if (btnWestPersp) btnWestPersp.addEventListener('click', () => { perspMorphSlider.value = 0; updatePerspUI(0); drawPerspectiveLab(); });
+      if (btnEastPersp) btnEastPersp.addEventListener('click', () => { perspMorphSlider.value = 100; updatePerspUI(100); drawPerspectiveLab(); });
+      if (perspectiveCanvas) {
+        const updatePt = (e) => {
+          const rect = perspectiveCanvas.getBoundingClientRect();
+          perspPointer.x = Math.max(0, Math.min(1, (e.clientX - rect.left) / rect.width));
+          perspPointer.y = Math.max(0, Math.min(1, (e.clientY - rect.top) / rect.height));
+          perspPointer.active = true;
+          drawPerspectiveLab();
+        };
+        perspectiveCanvas.addEventListener('pointermove', updatePt);
+        perspectiveCanvas.addEventListener('pointerdown', updatePt);
+        perspectiveCanvas.addEventListener('pointerleave', () => { perspPointer.active = false; drawPerspectiveLab(); });
+      }
+
+      /* ---------------------------------------------------------
+         2. CHAPTER 2: CHIAROSCURO & CHINESE BRUSHWORK SIMULATORS
+         --------------------------------------------------------- */
+      const chiaroscuroCanvas = document.getElementById('chiaroscuroCanvas');
+      const lightAngleSlider = document.getElementById('lightAngleSlider');
+      const lightAngleLabel = document.getElementById('lightAngleLabel');
+
+      function drawChiaroscuro() {
+        const { ctx, w, h } = sizeCanvas(chiaroscuroCanvas);
+        if (!ctx) return;
+
+        const angleDeg = lightAngleSlider ? Number(lightAngleSlider.value) : -35;
+        const rad = (angleDeg * Math.PI) / 180;
+        if (lightAngleLabel) {
+          const side = angleDeg < -10 ? 'Left' : angleDeg > 10 ? 'Right' : 'Overhead';
+          lightAngleLabel.textContent = `${angleDeg > 0 ? '+' : ''}${angleDeg}° ${side}`;
+        }
+
+        const bgGrad = ctx.createRadialGradient(w * 0.5 + Math.sin(rad) * w * 0.38, h * 0.18, 12, w * 0.5, h * 0.55, w * 0.78);
+        bgGrad.addColorStop(0, '#3C3022');
+        bgGrad.addColorStop(0.55, '#15120F');
+        bgGrad.addColorStop(1, '#070606');
+        ctx.fillStyle = bgGrad;
+        ctx.fillRect(0, 0, w, h);
+
+        const floorY = h * 0.74;
+        ctx.fillStyle = '#1D1814';
+        ctx.fillRect(0, floorY, w, h - floorY);
+
+        const cx = w * 0.5, cy = h * 0.52, r = Math.min(w, h) * 0.23;
+        const shadowOffsetX = -Math.sin(rad) * r * 1.85;
+        const shadowWidth = r * (1.25 + Math.abs(Math.sin(rad)) * 0.8);
+
+        ctx.fillStyle = 'rgba(0, 0, 0, 0.78)';
+        ctx.beginPath();
+        ctx.ellipse(cx + shadowOffsetX, floorY + 6, shadowWidth, r * 0.24, 0, 0, Math.PI * 2);
+        ctx.fill();
+
+        const lightX = cx + Math.sin(rad) * w * 0.42;
+        const lightY = h * 0.08;
+        const beamGrad = ctx.createLinearGradient(lightX, lightY, cx, floorY);
+        beamGrad.addColorStop(0, 'rgba(253, 230, 168, 0.32)');
+        beamGrad.addColorStop(1, 'rgba(253, 230, 168, 0.0)');
+        ctx.fillStyle = beamGrad;
+        ctx.beginPath();
+        ctx.moveTo(lightX - 14, lightY);
+        ctx.lineTo(lightX + 14, lightY);
+        ctx.lineTo(cx + r * 1.4, floorY + 20);
+        ctx.lineTo(cx - r * 1.4, floorY + 20);
+        ctx.closePath();
+        ctx.fill();
+
+        const hiX = cx + Math.sin(rad) * r * 0.52;
+        const hiY = cy - Math.cos(rad) * r * 0.48;
+        const sphereGrad = ctx.createRadialGradient(hiX, hiY, r * 0.08, cx, cy, r * 1.15);
+        sphereGrad.addColorStop(0, '#FFF6DC');
+        sphereGrad.addColorStop(0.28, '#D8A964');
+        sphereGrad.addColorStop(0.68, '#5C3C20');
+        sphereGrad.addColorStop(1, '#120C08');
+        ctx.fillStyle = sphereGrad;
+        ctx.beginPath();
+        ctx.arc(cx, cy, r, 0, Math.PI * 2);
+        ctx.fill();
+
+        ctx.fillStyle = '#FDE6A8';
+        ctx.beginPath();
+        ctx.arc(lightX, lightY, 6.5, 0, Math.PI * 2);
+        ctx.fill();
+      }
+      if (lightAngleSlider) lightAngleSlider.addEventListener('input', drawChiaroscuro);
+
+      const brushworkCanvas = document.getElementById('brushworkCanvas');
+      const inkStyleSlider = document.getElementById('inkStyleSlider');
+      const inkStyleLabel = document.getElementById('inkStyleLabel');
+
+      function drawBrushwork() {
+        const { ctx, w, h } = sizeCanvas(brushworkCanvas);
+        if (!ctx) return;
+
+        const wetness = (inkStyleSlider ? Number(inkStyleSlider.value) : 45) / 100;
+        if (inkStyleLabel) {
+          if (wetness < 0.3) inkStyleLabel.textContent = 'Dry Brush (枯笔)';
+          else if (wetness < 0.7) inkStyleLabel.textContent = 'Balanced Ink (润笔)';
+          else inkStyleLabel.textContent = 'Splashed Ink (泼墨)';
+        }
+
+        ctx.fillStyle = '#EFECE3';
+        ctx.fillRect(0, 0, w, h);
+
+        if (wetness > 0.18) {
+          const washGrad = ctx.createRadialGradient(w * 0.48, h * 0.58, 10, w * 0.48, h * 0.58, w * 0.42);
+          washGrad.addColorStop(0, `rgba(28, 30, 27, ${wetness * 0.42})`);
+          washGrad.addColorStop(0.6, `rgba(42, 44, 40, ${wetness * 0.16})`);
+          washGrad.addColorStop(1, 'rgba(239, 236, 227, 0)');
+          ctx.fillStyle = washGrad;
+          ctx.beginPath();
+          ctx.ellipse(w * 0.48, h * 0.62, w * 0.42, h * 0.3, -0.08, 0, Math.PI * 2);
+          ctx.fill();
+        }
+
+        ctx.save();
+        ctx.lineCap = 'round';
+        const layers = wetness < 0.35 ? 14 : 6;
+        for (let i = 0; i < layers; i++) {
+          const offset = (i - layers / 2) * (wetness < 0.35 ? 2.4 : 4.5);
+          ctx.strokeStyle = `rgba(23, 22, 20, ${wetness < 0.35 ? 0.28 + (i % 3) * 0.18 : 0.18 + (1 - wetness) * 0.35})`;
+          ctx.lineWidth = wetness < 0.35 ? 1.5 + (i % 3) : 6 + wetness * 16;
+          if (wetness < 0.35) ctx.setLineDash([12 + i * 2, 4 + (i % 4) * 3]);
+          else ctx.setLineDash([]);
+
+          ctx.beginPath();
+          ctx.moveTo(w * 0.1, h * 0.82 + offset * 0.5);
+          ctx.bezierCurveTo(w * 0.32, h * 0.26 + offset, w * 0.54, h * 0.28 + offset, w * 0.88, h * 0.78 + offset * 0.6);
+          ctx.stroke();
+        }
+        ctx.setLineDash([]);
+
+        ctx.strokeStyle = 'rgba(23, 22, 20, 0.85)';
+        ctx.lineWidth = 2.4;
+        ctx.beginPath();
+        ctx.moveTo(w * 0.78, h * 0.88);
+        ctx.quadraticCurveTo(w * 0.75, h * 0.52, w * 0.81, h * 0.22);
+        ctx.stroke();
+
+        [[0.79, 0.34, -22, 10], [0.79, 0.35, -16, 22], [0.80, 0.28, 18, 14]].forEach(([lx, ly, dx, dy]) => {
+          ctx.beginPath();
+          ctx.moveTo(w * lx, h * ly);
+          ctx.quadraticCurveTo(w * lx + dx * 0.5, h * ly + dy * 0.2, w * lx + dx, h * ly + dy);
+          ctx.stroke();
+        });
+
+        ctx.fillStyle = '#B83827';
+        ctx.fillRect(w - 40, 18, 20, 20);
+        ctx.fillStyle = '#F5F1E8';
+        ctx.font = '600 11px "Noto Serif SC", serif';
+        ctx.textAlign = 'center';
+        ctx.fillText('墨', w - 30, 32);
+        ctx.restore();
+      }
+      if (inkStyleSlider) inkStyleSlider.addEventListener('input', drawBrushwork);
+
+      /* ---------------------------------------------------------
+         3. CHAPTER 3: INK vs. OIL DRAWING SANDBOXES
+         --------------------------------------------------------- */
+      const inkDrawCanvas = document.getElementById('inkDrawCanvas');
+      const clearInkBtn = document.getElementById('clearInkBtn');
+      const inkHint = document.getElementById('inkHint');
+      let inkCtx = null, inkDrawing = false, lastInkPt = null;
+
+      function initInkSandbox() {
+        const sized = sizeCanvas(inkDrawCanvas);
+        if (!sized.ctx) return;
+        inkCtx = sized.ctx;
+        inkCtx.fillStyle = '#EFE9DA';
+        inkCtx.fillRect(0, 0, sized.w, sized.h);
+        if (inkHint) inkHint.classList.remove('hidden');
+      }
+
+      function getLocalPt(canvas, e) {
+        const rect = canvas.getBoundingClientRect();
+        return { x: e.clientX - rect.left, y: e.clientY - rect.top, t: performance.now() };
+      }
+
+      if (inkDrawCanvas) {
+        inkDrawCanvas.addEventListener('pointerdown', (e) => {
+          if (!inkCtx) initInkSandbox();
+          inkDrawing = true;
+          inkDrawCanvas.setPointerCapture(e.pointerId);
+          lastInkPt = getLocalPt(inkDrawCanvas, e);
+          if (inkHint) inkHint.classList.add('hidden');
+          inkCtx.fillStyle = 'rgba(23, 22, 20, 0.55)';
+          inkCtx.beginPath();
+          inkCtx.arc(lastInkPt.x, lastInkPt.y, 6, 0, Math.PI * 2);
+          inkCtx.fill();
+        });
+        inkDrawCanvas.addEventListener('pointermove', (e) => {
+          if (!inkDrawing || !inkCtx || !lastInkPt) return;
+          const pt = getLocalPt(inkDrawCanvas, e);
+          const speed = Math.hypot(pt.x - lastInkPt.x, pt.y - lastInkPt.y) / Math.max(1, pt.t - lastInkPt.t);
+          const width = Math.max(2, Math.min(18, 16 - speed * 8));
+          const alpha = Math.max(0.25, Math.min(0.88, 0.85 - speed * 0.25));
+          if (speed < 0.45) {
+            inkCtx.fillStyle = 'rgba(23, 22, 20, 0.08)';
+            inkCtx.beginPath();
+            inkCtx.arc(pt.x, pt.y, width * 0.95, 0, Math.PI * 2);
+            inkCtx.fill();
+          }
+          inkCtx.strokeStyle = `rgba(23, 22, 20, ${alpha})`;
+          inkCtx.lineWidth = width;
+          inkCtx.lineCap = 'round';
+          inkCtx.beginPath();
+          inkCtx.moveTo(lastInkPt.x, lastInkPt.y);
+          inkCtx.lineTo(pt.x, pt.y);
+          inkCtx.stroke();
+          lastInkPt = pt;
+        });
+        const stopInk = () => { inkDrawing = false; lastInkPt = null; };
+        inkDrawCanvas.addEventListener('pointerup', stopInk);
+        inkDrawCanvas.addEventListener('pointercancel', stopInk);
+      }
+      if (clearInkBtn) clearInkBtn.addEventListener('click', initInkSandbox);
+
+      const oilDrawCanvas = document.getElementById('oilDrawCanvas');
+      const undoOilBtn = document.getElementById('undoOilBtn');
+      const clearOilBtn = document.getElementById('clearOilBtn');
+      const oilHint = document.getElementById('oilHint');
+      const oilSwatches = document.querySelectorAll('.oil-swatch');
+      let oilCtx = null, oilDrawing = false, lastOilPt = null, activeOilColor = '#22427C', oilHistory = [];
+
+      function saveOilSnapshot() {
+        if (!oilDrawCanvas || !oilCtx) return;
+        try {
+          if (oilHistory.length >= 20) oilHistory.shift();
+          oilHistory.push(oilCtx.getImageData(0, 0, oilDrawCanvas.width, oilDrawCanvas.height));
+        } catch (err) { console.error(err); }
+      }
+
+      function initOilSandbox() {
+        const sized = sizeCanvas(oilDrawCanvas);
+        if (!sized.ctx) return;
+        oilCtx = sized.ctx;
+        oilCtx.fillStyle = '#27231F';
+        oilCtx.fillRect(0, 0, sized.w, sized.h);
+        oilHistory = [];
+        saveOilSnapshot();
+        if (oilHint) oilHint.classList.remove('hidden');
+      }
+
+      oilSwatches.forEach(swatch => {
+        swatch.addEventListener('click', () => {
+          activeOilColor = swatch.dataset.oilColor || '#22427C';
+          oilSwatches.forEach(s => s.classList.remove('ring-2', 'ring-offset-2', 'ring-offset-paper', 'ring-ink'));
+          swatch.classList.add('ring-2', 'ring-offset-2', 'ring-offset-paper', 'ring-ink');
+        });
+      });
+
+      if (oilDrawCanvas) {
+        oilDrawCanvas.addEventListener('pointerdown', (e) => {
+          if (!oilCtx) initOilSandbox();
+          saveOilSnapshot();
+          oilDrawing = true;
+          oilDrawCanvas.setPointerCapture(e.pointerId);
+          lastOilPt = getLocalPt(oilDrawCanvas, e);
+          if (oilHint) oilHint.classList.add('hidden');
+          // Paint an immediate dab so single clicks/taps leave visible pigment
+          oilCtx.fillStyle = activeOilColor;
+          oilCtx.beginPath();
+          oilCtx.arc(lastOilPt.x, lastOilPt.y, 7, 0, Math.PI * 2);
+          oilCtx.fill();
+        });
+        oilDrawCanvas.addEventListener('pointermove', (e) => {
+          if (!oilDrawing || !oilCtx || !lastOilPt) return;
+          const pt = getLocalPt(oilDrawCanvas, e);
+          oilCtx.strokeStyle = activeOilColor;
+          oilCtx.lineWidth = 14;
+          oilCtx.lineCap = 'round';
+          oilCtx.beginPath();
+          oilCtx.moveTo(lastOilPt.x, lastOilPt.y);
+          oilCtx.lineTo(pt.x, pt.y);
+          oilCtx.stroke();
+          oilCtx.strokeStyle = 'rgba(255, 255, 255, 0.14)';
+          oilCtx.lineWidth = 4;
+          oilCtx.beginPath();
+          oilCtx.moveTo(lastOilPt.x - 2, lastOilPt.y - 2);
+          oilCtx.lineTo(pt.x - 2, pt.y - 2);
+          oilCtx.stroke();
+          lastOilPt = pt;
+        });
+        const stopOil = () => { oilDrawing = false; lastOilPt = null; };
+        oilDrawCanvas.addEventListener('pointerup', stopOil);
+        oilDrawCanvas.addEventListener('pointercancel', stopOil);
+      }
+      if (undoOilBtn) undoOilBtn.addEventListener('click', () => { if (oilCtx && oilHistory.length > 1) oilCtx.putImageData(oilHistory.pop(), 0, 0); });
+      if (clearOilBtn) clearOilBtn.addEventListener('click', initOilSandbox);
+
+      /* ---------------------------------------------------------
+         4. CHAPTER 4: HOTSPOTS & MASTERPIECE X-RAY SLIDERS
+         --------------------------------------------------------- */
+      const hotspotData = {
+        w_frame: { tag: 'Western Canvas · Marker W1', color: 'text-ultramarine', title: 'The Gilded Frame = A Window Boundary', desc: 'Heavy wooden and gold frames physically separate the painting from your wall, reinforcing Alberti’s idea of a fixed window opening into a 3D room.', modern: 'A widescreen cinema frame or monitor bezel locking your gaze inside one bounded viewport.' },
+        w_human: { tag: 'Western Canvas · Marker W2', color: 'text-ultramarine', title: 'Human Protagonist at Center Stage', desc: 'Rooted in Greek humanism, European art puts human anatomy, emotion, and status front and center—often filling 70–85% of the canvas height.', modern: 'Magazine covers, headshots, and smartphone Portrait Mode all inherit this human-first framing.' },
+        w_full: { tag: 'Western Canvas · Marker W3', color: 'text-ultramarine', title: 'Edge-to-Edge Paint (No Blank Canvas)', desc: 'Leaving bare canvas unpainted would break the illusion of reality. Every millimeter—sky, shadows, and floor—is covered in layered oil glazes.', modern: 'Photorealistic 3D rendering in Unreal Engine where every surface needs a texture and light map.' },
+        w_sign: { tag: 'Western Canvas · Marker W4', color: 'text-ultramarine', title: 'One Discreet Artist Signature', desc: 'A Western painting is finished the moment the master signs a tiny corner. Collectors never write notes or stamp seals onto the painted surface.', modern: 'A director’s credit at the end of a film or a clean photographer’s watermark.' },
+        poem: { tag: 'Chinese Scroll · Marker C1', color: 'text-seal', title: 'The "Three Perfections" (三绝)', desc: 'Writing a poem onto the sky of the Mona Lisa would be vandalism. In Chinese art, Poetry + Calligraphy + Painting belong together as one unified multimedia work.', modern: 'Adding lyric captions and expressive typography directly onto a photo edit.' },
+        human: { tag: 'Chinese Scroll · Marker C2', color: 'text-seal', title: 'Tiny Humans as Guests in Nature', desc: 'A lone scholar or fisherman is intentionally tiny compared to towering cliffs—a Daoist reminder that humans are humble participants in a vast cosmos.', modern: 'Wide drone shots in Dune or Breath of the Wild where a tiny hero faces a massive horizon.' },
+        liubai: { tag: 'Chinese Scroll · Marker C3', color: 'text-seal', title: 'Liubai (留白) — The Active Void', desc: 'Unpainted silk or paper isn’t "unfinished"—it actively becomes mist, sky, or still water, inviting your imagination to complete the scene.', modern: 'Minimalist UI design (Apple, Notion, Muji): generous whitespace makes the focal point feel calm and clear.' },
+        seals: { tag: 'Chinese Scroll · Marker C4', color: 'text-seal', title: 'Red Collector Seals = Living Social History', desc: 'Over centuries, emperors, poets, and friends stamped their red cinnabar seals and added notes—turning one scroll into a multi-generational conversation.', modern: 'Likes, comments, and Stitches layering onto a post over time.' }
+      };
+
+      const hotspotPanel = document.getElementById('hotspotPanel');
+      const hotspotEls = document.querySelectorAll('.scroll-hotspot');
+      function activateHotspot(spot) {
+        const info = hotspotData[spot.dataset.spot];
+        if (!info || !hotspotPanel) return;
+        hotspotEls.forEach(el => el.classList.remove('is-active'));
+        spot.classList.add('is-active');
+        hotspotPanel.innerHTML = `
+          <div class="md:col-span-8 space-y-1.5">
+            <div class="font-mono text-[10px] uppercase tracking-[0.2em] ${info.color}">${info.tag}</div>
+            <h4 class="font-serif text-2xl sm:text-3xl font-semibold">${info.title}</h4>
+            <p class="text-sm text-ink/80 leading-relaxed">${info.desc}</p>
+          </div>
+          <div class="md:col-span-4 border-l border-ink/20 pl-5 text-xs sm:text-sm text-ink/75 leading-relaxed">
+            <span class="font-mono text-[10px] uppercase tracking-wider block text-ink/50 mb-1">Modern Echo</span>
+            ${info.modern}
+          </div>
+        `;
+      }
+      hotspotEls.forEach(spot => {
+        const coreCircle = spot.querySelectorAll('circle')[1];
+        if (coreCircle) coreCircle.classList.add('hotspot-core');
+        spot.setAttribute('tabindex', '0');
+        spot.setAttribute('role', 'button');
+        const spotInfo = hotspotData[spot.dataset.spot];
+        if (spotInfo) spot.setAttribute('aria-label', `${spotInfo.tag}: ${spotInfo.title}`);
+        spot.addEventListener('click', () => activateHotspot(spot));
+        spot.addEventListener('keydown', (e) => {
+          if (e.key === 'Enter' || e.key === ' ') {
+            e.preventDefault();
+            activateHotspot(spot);
+          }
+        });
+      });
+      const defaultSpot = document.querySelector('.scroll-hotspot[data-spot="poem"]');
+      if (defaultSpot) defaultSpot.classList.add('is-active');
+
+      const xrayInsights = {
+        '1': {
+          low: '<strong>Pure Masterpieces:</strong> Inspect Raphael’s Renaissance fresco and Guo Xi’s Northern Song hanging scroll side by side. Slide right to overlay their spatial geometry.',
+          mid: '<strong>Partial X-Ray:</strong> Raphael’s floor tiles and arches lock onto one bullseye between Plato and Aristotle, while Guo Xi stacks three viewpoints vertically.',
+          high: '<strong>Full X-Ray:</strong> 1 fixed mathematical vanishing point (Western) vs. an S-curve hiking journey through High, Deep, and Level distances (Chinese).'
+        },
+        '2': {
+          low: '<strong>Pure Masterpieces:</strong> Compare Caravaggio’s dramatic oil canvas with Liang Kai’s splashed-ink paper scroll. Slide right to see light vs. brushwork.',
+          mid: '<strong>Partial X-Ray:</strong> Caravaggio slices darkness with one diagonal spotlight beam, while Liang Kai uses rapid calligraphic ink rhythm with zero cast shadows.',
+          high: '<strong>Full X-Ray:</strong> Directional Baroque Tenebrism sculpting 3D faces vs. fearless one-take wet/dry ink energy.'
+        },
+        '3': {
+          low: '<strong>Pure Masterpieces:</strong> Compare Van Eyck’s microscopic oil precision with Ma Yuan’s Song Dynasty silk album leaf. Slide right to compare human scale and negative space.',
+          mid: '<strong>Partial X-Ray:</strong> Humans fill ~80% of Van Eyck’s packed interior, while Ma Yuan tucks a tiny scholar into one corner to leave ~60% open Liubai void.',
+          high: '<strong>Full X-Ray:</strong> Edge-to-edge optical oil glazing &amp; human prominence vs. diagonal one-corner balance, sky poetry, and luminous empty space.'
+        }
+      };
+
+      document.querySelectorAll('.xray-slider').forEach(slider => {
+        const group = slider.dataset.xrayGroup;
+        const overlays = document.querySelectorAll(`.xray-overlay[data-xray-group="${group}"]`);
+        const labelEl = document.getElementById(`xrayLabel${group}`);
+        const insightEl = document.getElementById(`xrayInsight${group}`);
+        const applyXray = (val) => {
+          overlays.forEach(ov => { ov.style.opacity = (val / 100).toFixed(2); });
+          if (labelEl) labelEl.textContent = val <= 10 ? `${val}% Pure Art` : val < 75 ? `${val}% Partial` : `${val}% Full X-Ray`;
+          if (insightEl && xrayInsights[group]) insightEl.innerHTML = val <= 15 ? xrayInsights[group].low : val < 75 ? xrayInsights[group].mid : xrayInsights[group].high;
+        };
+        slider.addEventListener('input', (e) => applyXray(Number(e.target.value)));
+        applyXray(Number(slider.value));
+      });
+
+      /* ---------------------------------------------------------
+         5. CHAPTER 5: MODERN FILTER & CONCEPT-TO-PHOTO X-RAY
+         --------------------------------------------------------- */
+      const filterBtns = document.querySelectorAll('.filter-btn');
+      const modernCards = document.querySelectorAll('.modern-card');
+      filterBtns.forEach(btn => {
+        btn.addEventListener('click', () => {
+          const f = btn.dataset.filter;
+          filterBtns.forEach(b => { b.className = 'filter-btn pb-1 border-b border-transparent text-ink/50 hover:text-ink transition'; });
+          btn.className = 'filter-btn pb-1 border-b border-ink text-ink font-medium transition';
+          modernCards.forEach(card => card.classList.toggle('hidden', f !== 'all' && card.dataset.category !== f));
+        });
+      });
+
+      const modernXraySlider = document.getElementById('modernXraySlider');
+      const modernXrayInsight = document.getElementById('modernXrayInsight');
+      const modernConceptSvgs = document.querySelectorAll('.modern-concept-svg');
+      const modernPhotoCredits = document.querySelectorAll('.modern-photo-credit');
+      const modernPresetBtns = document.querySelectorAll('.modern-preset-btn');
+
+      function updateModernXray(val) {
+        modernConceptSvgs.forEach(svg => { svg.style.opacity = ((100 - val) / 100).toFixed(2); });
+        modernPhotoCredits.forEach(el => { el.style.opacity = val >= 20 ? ((val - 20) / 80).toFixed(2) : '0'; });
+        modernPresetBtns.forEach(btn => {
+          const isActive = Math.abs(val - Number(btn.dataset.modernPreset)) <= 10;
+          btn.className = isActive
+            ? 'modern-preset-btn text-seal font-semibold underline underline-offset-4 transition'
+            : 'modern-preset-btn text-ink/55 hover:text-ink transition';
+        });
+        if (modernXrayInsight) {
+          modernXrayInsight.innerHTML = val <= 15
+            ? '<strong>Conceptual Blueprints:</strong> Clean simplified diagrams highlighting the core visual contrast. Slide right to reveal real-world photos.'
+            : val < 85
+              ? `<strong>${val}% X-Ray Blend:</strong> See how the conceptual blueprint maps directly onto real 3D renders, architecture, film lighting, and calligraphy.`
+              : '<strong>100% Real-World Photos:</strong> Actual 3D renders, architecture, cinema lighting, scrolls, and photography (with Creative Commons &amp; Public Domain attributions).';
+        }
+      }
+
+      if (modernXraySlider) {
+        modernXraySlider.addEventListener('input', (e) => updateModernXray(Number(e.target.value)));
+        modernPresetBtns.forEach(btn => btn.addEventListener('click', () => {
+          const v = Number(btn.dataset.modernPreset);
+          modernXraySlider.value = v;
+          syncRangeFill(modernXraySlider);
+          updateModernXray(v);
+        }));
+        updateModernXray(Number(modernXraySlider.value));
+      }
+
+      /* ---------------------------------------------------------
+         5B. LIVE COLORED FILL FOR ALL RANGE SLIDERS
+         --------------------------------------------------------- */
+      function syncRangeFill(el) {
+        if (!el) return;
+        const min = Number(el.min || 0);
+        const max = Number(el.max || 100);
+        const val = Number(el.value || 0);
+        const pct = max > min ? ((val - min) / (max - min)) * 100 : 0;
+        el.style.setProperty('--fill', `${pct}%`);
+      }
+
+      document.querySelectorAll('input[type="range"]').forEach(slider => {
+        syncRangeFill(slider);
+        slider.addEventListener('input', () => syncRangeFill(slider));
+      });
+      if (btnWestPersp) btnWestPersp.addEventListener('click', () => syncRangeFill(perspMorphSlider));
+      if (btnEastPersp) btnEastPersp.addEventListener('click', () => syncRangeFill(perspMorphSlider));
+
+      /* ---------------------------------------------------------
+         6. CHAPTER 6: PRIVATE IN-BROWSER AESTHETIC ANALYZER
+         --------------------------------------------------------- */
+      const artFileInput = document.getElementById('artFileInput');
+      const uploadDropzone = document.getElementById('uploadDropzone');
+      const analyzerDisplayCanvas = document.getElementById('analyzerDisplayCanvas');
+      const analyzerEmptyState = document.getElementById('analyzerEmptyState');
+      const analyzerPreviewWrap = document.getElementById('analyzerPreviewWrap');
+      const analyzerResults = document.getElementById('analyzerResults');
+      const importInkBtn = document.getElementById('importInkBtn');
+      const importOilBtn = document.getElementById('importOilBtn');
+      let analyzedBuffers = { original: null, edges: null, chiaroscuro: null, w: 0, h: 0 };
+
+      function renderAnalyzerLens(lens) {
+        document.querySelectorAll('.lens-btn').forEach(btn => {
+          const active = btn.dataset.lens === lens;
+          btn.className = active
+            ? 'lens-btn pb-0.5 border-b border-ink text-ink font-medium transition'
+            : 'lens-btn pb-0.5 border-b border-transparent text-ink/50 hover:text-ink transition';
+        });
+        const imgData = analyzedBuffers[lens];
+        if (!imgData || !analyzerDisplayCanvas) return;
+        analyzerDisplayCanvas.width = analyzedBuffers.w;
+        analyzerDisplayCanvas.height = analyzedBuffers.h;
+        analyzerDisplayCanvas.getContext('2d').putImageData(imgData, 0, 0);
+      }
+
+      document.querySelectorAll('.lens-btn').forEach(btn => btn.addEventListener('click', () => renderAnalyzerLens(btn.dataset.lens)));
+
+      function analyzeImageSource(sourceEl, srcWidth, srcHeight) {
+        try {
+          const maxDim = 260;
+          const scale = Math.min(maxDim / Math.max(srcWidth, 1), maxDim / Math.max(srcHeight, 1), 1);
+          const w = Math.max(Math.round(srcWidth * scale), 16);
+          const h = Math.max(Math.round(srcHeight * scale), 16);
+
+          const off = document.createElement('canvas');
+          off.width = w; off.height = h;
+          const ctx = off.getContext('2d');
+          ctx.drawImage(sourceEl, 0, 0, w, h);
+
+          const origData = ctx.getImageData(0, 0, w, h);
+          const data = origData.data;
+          const n = w * h;
+          const lum = new Float32Array(n);
+          const hist = new Uint32Array(256);
+          let satSum = 0, darkPixels = 0, brightPixels = 0;
+
+          for (let i = 0; i < n; i++) {
+            const idx = i * 4;
+            const r = data[idx] / 255, g = data[idx + 1] / 255, b = data[idx + 2] / 255;
+            const l = 0.299 * r + 0.587 * g + 0.114 * b;
+            lum[i] = l;
+            hist[Math.min(255, Math.max(0, Math.round(l * 255)))]++;
+            if (l < 0.22) darkPixels++;
+            if (l > 0.78) brightPixels++;
+            const maxC = Math.max(r, g, b), minC = Math.min(r, g, b);
+            satSum += maxC === 0 ? 0 : (maxC - minC) / maxC;
+          }
+
+          let cum = 0, p10 = 0, p90 = 255;
+          for (let v = 0; v < 256; v++) {
+            cum += hist[v];
+            if (cum >= n * 0.1 && p10 === 0) p10 = v;
+            if (cum >= n * 0.9) { p90 = v; break; }
+          }
+          const dynamicRange = (p90 - p10) / 255;
+          const darkRatio = darkPixels / n;
+          const avgSat = satSum / n;
+
+          const blockSize = 8;
+          let totalBlocks = 0, calmBlocks = 0;
+          for (let by = 0; by + blockSize <= h; by += blockSize) {
+            for (let bx = 0; bx + blockSize <= w; bx += blockSize) {
+              let sum = 0, sumSq = 0;
+              for (let dy = 0; dy < blockSize; dy++) {
+                for (let dx = 0; dx < blockSize; dx++) {
+                  const val = lum[(by + dy) * w + (bx + dx)];
+                  sum += val; sumSq += val * val;
+                }
+              }
+              const mean = sum / (blockSize * blockSize);
+              if (Math.sqrt(Math.max(0, sumSq / (blockSize * blockSize) - mean * mean)) < 0.045) calmBlocks++;
+              totalBlocks++;
+            }
+          }
+          const liubaiRatio = totalBlocks > 0 ? calmBlocks / totalBlocks : 0;
+
+          const edgeImg = ctx.createImageData(w, h);
+          const chiarImg = ctx.createImageData(w, h);
+          // Pre-fill every pixel (including outer 1px border) so no transparent rim appears
+          for (let i = 0; i < n; i++) {
+            const idx = i * 4;
+            edgeImg.data[idx] = 245; edgeImg.data[idx + 1] = 240; edgeImg.data[idx + 2] = 228; edgeImg.data[idx + 3] = 255;
+            const lv = lum[i];
+            if (lv > 0.75) { chiarImg.data[idx] = 248; chiarImg.data[idx + 1] = 216; chiarImg.data[idx + 2] = 132; }
+            else if (lv < 0.25) { chiarImg.data[idx] = 18; chiarImg.data[idx + 1] = 24; chiarImg.data[idx + 2] = 44; }
+            else { const m = Math.round(lv * 190); chiarImg.data[idx] = m; chiarImg.data[idx + 1] = m; chiarImg.data[idx + 2] = Math.round(m * 1.05); }
+            chiarImg.data[idx + 3] = 255;
+          }
+          let strongEdges = 0;
+          for (let y = 1; y < h - 1; y++) {
+            for (let x = 1; x < w - 1; x++) {
+              const i = y * w + x;
+              const gx = -lum[i - w - 1] + lum[i - w + 1] - 2 * lum[i - 1] + 2 * lum[i + 1] - lum[i + w - 1] + lum[i + w + 1];
+              const gy = -lum[i - w - 1] - 2 * lum[i - w] - lum[i - w + 1] + lum[i + w - 1] + 2 * lum[i + w] + lum[i + w + 1];
+              const mag = Math.min(1, Math.hypot(gx, gy) * 0.75);
+              if (mag > 0.22) strongEdges++;
+              const idx = i * 4;
+              const inkVal = Math.round((1 - mag) * 245);
+              edgeImg.data[idx] = inkVal; edgeImg.data[idx + 1] = Math.round(inkVal * 0.98); edgeImg.data[idx + 2] = Math.round(inkVal * 0.93); edgeImg.data[idx + 3] = 255;
+            }
+          }
+
+          analyzedBuffers = { original: origData, edges: edgeImg, chiaroscuro: chiarImg, w, h };
+
+          const eastSpaceScore = Math.round(Math.min(100, Math.max(0, liubaiRatio * 125)));
+          const eastPaletteScore = Math.round(Math.min(100, Math.max(0, (1 - avgSat * 1.65) * 100)));
+          const eastLightScore = Math.round(Math.min(100, Math.max(0, (1 - Math.min(1, dynamicRange * 0.75 + darkRatio * 0.95)) * 100)));
+          const eastLineScore = Math.round(Math.min(100, Math.max(0, (strongEdges / Math.max(n, 1)) * 240 + (brightPixels / n) * 45)));
+          const eastTotal = Math.round(eastSpaceScore * 0.30 + eastPaletteScore * 0.30 + eastLightScore * 0.25 + eastLineScore * 0.15);
+          const westTotal = 100 - eastTotal;
+
+          analyzerEmptyState.classList.add('hidden');
+          analyzerPreviewWrap.classList.remove('hidden');
+          analyzerResults.classList.remove('hidden');
+          renderAnalyzerLens('original');
+
+          document.getElementById('westPctLabel').textContent = `${westTotal}%`;
+          document.getElementById('eastPctLabel').textContent = `${eastTotal}%`;
+          document.getElementById('westBarFill').style.width = `${westTotal}%`;
+          document.getElementById('eastBarFill').style.width = `${eastTotal}%`;
+          document.getElementById('analyzerSplitNumbers').textContent = `${westTotal}W · ${eastTotal}E`;
+
+          const badgeEl = document.getElementById('analyzerBadge');
+          const verdictEl = document.getElementById('analyzerVerdict');
+          const adviceEl = document.getElementById('analyzerAdvice');
+
+          if (eastTotal >= 62) {
+            badgeEl.className = 'font-mono text-[10px] uppercase tracking-[0.2em] block mb-1 text-seal';
+            badgeEl.textContent = 'Eastern-Influenced';
+            verdictEl.textContent = 'Song Dynasty Poetic Minimalist';
+            adviceEl.innerHTML = '<strong>Why:</strong> Generous calm space (<em>Liubai</em>), restrained tones, or crisp ink-like contours give this the meditative spirit of a Chinese scroll.';
+          } else if (westTotal >= 62) {
+            badgeEl.className = 'font-mono text-[10px] uppercase tracking-[0.2em] block mb-1 text-ultramarine';
+            badgeEl.textContent = 'Western-Influenced';
+            verdictEl.textContent = 'Renaissance & Baroque Realist';
+            adviceEl.innerHTML = '<strong>Why:</strong> Rich saturation, dramatic shadow-to-highlight contrast (<em>Chiaroscuro</em>), and edge-to-edge detail give this classic Western optical depth.';
+          } else {
+            badgeEl.className = 'font-mono text-[10px] uppercase tracking-[0.2em] block mb-1 text-ink/60';
+            badgeEl.textContent = 'Balanced Fusion';
+            verdictEl.textContent = 'Modern Visual Fusionist';
+            adviceEl.innerHTML = '<strong>Why:</strong> Your image sits right where modern cinema, anime, and editorial photography live—blending Western tonal depth with Eastern breathing room.';
+          }
+
+          const metrics = [
+            { label: 'Breathing Room (Liubai vs. Full Fill)', eastScore: eastSpaceScore, detail: eastSpaceScore >= 55 ? `${Math.round(liubaiRatio * 100)}% calm open space — echoes Chinese active void.` : `${Math.round((1 - liubaiRatio) * 100)}% densely filled frame — Western edge-to-edge immersion.` },
+            { label: 'Palette (Ink Restraint vs. Oil Chroma)', eastScore: eastPaletteScore, detail: eastPaletteScore >= 55 ? 'Muted / monochrome tones — aligns with ink restraint.' : 'Rich chroma — echoes Western oil pigments and glazes.' },
+            { label: 'Lighting (Even Glow vs. Chiaroscuro)', eastScore: eastLightScore, detail: eastLightScore >= 55 ? 'Balanced illumination — timeless rather than spotlighted.' : 'Strong dark shadows & bright highlights — Baroque Chiaroscuro.' },
+            { label: 'Structure (Calligraphic Line vs. Tonal Volume)', eastScore: eastLineScore, detail: eastLineScore >= 55 ? 'Clear linear contours against open ground.' : 'Smooth tonal gradients modeling 3D volume.' }
+          ];
+
+          document.getElementById('metricBreakdown').innerHTML = metrics.map(m => `
+            <div class="space-y-1">
+              <div class="flex items-center justify-between font-mono text-[10px] uppercase">
+                <span class="text-ink/80">${m.label}</span>
+                <span class="${m.eastScore >= 50 ? 'text-seal' : 'text-ultramarine'}">${m.eastScore >= 50 ? `${m.eastScore}% East` : `${100 - m.eastScore}% West`}</span>
+              </div>
+              <div class="w-full h-1.5 bg-ink/10 overflow-hidden">
+                <div class="h-full ${m.eastScore >= 50 ? 'bg-seal' : 'bg-ultramarine'} transition-all duration-500" style="width: ${m.eastScore >= 50 ? m.eastScore : (100 - m.eastScore)}%"></div>
+              </div>
+              <p class="text-[11px] text-ink/60">${m.detail}</p>
+            </div>
+          `).join('');
+        } catch (err) { console.error('Analyzer error:', err); }
+      }
+
+      const uploadErrorMsg = document.getElementById('uploadErrorMsg');
+      function showUploadError(msg) {
+        if (!uploadErrorMsg) return;
+        if (msg) {
+          uploadErrorMsg.textContent = msg;
+          uploadErrorMsg.classList.remove('hidden');
+        } else {
+          uploadErrorMsg.textContent = '';
+          uploadErrorMsg.classList.add('hidden');
+        }
+      }
+
+      function handleUploadedFile(file) {
+        if (!file) return;
+        if (!file.type || !file.type.startsWith('image/')) {
+          showUploadError('Please upload an image file (JPG, PNG, or WEBP).');
+          return;
+        }
+        showUploadError('');
+        const reader = new FileReader();
+        reader.onload = (ev) => {
+          const img = new Image();
+          img.onload = () => analyzeImageSource(img, img.naturalWidth, img.naturalHeight);
+          img.onerror = () => showUploadError('Could not read that image. Please try another file.');
+          img.src = ev.target.result;
+        };
+        reader.readAsDataURL(file);
+      }
+
+      if (artFileInput) artFileInput.addEventListener('change', (e) => { if (e.target.files && e.target.files[0]) handleUploadedFile(e.target.files[0]); });
+      if (uploadDropzone) {
+        ['dragenter', 'dragover'].forEach(ev => uploadDropzone.addEventListener(ev, (e) => { e.preventDefault(); uploadDropzone.classList.add('border-seal', 'bg-paper'); }));
+        ['dragleave', 'drop'].forEach(ev => uploadDropzone.addEventListener(ev, (e) => { e.preventDefault(); uploadDropzone.classList.remove('border-seal', 'bg-paper'); }));
+        uploadDropzone.addEventListener('drop', (e) => { const f = e.dataTransfer && e.dataTransfer.files && e.dataTransfer.files[0]; if (f) handleUploadedFile(f); });
+      }
+      if (importInkBtn) importInkBtn.addEventListener('click', () => analyzeImageSource(inkDrawCanvas, inkDrawCanvas.width, inkDrawCanvas.height));
+      if (importOilBtn) importOilBtn.addEventListener('click', () => analyzeImageSource(oilDrawCanvas, oilDrawCanvas.width, oilDrawCanvas.height));
+
+      /* ---------------------------------------------------------
+         7. VISUAL INSTINCT QUIZ
+         --------------------------------------------------------- */
+      const quizQuestions = [
+        { q: '01 — You are photographing mountains. What is your go-to shot?', options: [{ text: 'One crisp golden-hour frame with dramatic directional light and sharp depth.', type: 'west' }, { text: 'A misty, quiet sequence of small details that capture the mood.', type: 'east' }] },
+        { q: '02 — Working on an essay, beat, or design—how do you create best?', options: [{ text: 'Build layer by layer, refining and polishing until it is pixel-perfect.', type: 'west' }, { text: 'Enter a flow state and capture raw energy in one fearless take.', type: 'east' }] },
+        { q: '03 — Which video game world pulls you in faster?', options: [{ text: 'Hyper-realistic 3D ray-tracing, cinematic lighting, and detailed characters.', type: 'west' }, { text: 'Stylized art direction, open horizons, and atmospheric stillness.', type: 'east' }] },
+        { q: '04 — What makes a room or website feel right to you?', options: [{ text: 'Rich textures, bold focal points, and architectural symmetry.', type: 'west' }, { text: 'Generous whitespace, clean lines, and calm breathing room.', type: 'east' }] }
+      ];
+
+      const quizContainer = document.getElementById('quizContainer');
+      const quizResult = document.getElementById('quizResult');
+      const retakeQuizBtn = document.getElementById('retakeQuizBtn');
+      let currentQ = 0, scores = { west: 0, east: 0 };
+
+      function renderQuizQuestion() {
+        if (currentQ >= quizQuestions.length) {
+          quizContainer.classList.add('hidden');
+          quizResult.classList.remove('hidden');
+          const badge = document.getElementById('resultBadge');
+          const title = document.getElementById('resultTitle');
+          const desc = document.getElementById('resultDesc');
+          const tip = document.getElementById('resultTip');
+          if (scores.west > scores.east) {
+            badge.textContent = 'Profile · Western Optical';
+            title.textContent = 'The Renaissance Architect';
+            desc.textContent = 'Your eye gravitates toward structure, clarity, dramatic lighting, and craftsmanship. Like Da Vinci or Caravaggio, you love building immersive worlds where every detail clicks into place.';
+            tip.innerHTML = '<strong>Creative Experiment:</strong> Try Chinese <em>Liubai</em>—remove 30% of the clutter from your next slide deck or layout so your focal point hits twice as hard.';
+          } else if (scores.east > scores.west) {
+            badge.textContent = 'Profile · Eastern Atmospheric';
+            title.textContent = 'The Song Dynasty Wanderer';
+            desc.textContent = 'You tune into mood, flow, and what is left unsaid. Like Guo Xi and the literati poets, you value authenticity, breathing room, and spirit over rigid perfection.';
+            tip.innerHTML = '<strong>Creative Experiment:</strong> Borrow Western <em>Chiaroscuro</em>—use one bold directional spotlight in your next photo or graphic to add instant tension.';
+          } else {
+            badge.textContent = 'Profile · East × West Hybrid';
+            title.textContent = 'The Modern Fusionist';
+            desc.textContent = 'You naturally blend both worlds—combining the structural precision of Western realism with the poetic minimalism of Chinese brushwork.';
+            tip.innerHTML = '<strong>Creative Superpower:</strong> Keep pairing structured iteration (oil) with fearless one-take flow (ink).';
+          }
+          return;
+        }
+        const item = quizQuestions[currentQ];
+        const progress = Math.round(((currentQ + 1) / quizQuestions.length) * 100);
+        quizContainer.innerHTML = `
+          <div class="flex items-center justify-between font-mono text-[10px] uppercase tracking-wider text-ink/55">
+            <span>Question ${currentQ + 1} / ${quizQuestions.length}</span>
+            <span>${progress}%</span>
+          </div>
+          <div class="w-full h-[2px] bg-ink/12 overflow-hidden">
+            <div class="h-full bg-seal transition-all duration-300" style="width: ${progress}%"></div>
+          </div>
+          <h3 class="font-serif text-2xl sm:text-3xl font-semibold pt-2">${item.q}</h3>
+          <div class="space-y-3">
+            ${item.options.map(opt => `
+              <button type="button" data-type="${opt.type}" class="quiz-opt w-full text-left py-4 px-5 border border-ink/20 hover:border-seal hover:bg-mist/55 transition text-sm sm:text-base text-ink/85">
+                ${opt.text}
+              </button>
+            `).join('')}
+          </div>
+        `;
+        quizContainer.querySelectorAll('.quiz-opt').forEach(btn => {
+          btn.addEventListener('click', () => { scores[btn.dataset.type]++; currentQ++; renderQuizQuestion(); });
+        });
+      }
+
+      if (retakeQuizBtn) {
+        retakeQuizBtn.addEventListener('click', () => {
+          currentQ = 0; scores = { west: 0, east: 0 };
+          quizResult.classList.add('hidden');
+          quizContainer.classList.remove('hidden');
+          renderQuizQuestion();
+        });
+      }
+
+      /* ---------------------------------------------------------
+         8. LIGHTBOX MODAL FOR REAL MASTERPIECES
+         --------------------------------------------------------- */
+      const artLightbox = document.getElementById('artLightbox');
+      const lightboxImg = document.getElementById('lightboxImg');
+      const lightboxTitle = document.getElementById('lightboxTitle');
+      const lightboxCaption = document.getElementById('lightboxCaption');
+      const closeLightboxBtn = document.getElementById('closeLightboxBtn');
+
+      function closeLightbox() {
+        artLightbox.classList.add('hidden');
+        document.body.style.overflow = '';
+      }
+      document.querySelectorAll('.lightbox-trigger').forEach(trigger => {
+        trigger.addEventListener('click', () => {
+          const img = trigger.querySelector('img');
+          if (!img) return;
+          lightboxImg.src = img.src;
+          lightboxImg.alt = trigger.dataset.title || '';
+          lightboxTitle.textContent = trigger.dataset.title || '';
+          lightboxCaption.textContent = trigger.dataset.caption || '';
+          artLightbox.classList.remove('hidden');
+          document.body.style.overflow = 'hidden';
+          if (closeLightboxBtn) closeLightboxBtn.focus();
+        });
+      });
+      if (closeLightboxBtn) closeLightboxBtn.addEventListener('click', closeLightbox);
+      if (artLightbox) artLightbox.addEventListener('click', (e) => { if (e.target === artLightbox) closeLightbox(); });
+      window.addEventListener('keydown', (e) => { if (e.key === 'Escape' && artLightbox && !artLightbox.classList.contains('hidden')) closeLightbox(); });
+
+      /* ---------------------------------------------------------
+         9. INITIALIZE ALL MODULES ON LOAD & RESIZE
+         --------------------------------------------------------- */
+      function initAll() {
+        renderHeroSlide(0);
+        setHeroCurtain(42);
+        updatePerspUI(0);
+        drawPerspectiveLab();
+        drawChiaroscuro();
+        drawBrushwork();
+        initInkSandbox();
+        initOilSandbox();
+        renderQuizQuestion();
+        document.querySelectorAll('input[type="range"]').forEach(syncRangeFill);
+      }
+
+      let resizeTimer;
+      window.addEventListener('resize', () => {
+        clearTimeout(resizeTimer);
+        resizeTimer = setTimeout(() => {
+          drawPerspectiveLab();
+          drawChiaroscuro();
+          drawBrushwork();
+        }, 150);
+      });
+
+      window.addEventListener('load', initAll);
+    })();
+  </script>
+</body>
+</html>
