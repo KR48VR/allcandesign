@@ -492,12 +492,47 @@ body.tab13 #ctl button:hover{background:#B9562A;color:#fff}
 #tabs .lg{display:inline}#tabs .sh{display:none}
 #t2,#t3,#t4,#t5,#t6,#t7,#t8,#t9{top:0;left:240px}
 }
+/* ===== TAB 14: Finding Shakespeare in a haystack (same frame, tracker and controls as tabs 12 and 13) ===== */
+#t14{position:fixed;top:56px;left:0;right:0;bottom:52px;display:none;z-index:8;overflow:auto;background:linear-gradient(#faeee4,#e6c9d0);font-family:NS,-apple-system,'Segoe UI',Roboto,sans-serif;color:#2b1d16}
+body.tab14 #t14{display:block}
+body.tab14 #stage{visibility:hidden}
+body.tab14{background:#f3ddd6}
+body.tab14 #ctl{opacity:1}
+body.tab14 #ctl button{background:#fff;border:1.5px solid #B9562A;color:#B9562A;font-weight:700;padding:7px 12px}
+body.tab14 #ctl button:hover{background:#B9562A;color:#fff}
+#t14in{max-width:880px;margin:0 auto;padding:8px 14px 24px}
+#t14 h1{font-size:22px;text-align:center;margin:6px 0 4px}
+#t14 .sub{text-align:center;color:#6b4a3a;font-size:16px;margin:0 0 14px;line-height:1.45}
+#t14 .trk button.sg{font:inherit;text-align:left;cursor:pointer;background:#fff;transition:transform .12s,box-shadow .12s}
+#t14 .trk button.sg:hover{transform:translateY(-2px);box-shadow:0 3px 10px rgba(0,0,0,.15)}
+#t14 .trk button:focus-visible{outline:3px solid #c0562b;outline-offset:2px}
+#t14 .trk button.sg.cur{box-shadow:0 0 0 3px #c0562b;transform:translateY(-1px)}
+#t14 .frame{border-top:6px solid #B9562A}
+#t14 .frame h2{font-size:20px}
+#t14 .frame h3{font-size:16px;margin:16px 0 8px;color:#B9562A}
+#t14 .frame p{margin:0 0 12px}
+#t14 .frame p:last-child{margin-bottom:0}
+#t14 .frame p.ex{margin:0 0 4px;font-size:12.5px;font-weight:700;letter-spacing:.04em;text-transform:uppercase;color:#B9562A}
+#t14 p.small{font-size:13px;line-height:1.4;color:#6b4a3a}
+#t14 p.note{border:1.5px dashed #B9562A;border-radius:12px;padding:10px 14px;background:#fffaf6;font-size:14.5px;line-height:1.5}
+#t14 ol.lessons{margin:4px 0 12px;padding-left:1.4em}
+#t14 ol.lessons li{margin:0 0 10px;line-height:1.55}
+#t14 figure.shot{margin:14px 0}
+#t14 figure.shot img{max-width:100%;max-height:min(560px,70vh);width:auto;height:auto;display:block;margin-left:auto;margin-right:auto;border-radius:10px;border:0;box-shadow:inset 0 0 0 1px #e3c4b6;background:#fff}
+#t14 figure.shot a{display:block}
+#t14 figure.shot figcaption{font-size:13px;line-height:1.4;color:#6b4a3a;margin-top:6px}
+#t14 .outs{margin-top:4px}
+#t14 a.out{font:700 15px NS,sans-serif;display:inline-block;margin:0 8px 8px 0;border:1.5px solid #B9562A;background:#fff;color:#B9562A;border-radius:999px;padding:9px 16px;text-decoration:none;cursor:pointer}
+#t14 a.out:hover{background:#B9562A;color:#fff}
+#t14 a.out:focus-visible{outline:3px solid #c0562b;outline-offset:2px}
+@media(min-width:601px){#t14{top:0;left:240px}}
+
 </style></head><body><div id="stage"><div id="cap"></div><div id="phone"><div id="screen">
 <div id="view"><div id="chat"></div></div>
 <div id="hdr"><div class="time">11:30</div><div class="batt"></div><div class="circ" style="left:30px">&#x2039;</div><div class="pill"><div class="av"></div><span id="who">Promi</span></div><div class="circ" style="right:30px;font-size:30px">•••</div></div>
 <div id="bar"><div id="plus">+</div><div id="inp" class="ph"><span>Ask Promi</span></div><div id="mic"></div><div id="voice">|ıl|ı</div></div>
 </div></div><div id="end"><div>Refining our practices<br>together</div></div></div>
-<div id="tabs" role="tablist"><button id="tb1" class="on" role="tab" aria-selected="true">1 &middot; <span class="lg">Refining practices</span><span class="sh">Practices</span></button><button id="tb2" role="tab" aria-selected="false">2 &middot; <span class="lg">Tech support tickets</span><span class="sh">Tickets</span></button><button id="tb3" role="tab" aria-selected="false">3 &middot; <span class="lg">PPT to PDF cleanup</span><span class="sh">Cleanup</span></button><button id="tb4" role="tab" aria-selected="false">4 &middot; <span class="lg">Search Console setup</span><span class="sh">Search</span></button><button id="tb5" role="tab" aria-selected="false">5 &middot; <span class="lg">Meeting note-taker</span><span class="sh">Notes</span></button><button id="tb6" role="tab" aria-selected="false">6 &middot; <span class="lg">Retiring a room</span><span class="sh">Room</span></button><button id="tb7" role="tab" aria-selected="false">7 &middot; <span class="lg">Write to us</span><span class="sh">Write</span></button><button id="tb8" role="tab" aria-selected="false">8 &middot; <span class="lg">One Day</span><span class="sh">One Day</span></button><button id="tb9" role="tab" aria-selected="false">9 &middot; <span class="lg">Spam into strategy</span><span class="sh">Spam</span></button><button id="tb10" role="tab" aria-selected="false">10 &middot; <span class="lg">Write, don’t just collect</span><span class="sh">Distil</span></button><button id="tb11" role="tab" aria-selected="false">11 &middot; <span class="lg">Expand our lenses</span><span class="sh">Lenses</span></button><button id="tb12" role="tab" aria-selected="false">12 &middot; <span class="lg">The idea, remembered</span><span class="sh">Remembered</span></button><button id="tb13" role="tab" aria-selected="false">13 &middot; <span class="lg">Downloading 10 years of CPF statements</span><span class="sh">CPF</span></button></div>
+<div id="tabs" role="tablist"><button id="tb1" class="on" role="tab" aria-selected="true">1 &middot; <span class="lg">Refining practices</span><span class="sh">Practices</span></button><button id="tb2" role="tab" aria-selected="false">2 &middot; <span class="lg">Tech support tickets</span><span class="sh">Tickets</span></button><button id="tb3" role="tab" aria-selected="false">3 &middot; <span class="lg">PPT to PDF cleanup</span><span class="sh">Cleanup</span></button><button id="tb4" role="tab" aria-selected="false">4 &middot; <span class="lg">Search Console setup</span><span class="sh">Search</span></button><button id="tb5" role="tab" aria-selected="false">5 &middot; <span class="lg">Meeting note-taker</span><span class="sh">Notes</span></button><button id="tb6" role="tab" aria-selected="false">6 &middot; <span class="lg">Retiring a room</span><span class="sh">Room</span></button><button id="tb7" role="tab" aria-selected="false">7 &middot; <span class="lg">Write to us</span><span class="sh">Write</span></button><button id="tb8" role="tab" aria-selected="false">8 &middot; <span class="lg">One Day</span><span class="sh">One Day</span></button><button id="tb9" role="tab" aria-selected="false">9 &middot; <span class="lg">Spam into strategy</span><span class="sh">Spam</span></button><button id="tb10" role="tab" aria-selected="false">10 &middot; <span class="lg">Write, don’t just collect</span><span class="sh">Distil</span></button><button id="tb11" role="tab" aria-selected="false">11 &middot; <span class="lg">Expand our lenses</span><span class="sh">Lenses</span></button><button id="tb12" role="tab" aria-selected="false">12 &middot; <span class="lg">The idea, remembered</span><span class="sh">Remembered</span></button><button id="tb13" role="tab" aria-selected="false">13 &middot; <span class="lg">Downloading 10 years of CPF statements</span><span class="sh">CPF</span></button><button id="tb14" role="tab" aria-selected="false">14 &middot; <span class="lg">Finding Shakespeare in a haystack</span><span class="sh">Shakespeare</span></button></div>
 <div id="t3"><div id="t2in"><div id="t3list"></div></div></div>
 <div id="t4"><div id="t4in"><div id="t4list"></div></div></div>
 <div id="t5"><div id="t5in"><div id="t5list"></div></div></div>
@@ -530,6 +565,7 @@ body.tab13 #ctl button:hover{background:#B9562A;color:#fff}
 <div id="t11"><div id="t11in"><div id="t11list"></div></div></div>
 <div id="t12"><div id="t12in"><div id="t12list"></div></div></div>
 <div id="t13"><div id="t13in"><div id="t13list"></div></div></div>
+<div id="t14"><div id="t14in"><div id="t14list"></div></div></div>
 <div id="t2"><div id="t2in"><div id="t2pick" role="toolbar" aria-label="Choose a ticket example"></div><div id="t2list"></div></div></div>
 <div id="ctl"><button id="bR" title="Restart (Home / R)">&#8634; Restart</button><button id="bB" title="Back (Left)">&#8249; Back</button><span id="cnt"></span><button id="bN" title="Next (Right / Space)">Next &#8250;</button></div>
 <script>
@@ -1388,4 +1424,75 @@ document.getElementById('tb13').onclick=()=>setTab(13);
  bN.onclick=e=>TAB==13?t13next():n12(e);bB.onclick=e=>TAB==13?t13prev():b12(e);bR.onclick=e=>TAB==13?t13go(0):r12(e)}
 document.getElementById('t13').addEventListener('click',e=>e.stopPropagation());
 addEventListener('keydown',e=>{if(e.shiftKey||e.ctrlKey||e.metaKey||e.altKey)return;if(TAB!=13)return;e.stopImmediatePropagation();if(/^[1-9]$/.test(e.key)){e.preventDefault();setTab(+e.key)}else t13key(e)},true);
+/* ===== TAB 14: Finding Shakespeare in a haystack =====
+   Five screens: the site and what it shows, the Overview, the Full workflow, What changes, and what the site shows about humans and AI.
+   Screenshots are captures of the live site. Same tracker, frame and controls as tabs 12 and 13. */
+const T14SUB = "An interactive site that walks through how historian Benjamin Breen and AI found a 1593 lawsuit naming the young Shakespeare.";
+const T14L = {
+  site:{href:"https://finding-shakespeare-human-ai.design-ai-te-0302.chatgpt.site", label:"Open the Finding Shakespeare site"},
+  essay:{href:"https://resobscura.substack.com/p/finding-shakespeare-in-a-haystack", label:"Breen’s essay (Res Obscura, 16 Dec 2026)"}
+};
+const T14 = [
+  {ex:"A ChatGPT Site · screenshots taken 19 Dec 2026", track:"The site", h:"1. The site", flow:[
+    {k:"p", t:"Finding Shakespeare · Humans and AI is an interactive site built on Benjamin Breen’s essay “Finding Shakespeare in a haystack” (16 Dec 2026). In it, Breen tells how he used AI on Glyph Machina, a searchable, machine-read copy of English court records, to find a 1593 lawsuit that names the young William Shakespeare alongside the actor Richard Burbage."},
+    {k:"p", t:"The cover asks: “How did Benjamin Breen and AI narrow 54,132 lines of court records to 39 leads and uncover a lawsuit from 1593?” A line at the bottom answers a second question: “Did AI ever work independently? No. In Breen’s account, every AI task followed a human assignment or guidance.”"},
+    {k:"shots", shots:[{src:"tab14/01-cover.jpg", alt:"The cover of the Finding Shakespeare site: the title Finding Shakespeare in a haystack over faded images of old handwritten court records, the question about 54,132 lines and 39 leads, an Explore the investigation button, and the line Did AI ever work independently? No.", cap:"The cover of the site."}]},
+    {k:"links", items:["site","essay"]},
+    {k:"p", t:"Behind the cover are three diagrams, picked from the controls on the left: 1 Overview, 2 Full workflow and 3 What changes. Each one is revealed step by step with Reveal next, Back and Restart, and each can also be played as a video."}
+  ]},
+  {track:"Overview", h:"2. Overview: one investigation, two ways to describe it", flow:[
+    {k:"p", t:"The Overview builds up in 9 steps. It has seven rows, and each row names who did that step with a role badge, what happened in research terms, and the evidence from the search. Side arrows mark where the search went back: “Search again”, and “Recheck? If unsure”."},
+    {k:"shots", shots:[{src:"tab14/02-overview.jpg", alt:"The Overview diagram at step 9 of 9, titled One investigation, two ways to describe it. Seven numbered rows run from Find Shakespeare in court records to Check who else had found the case, each with a role badge and a note on the evidence. A dark band below reads 1593, Experts confirmed the identity, Breen reported a new case. The legend lists Human alone, AI alone, AI as tool, AI as teammate and Human to human.", cap:"The Overview at step 9 of 9."}]},
+    {k:"p", t:"The rows run from the first search, through spelling variants, AI-written code to filter records, reading and translating the Latin, following leads from co-defendants, checking the reading and checking who else had found the case. The band below ends: “1593 · Experts confirmed the identity. Breen reported a new case.” A footnote says the role assignments are inferred, and that dashed lines show possible retries."}
+  ]},
+  {track:"Full workflow", h:"3. Full workflow: four loops and a result", flow:[
+    {k:"p", t:"The Full workflow lays the investigation out as a flowchart in 24 steps: three starting boxes, then Loop 1 Search and filter, Loop 2 Check identity, Loop 3 Follow leads, Loop 4 Verify claims, and Result: Assess novelty. Dashed arrows show the retries, where a “No” sends the search back to look again."},
+    {k:"shots", shots:[{src:"tab14/03-full-workflow.jpg", alt:"The Full workflow diagram with every box shown: three starting boxes across the top, then columns for Loop 1 Search and filter, Loop 2 Check identity, Loop 3 Follow leads, Loop 4 Verify claims and Result Assess novelty, with decision diamonds and dashed retry arrows.", cap:"The Full workflow with Show all."}]},
+    {k:"p", t:"Two notes on the diagram mark its limits. “The surname in the manuscript reads ‘Shakespere’”, and under The interpretation: “A joint theatre venture is plausible. The lawsuit alone cannot prove it.” The result column separates the 1593 case, which Breen reports as a previously unknown lawsuit, from a 1594 case that Munro and Powell had found independently."}
+  ]},
+  {track:"What changes", h:"4. What changes: research steps as programming steps", flow:[
+    {k:"p", t:"What changes uses the same flowchart, revealed in 20 steps in the research view, with a slider between Research, Compare and Programming. Moved to Programming, each box is relabelled in programming terms: the written guidance becomes an “Agent harness”, connecting Claude Code and Codex to the archive becomes “Initialise tools”, and the checks become “Eval 1” to “Eval 4”."},
+    {k:"shots", shots:[{src:"tab14/04-what-changes.jpg", alt:"The What changes diagram with every box shown, in the research view: starting boxes across the top and five columns of loops and results, with decision diamonds.", cap:"What changes, research view, with Show all."},
+      {src:"tab14/05-programming-labels.jpg", alt:"The What changes diagram with the slider moved to Programming: the boxes now carry programming labels such as Agent harness, Initialise tools, Generate query variants, Eval 1 Retrieval, Eval 2 Identity, Eval 3 Recursion, Eval 4 Verification and Persistent memory.", cap:"The same diagram with the slider on Programming."}]},
+    {k:"p", t:"Seen side by side, the research steps and the programming steps line up one for one. The diagram shows the same investigation described in two languages."}
+  ]},
+  {track:"Humans and AI", h:"5. What the site shows about humans and AI", flow:[
+    {k:"p", t:"Every diagram carries the same line: “AI worked under human direction throughout. It never worked independently.” The role badges make that concrete. AI tries the spellings, writes the search code, reads and translates the Latin and follows leads, while Breen sets the goal, checks key names against the handwritten record and judges the evidence, and experts confirm the identification."},
+    {k:"h3", t:"What this shows"},
+    {k:"ol", items:[
+      "Direction stays human. In the site’s reading of Breen’s account, AI did a large share of the searching and reading, but every AI task followed a human assignment or guidance.",
+      "Checking is part of the work. The loops end in human checks against the original record and in expert review, not in the AI’s own answer.",
+      "Claims stay qualified. The diagram keeps the limit of the evidence in view: a joint theatre venture is plausible, but the lawsuit alone cannot prove it.",
+      "One process, two vocabularies. Reading the research steps as programming steps (tools, evals, memory) makes the structure easier to compare with how agents are built."
+    ]},
+    {k:"links", items:["site"]},
+    {k:"p", t:"This tab went live in PR #100."}
+  ]}
+];
+let t14s=0;const t14l=document.getElementById('t14list');
+function trk14(n){return '<div class="trk">'+T14.map((s,i)=>{const done=i<n,cur=i===n;const cls=done?'d':cur?'r cur':'pd';return '<button type="button" class="sg '+cls+'" data-j="'+i+'" aria-label="'+e2('Jump to '+s.h)+'"'+(cur?' aria-current="step"':'')+'><div class="sn">'+(done?'&#10003;':i+1)+'</div><div class="sl"><b>'+e2(s.track)+'</b><span>'+(done?'Done':cur?'In progress':'Pending')+'</span></div></button>'}).join('<div class="sa">&rarr;</div>')+'</div>'}
+function t14shots(list){return (list||[]).map(s=>'<figure class="shot"><a href="'+s.src+'" target="_blank" rel="noopener" title="Open full size"><img src="'+s.src+'" alt="'+e2(s.alt)+'" loading="lazy"></a><figcaption>'+e2(s.cap)+' Tap or click the image to see it full size.</figcaption></figure>').join('')}
+function t14a(key){const L=T14L[key];return '<a class="out" href="'+L.href+'" target="_blank" rel="noopener">'+e2(L.label)+'</a>'}
+function t14flow(flow){let html='';(flow||[]).forEach(b=>{
+  if(b.k==='p')html+='<p'+(b.c?' class="'+b.c+'"':'')+'>'+e2(b.t)+'</p>';
+  else if(b.k==='h3')html+='<h3>'+e2(b.t)+'</h3>';
+  else if(b.k==='ol')html+='<ol class="lessons">'+b.items.map(t=>'<li>'+e2(t)+'</li>').join('')+'</ol>';
+  else if(b.k==='shots')html+=t14shots(b.shots);
+  else if(b.k==='links')html+='<p class="outs">'+b.items.map(t14a).join('')+'</p>';
+});return html}
+function t14go(n){t14s=n;const S=T14[n];
+ t14l.innerHTML='<h1>Finding Shakespeare in a haystack</h1><p class="sub">'+e2(T14SUB)+'</p>'+trk14(n)+'<div class="frame fresh">'+(S.ex?'<p class="ex">'+e2(S.ex)+'</p>':'')+'<h2>'+e2(S.h)+'</h2>'+t14flow(S.flow)+'</div>';
+ document.getElementById('cnt').textContent=(n+1)+' of '+T14.length;
+ document.getElementById('t14').scrollTop=0}
+t14l.addEventListener('click',e=>{const b=e.target.closest('[data-j]');if(b)t14go(+b.dataset.j)});
+function t14next(){if(t14s<T14.length-1)t14go(t14s+1)}function t14prev(){if(t14s>0)t14go(t14s-1)}
+function t14key(e){const k=e.key;if((k=='Enter'||k==' ')&&e.target.closest&&e.target.closest('button,a'))return;if(k=='ArrowRight'||k==' '||k=='PageDown'||k=='Enter'){e.preventDefault();t14next()}else if(k=='ArrowLeft'||k=='PageUp'||k=='Backspace'){e.preventDefault();t14prev()}else if(k=='Home'||k=='r'||k=='R'){e.preventDefault();t14go(0)}}
+const setTab13=setTab;setTab=function(n){document.body.classList.toggle('tab14',n==14);const b14=document.getElementById('tb14');b14.classList.toggle('on',n==14);b14.setAttribute('aria-selected',n==14);setTab13(n);if(n==14)t14go(t14s);t14fit()};
+function t14fit(){const el=document.getElementById('t14');const t9=document.getElementById('t9');if(el&&t9)el.style.top=t9.style.top}
+addEventListener('resize',t14fit);
+document.getElementById('tb14').onclick=()=>setTab(14);
+{const bN=document.getElementById('bN'),bB=document.getElementById('bB'),bR=document.getElementById('bR');const n13=bN.onclick,b13=bB.onclick,r13=bR.onclick;
+ bN.onclick=e=>TAB==14?t14next():n13(e);bB.onclick=e=>TAB==14?t14prev():b13(e);bR.onclick=e=>TAB==14?t14go(0):r13(e)}
+document.getElementById('t14').addEventListener('click',e=>e.stopPropagation());
+addEventListener('keydown',e=>{if(e.shiftKey||e.ctrlKey||e.metaKey||e.altKey)return;if(TAB!=14)return;e.stopImmediatePropagation();t14key(e)},true);
 </script></body></html>
