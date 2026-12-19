@@ -1425,12 +1425,15 @@ document.getElementById('tb13').onclick=()=>setTab(13);
 document.getElementById('t13').addEventListener('click',e=>e.stopPropagation());
 addEventListener('keydown',e=>{if(e.shiftKey||e.ctrlKey||e.metaKey||e.altKey)return;if(TAB!=13)return;e.stopImmediatePropagation();if(/^[1-9]$/.test(e.key)){e.preventDefault();setTab(+e.key)}else t13key(e)},true);
 /* ===== TAB 14: Finding Shakespeare in a haystack =====
-   Five screens: the site and what it shows, the Overview, the Full workflow, What changes, and what the site shows about humans and AI.
+   Six screens: the site and what it shows, the Overview, the Full workflow, What changes, what the site shows about humans and AI, and how it was made.
    Screenshots are captures of the live site. Same tracker, frame and controls as tabs 12 and 13. */
 const T14SUB = "An interactive site that walks through how historian Benjamin Breen and AI found a 1593 lawsuit naming the young Shakespeare.";
 const T14L = {
   site:{href:"https://finding-shakespeare-human-ai.design-ai-te-0302.chatgpt.site", label:"Open the Finding Shakespeare site"},
-  essay:{href:"https://resobscura.substack.com/p/finding-shakespeare-in-a-haystack", label:"Breen’s essay (Res Obscura, 16 Dec 2026)"}
+  essay:{href:"https://resobscura.substack.com/p/finding-shakespeare-in-a-haystack", label:"Breen’s essay (Res Obscura, 16 Dec 2026)"},
+  geminiChat:{href:"https://share.gemini.google/DuNd9B2HzkPG", label:"Gemini Chat attempt"},
+  geminiTask:{href:"https://share.gemini.google/fTH9RdeMiHhl", label:"Gemini Task attempt"},
+  claude:{href:"https://claude.ai/share/928daf1e-e97b-4264-bd42-c3578ea45a61", label:"Claude attempt"}
 };
 const T14 = [
   {ex:"A ChatGPT Site · screenshots taken 19 Dec 2026", track:"The site", h:"1. The site", flow:[
@@ -1466,7 +1469,27 @@ const T14 = [
       "One process, two vocabularies. Reading the research steps as programming steps (tools, evals, memory) makes the structure easier to compare with how agents are built."
     ]},
     {k:"links", items:["site"]},
-    {k:"p", t:"This tab went live in PR #100."}
+  ]},
+  {ex:"Built with ChatGPT · 19 Dec 2026", track:"How it was made", h:"6. How it was made", flow:[
+    {k:"p", t:"King built the site on 19 Dec 2026 in one ChatGPT chat, “AI Research Process Diagrams”, starting at 11:07am SGT, over about 17 prompts. ChatGPT generated the HTML diagrams and videos itself, tested them in its own browser, and published them as a ChatGPT Site."},
+    {k:"h3", t:"His opening prompt"},
+    {k:"p", c:"note", t:"“read this: https://resobscura.substack.com/p/finding-shakespeare-in-a-haystack and then draw up a diagram of the process the author used to work with AI. then draw up a second diagram using the language found in programming such a loops, evals, verification etc.”"},
+    {k:"h3", t:"How he steered it"},
+    {k:"ol", items:[
+      "A morph between the two diagrams. It first came out simplified, so he asked to keep all the detail (loops, decision points, verification), then asked for the extra steps to fade in and out during the morph.",
+      "Tags for who does each step: Human, AI, Human×AI and Human∞AI. He told ChatGPT to check with him if unsure. It asked two clarifying questions, and he answered: “Give Humans × Humans a separate fifth category” and “Use AI alone only when no human assigned or guided the task.” ChatGPT then found that “AI alone” never actually occurs in Breen’s process.",
+      "One Site: “put all these into a Site so that it is easy for me to show one after another”.",
+      "Design refinement. He said it was too busy and asked for “AI never worked independently” to be stated, so it got a calmer intro, and steps now reveal one at a time (24 reveals). He said the controls looked slapped on, so they moved to a floating side toolbar. The legend became short symbols (H, AI, HxAI, H∞AI, H-H), and role labels became small corner tags.",
+      "A bug: the toolbar collapsed after the last step. He reported it, and ChatGPT fixed it.",
+      "Last, a discreet footnote: “We tried several AI tools for these diagrams. We liked ChatGPT’s version best.” It sits next to links to his Gemini Chat, Gemini Task and Claude attempts."
+    ]},
+    {k:"links", items:["geminiChat","geminiTask","claude","site"]},
+    {k:"h3", t:"What this shows"},
+    {k:"ol", items:[
+      "ChatGPT’s judgement calls. It asked before building the role tags, and it spotted that AI never worked alone.",
+      "The human’s value was in steering and taste: simplify or keep the detail, “too busy”, controls that looked slapped on. Each short reaction from King moved the design further."
+    ]},
+    {k:"p", t:"This tab went live in PR #100; the how-it-was-made screen in PR #102."}
   ]}
 ];
 let t14s=0;const t14l=document.getElementById('t14list');
