@@ -593,7 +593,7 @@ function esc(t){return t.replace(/&/g,'&amp;').replace(/</g,'&lt;')}
 const COVER='\uE000';
 function paint(t){if(t.indexOf(COVER)<0)return esc(t);return t.split(COVER).map(esc).join('<i class="coverbar" role="img" aria-label="covered"></i>')}
 function setInput(t){if(t){inp.className='';inp.innerHTML='<span>'+paint(t)+'<b class="caret"></b></span>'}else{inp.className='ph';inp.innerHTML='<span>'+esc(askPlaceholder)+'</span>'}}
-function upd(){if(TAB==1||TAB==6||TAB==7)document.getElementById('cnt').textContent=(step+1)+' / '+(steps.length+1)}
+function upd(){if(TAB==1||TAB==6||TAB==7)document.getElementById('cnt').textContent=(step+1)+' of '+(steps.length+1)}
 function build(n){cancel();chat.innerHTML='';cardEl=null;setInput('');endEl.style.display='none';
  items.forEach(it=>el(it,false));let c=0;
  for(let i=0;i<n;i++){const s=steps[i];c=s.cap;if(s.end){endEl.style.display='flex';continue}el(s.add,false,s.add.k=='card'&&n>i+1);if(s.img)el(s.img,false);if(s.note)el({k:'note',t:s.note},false)}
@@ -721,7 +721,7 @@ var t2go=function(n){t2s=n;const st=t2steps[n]||['intro'];let h='';
  else{const [i,j]=st,t=TK[i];h='<div class="tkh"><div class="tkn"><span>Ticket '+(i+1)+' of 4 · '+t.tag+'</span><span class="no">'+t.no+'</span></div><div class="sj">'+t.sj+'</div>'+ladder(t,j)+'</div><div class="tl">';
   t.steps.slice(0,j+1).forEach((s,jj)=>s.forEach((m,mm)=>{h+=msg(m,jj==j,i+'_'+jj+'_'+mm)}));
   h+='</div>';if(j==t.steps.length-1)h+='<div class="res '+t.res[0]+'">'+(t.res[0]=='ok'?'&#10003; ':'&#9719; ')+t.res[1]+'</div>'}
- t2l.innerHTML=h;document.getElementById('cnt').textContent=n+' / '+(t2steps.length-1);
+ t2l.innerHTML=h;document.getElementById('cnt').textContent=n+' of '+(t2steps.length-1);
  const f=t2l.querySelector('.msg.fresh');const sc=document.getElementById('t2');if(f&&f!==t2l.querySelector('.msg'))f.scrollIntoView({block:'start',behavior:'smooth'});else sc.scrollTop=0}
 t2l.addEventListener('click',e=>{const b=e.target.closest('.xp');if(!b)return;const p=document.getElementById('fb'+b.dataset.k);const o=p.hidden;p.hidden=!o;b.setAttribute('aria-expanded',o);b.innerHTML=o?'&#9652; Hide full email':'&#9662; Show full email'});
 function t2next(){if(t2s<t2steps.length-1)t2go(t2s+1)}function t2prev(){if(t2s>0)t2go(t2s-1)}
@@ -789,7 +789,7 @@ function t3go(n){t3s=n;const S=T3[n];let h='<h1>Bot-assisted PPT to PDF, Drive b
  else if(S.kind=='end')h+='<div id="t2end" class="fresh"><b>What it shows</b><br>One ask, one approval (“yes do that”), and Kondo finds '+D3.inScope+' files, converts all 33 old decks with no failures after recovering from PowerPoint stalls, copies everything to Drive without overwriting anything, pauses when the Mac runs low on disk, verifies all '+D3.verified+' older files by name and size, and only then moves them to the Mac Trash, recoverable for a week, to be emptied on King’s say-so. '+(FREED?D3.gbFreed+' GB freed once the Trash was emptied.':'Emptying is scheduled for '+D3.emptyScheduled+'; the estimate of about '+D3.gbEstimate+' GB back is confirmed only then.')+' It repeats '+D3.repeats+': list first, delete only with King’s OK.</div>';
  else if(S.kind=='screenshots')h+='<div class="frame fresh"><h2>27 October screenshot cleanup</h2><p>A different task from the 5 November 39 GB Trash-empty already on this tab.</p><figure class="rf"><div class="vw16"><video id="t3vOct27" controls playsinline preload="metadata" aria-label="Screen recording of the 27 October screenshot cleanup: King sent trash all, and 213 Desktop screenshots went to Trash."><source src="tab3-clips/deletion-screen-recording-public-frost-light.mp4" type="video/mp4"></video></div><figcaption>Real recording, 27 October 2026. King sent “trash all,” and 213 Desktop screenshots went to the Mac Trash (0 failed). This clip does not show Trash being emptied: the on-screen note says everything is recoverable until Trash is emptied on Sunday 1 November, and that 10 screen recordings stay on the Desktop.</figcaption></figure></div>';
  else{const shown=T3.slice(0,n+1).filter(x=>!['frame','now','del','end','screenshots'].includes(x.kind));h+='<div class="tl">'+shown.map((x,i)=>cardFor(x,i==shown.length-1)).join('')+'</div>'}
- t3l.innerHTML=h;t3vid();document.getElementById('cnt').textContent='step '+(n+1)+' / '+T3.length;
+ t3l.innerHTML=h;t3vid();document.getElementById('cnt').textContent=(n+1)+' of '+T3.length;
  const f=t3l.querySelectorAll('.tl .fresh');const sc=document.getElementById('t3');if(f.length&&n>1)f[f.length-1].scrollIntoView({block:'end',behavior:'smooth'});else sc.scrollTop=0}
 
 function t3vid(){const v=document.getElementById('t3v'),b=document.getElementById('t3vb');if(!v||!b)return;const set=()=>{b.innerHTML=v.paused?'&#9654; Play':'&#10074;&#10074; Pause';b.setAttribute('aria-label',v.paused?'Play video':'Pause video')};v.muted=true;v.onplay=set;v.onpause=set;b.onclick=e=>{e.stopPropagation();v.paused?v.play().catch(set):v.pause()};const pr=v.play();if(pr&&pr.catch)pr.catch(set);set()}
@@ -802,7 +802,7 @@ addEventListener('keydown',e=>{if(e.shiftKey||e.ctrlKey||e.metaKey||e.altKey)ret
 const CH=[['Intro',0]];let _o=2;const CHN=['Imagine Extend','Bot handoff','@bot on X','Disk growth'];TK.forEach((t,i)=>{CH.push([CHN[i],_o,i]);_o+=t.steps.length});CH.push(['Summary',t2steps.length-1]);
 const pk=document.getElementById('t2pick');pk.innerHTML=CH.map((c,k)=>'<button data-s="'+c[1]+'" title="'+(c.length>2?'Shift+'+(c[2]+1):'')+'">'+(c.length>2?'<span class="n">'+(c[2]+1)+'</span>':'')+c[0]+'</button>').join('');
 pk.addEventListener('click',e=>{const b=e.target.closest('button');if(b)t2go(+b.dataset.s)});
-function t2lab(n){const st=t2steps[n];if(st[0]=='intro'||st[0]=='frame')return 'Intro · '+(n+1)+'/2';if(st[0]=='end')return 'Summary';return 'Ticket '+(st[0]+1)+' · step '+(st[1]+1)+'/'+TK[st[0]].steps.length}
+function t2lab(n){const st=t2steps[n];if(st[0]=='intro'||st[0]=='frame')return 'Intro · '+(n+1)+' of 2';if(st[0]=='end')return 'Summary';return 'Ticket '+(st[0]+1)+' · step '+(st[1]+1)+' of '+TK[st[0]].steps.length}
 const _go=t2go;t2go=function(n){_go(n);document.getElementById('cnt').textContent=t2lab(n);const st=t2steps[n];const act=st[0]=='intro'||st[0]=='frame'?0:st[0]=='end'?CH.length-1:st[0]+1;[...pk.children].forEach((b,k)=>{b.classList.toggle('on',k==act);b.setAttribute('aria-pressed',k==act)})};
 addEventListener('keydown',e=>{if(TAB==2&&e.shiftKey&&/^Digit[1-4]$/.test(e.code)){e.preventDefault();e.stopImmediatePropagation();t2go(CH[+e.code[5]][1])}},true);
 
@@ -839,7 +839,7 @@ function t4go(n){t4s=n;const S=T4[n];let h='<h1>Search Console set-up, by chat</
    if(x.m)items+=x.m.map((m,j)=>bub4(m[0],m[1],last&&j==x.m.length-1&&!card4(x.kind,0)||false,j==x.m.length-1?x.note:'',m[2])).join('');
    if(x.kind=='file'||x.kind=='done'||x.kind=='update')items+=card4(x.kind,last)}
    h+='<div class="tl">'+items+'</div>'}
- t4l.innerHTML=h;document.getElementById('cnt').textContent='step '+(n+1)+' / '+T4.length;
+ t4l.innerHTML=h;document.getElementById('cnt').textContent=(n+1)+' of '+T4.length;
  const f=t4l.querySelectorAll('.tl .fresh');const sc=document.getElementById('t4');if(f.length&&n>1)f[f.length-1].scrollIntoView({block:'end',behavior:'smooth'});else sc.scrollTop=0}
 function t4next(){if(t4s<T4.length-1)t4go(t4s+1)}function t4prev(){if(t4s>0)t4go(t4s-1)}
 function t4key(e){const k=e.key;if((k=='Enter'||k==' ')&&e.target.closest&&e.target.closest('button'))return;if(k=='ArrowRight'||k==' '||k=='PageDown'||k=='Enter'){e.preventDefault();t4next()}else if(k=='ArrowLeft'||k=='PageUp'||k=='Backspace'){e.preventDefault();t4prev()}else if(k=='Home'||k=='r'||k=='R'){e.preventDefault();t4go(0)}}
@@ -877,7 +877,7 @@ function t5go(n){t5s=n;const S=T5[n];let h='<h1>Meeting note-taker</h1><p class=
  else if(S.paras)body=S.paras.map(p=>'<p>'+e2(p)+'</p>').join('')+t5shots(S.shots);
  else body='<ul class="lessons">'+(S.bullets||[]).map(b=>'<li>'+e2(b)+'</li>').join('')+'</ul>'+t5shots(S.shots);
  h+='<div class="frame fresh '+S.cls+'">'+kicker+'<h2>'+e2(S.h)+'</h2>'+body+'</div>';
- t5l.innerHTML=h;document.getElementById('cnt').textContent='step '+(n+1)+' / '+T5.length;
+ t5l.innerHTML=h;document.getElementById('cnt').textContent=(n+1)+' of '+T5.length;
  document.getElementById('t5').scrollTop=0}
 t5l.addEventListener('click',e=>{const b=e.target.closest('[data-j]');if(b)t5go(+b.dataset.j)});
 function t5next(){if(t5s<T5.length-1)t5go(t5s+1)}function t5prev(){if(t5s>0)t5go(t5s-1)}
@@ -931,7 +931,7 @@ let t6s=0;const t6l=document.getElementById('t6list');
 function trk6(n){return '<div class="trk">'+T6.map((s,i)=>{const done=i<n,cur=i===n;const cls=done?'d':cur?'r cur':'pd';const aria='Jump to '+s.h;return '<button type="button" class="sg '+cls+'" data-j="'+i+'" aria-label="'+e2(aria)+'"'+(cur?' aria-current="step"':'')+'><div class="sn">'+(done?'&#10003;':i+1)+'</div><div class="sl"><b>'+e2(s.track)+'</b><span>'+(done?'Done':cur?'In progress':'Pending')+'</span></div></button>'}).join('<div class="sa">&rarr;</div>')+'</div>'}
 function t6go(n){t6s=n;const S=T6[n];let h='<h1>Retiring a room</h1>'+trk6(n);
  h+='<div class="frame fresh"><h2>'+e2(S.h)+'</h2><p>'+e2(S.body)+'</p></div>';
- t6l.innerHTML=h;document.getElementById('cnt').textContent='step '+(n+1)+' / '+T6.length;
+ t6l.innerHTML=h;document.getElementById('cnt').textContent=(n+1)+' of '+T6.length;
  document.getElementById('t6').scrollTop=0}
 t6l.addEventListener('click',e=>{const b=e.target.closest('[data-j]');if(b)t6go(+b.dataset.j)});
 function t6next(){if(t6s<T6.length-1)t6go(t6s+1)}function t6prev(){if(t6s>0)t6go(t6s-1)}
@@ -1048,7 +1048,7 @@ function t8flow(flow){let html='';(flow||[]).forEach(b=>{
 });return html}
 function t8go(n){t8s=n;const S=T8[n];
  t8l.innerHTML='<h1>One Day</h1><p class="sub">'+e2(T8SUB)+'</p>'+trk8(n)+'<div class="frame fresh"><h2>'+e2(S.h)+'</h2>'+t8flow(S.flow)+'</div>';
- document.getElementById('cnt').textContent='step '+(n+1)+' / '+T8.length;
+ document.getElementById('cnt').textContent=(n+1)+' of '+T8.length;
  document.getElementById('t8').scrollTop=0}
 t8l.addEventListener('click',e=>{const b=e.target.closest('[data-j]');if(b)t8go(+b.dataset.j)});
 function t8next(){if(t8s<T8.length-1)t8go(t8s+1)}function t8prev(){if(t8s>0)t8go(t8s-1)}
@@ -1148,7 +1148,7 @@ function t10flow(flow){let html='';(flow||[]).forEach(b=>{
 });return html}
 function t10go(n){t10s=n;const S=T10[n];
  t10l.innerHTML='<h1>Write, don’t just collect</h1><p class="sub">'+e2(T10SUB)+'</p>'+trk10(n)+'<div class="frame fresh">'+(S.ex?'<p class="ex">'+e2(S.ex)+'</p>':'')+'<h2>'+e2(S.h)+'</h2>'+t10flow(S.flow)+'</div>';
- document.getElementById('cnt').textContent='step '+(n+1)+' / '+T10.length;
+ document.getElementById('cnt').textContent=(n+1)+' of '+T10.length;
  document.getElementById('t10').scrollTop=0}
 t10l.addEventListener('click',e=>{const b=e.target.closest('[data-j]');if(b)t10go(+b.dataset.j)});
 function t10next(){if(t10s<T10.length-1)t10go(t10s+1)}function t10prev(){if(t10s>0)t10go(t10s-1)}
@@ -1265,7 +1265,7 @@ function t11flow(flow){let html='';(flow||[]).forEach(b=>{
 });return html}
 function t11go(n){t11s=n;const S=T11[n];
  t11l.innerHTML='<h1>Expand our lenses</h1><p class="sub">'+e2(T11SUB)+'</p>'+trk11(n)+'<div class="frame fresh">'+(S.ex?'<p class="ex">'+e2(S.ex)+'</p>':'')+'<h2>'+e2(S.h)+'</h2>'+t11flow(S.flow)+'</div>';
- document.getElementById('cnt').textContent='step '+(n+1)+' / '+T11.length;
+ document.getElementById('cnt').textContent=(n+1)+' of '+T11.length;
  document.getElementById('t11').scrollTop=0}
 t11l.addEventListener('click',e=>{const b=e.target.closest('[data-j]');if(b)t11go(+b.dataset.j)});
 function t11next(){if(t11s<T11.length-1)t11go(t11s+1)}function t11prev(){if(t11s>0)t11go(t11s-1)}
@@ -1309,7 +1309,7 @@ function t12flow(flow){let html='';(flow||[]).forEach(b=>{
 });return html}
 function t12go(n){t12s=n;const S=T12[n];
  t12l.innerHTML='<h1>The idea, remembered</h1><p class="sub">'+e2(T12SUB)+'</p>'+trk12(n)+'<div class="frame fresh">'+(S.ex?'<p class="ex">'+e2(S.ex)+'</p>':'')+'<h2>'+e2(S.h)+'</h2>'+t12flow(S.flow)+'</div>';
- document.getElementById('cnt').textContent='step '+(n+1)+' / '+T12.length;
+ document.getElementById('cnt').textContent=(n+1)+' of '+T12.length;
  document.getElementById('t12').scrollTop=0}
 t12l.addEventListener('click',e=>{const b=e.target.closest('[data-j]');if(b)t12go(+b.dataset.j)});
 function t12next(){if(t12s<T12.length-1)t12go(t12s+1)}function t12prev(){if(t12s>0)t12go(t12s-1)}
@@ -1411,7 +1411,7 @@ function t13flow(flow){let html='';(flow||[]).forEach(b=>{
 });return html}
 function t13go(n){t13s=n;const S=T13[n];
  t13l.innerHTML='<h1>Downloading 10 years of CPF statements</h1><p class="sub">'+e2(T13SUB)+'</p>'+trk13(n)+'<div class="frame fresh">'+(S.ex?'<p class="ex">'+e2(S.ex)+'</p>':'')+'<h2>'+e2(S.h)+'</h2>'+t13flow(S.flow)+'</div>';
- document.getElementById('cnt').textContent='step '+(n+1)+' / '+T13.length;
+ document.getElementById('cnt').textContent=(n+1)+' of '+T13.length;
  document.getElementById('t13').scrollTop=0}
 t13l.addEventListener('click',e=>{const b=e.target.closest('[data-j]');if(b)t13go(+b.dataset.j)});
 function t13next(){if(t13s<T13.length-1)t13go(t13s+1)}function t13prev(){if(t13s>0)t13go(t13s-1)}
