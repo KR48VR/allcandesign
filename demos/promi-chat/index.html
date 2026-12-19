@@ -1309,7 +1309,7 @@ function t12flow(flow){let html='';(flow||[]).forEach(b=>{
 });return html}
 function t12go(n){t12s=n;const S=T12[n];
  t12l.innerHTML='<h1>The idea, remembered</h1><p class="sub">'+e2(T12SUB)+'</p>'+trk12(n)+'<div class="frame fresh">'+(S.ex?'<p class="ex">'+e2(S.ex)+'</p>':'')+'<h2>'+e2(S.h)+'</h2>'+t12flow(S.flow)+'</div>';
- document.getElementById('cnt').textContent='step '+(n+1)+' / '+T12.length;
+ document.getElementById('cnt').textContent=(n+1)+' of '+T12.length;
  document.getElementById('t12').scrollTop=0}
 t12l.addEventListener('click',e=>{const b=e.target.closest('[data-j]');if(b)t12go(+b.dataset.j)});
 function t12next(){if(t12s<T12.length-1)t12go(t12s+1)}function t12prev(){if(t12s>0)t12go(t12s-1)}
@@ -1411,7 +1411,7 @@ function t13flow(flow){let html='';(flow||[]).forEach(b=>{
 });return html}
 function t13go(n){t13s=n;const S=T13[n];
  t13l.innerHTML='<h1>Downloading 10 years of CPF statements</h1><p class="sub">'+e2(T13SUB)+'</p>'+trk13(n)+'<div class="frame fresh">'+(S.ex?'<p class="ex">'+e2(S.ex)+'</p>':'')+'<h2>'+e2(S.h)+'</h2>'+t13flow(S.flow)+'</div>';
- document.getElementById('cnt').textContent='step '+(n+1)+' / '+T13.length;
+ document.getElementById('cnt').textContent=(n+1)+' of '+T13.length;
  document.getElementById('t13').scrollTop=0}
 t13l.addEventListener('click',e=>{const b=e.target.closest('[data-j]');if(b)t13go(+b.dataset.j)});
 function t13next(){if(t13s<T13.length-1)t13go(t13s+1)}function t13prev(){if(t13s>0)t13go(t13s-1)}
