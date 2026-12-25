@@ -531,12 +531,59 @@ body.tab14 #ctl button:hover{background:#B9562A;color:#fff}
 #t14 a.out:focus-visible{outline:3px solid #c0562b;outline-offset:2px}
 @media(min-width:601px){#t14{top:0;left:240px}}
 
+/* ===== TAB 15: Messy memory in, one clear picture out (same frame, tracker, chat bubbles and controls as tab 13) ===== */
+#t15{position:fixed;top:56px;left:0;right:0;bottom:52px;display:none;z-index:8;overflow:auto;background:linear-gradient(#faeee4,#e6c9d0);font-family:NS,-apple-system,'Segoe UI',Roboto,sans-serif;color:#2b1d16}
+body.tab15 #t15{display:block}
+body.tab15 #stage{visibility:hidden}
+body.tab15{background:#f3ddd6}
+body.tab15 #ctl{opacity:1}
+body.tab15 #ctl button{background:#fff;border:1.5px solid #B9562A;color:#B9562A;font-weight:700;padding:7px 12px}
+body.tab15 #ctl button:hover{background:#B9562A;color:#fff}
+#t15in{max-width:880px;margin:0 auto;padding:8px 14px 24px}
+#t15 h1{font-size:22px;text-align:center;margin:6px 0 4px}
+#t15 .sub{text-align:center;color:#6b4a3a;font-size:16px;margin:0 0 14px;line-height:1.45}
+#t13 p.companion,#t15 p.companion{text-align:center;margin:-6px 0 14px;font-size:15px;line-height:1.45;color:#6b4a3a}
+#t15 .trk button.sg{font:inherit;text-align:left;cursor:pointer;background:#fff;transition:transform .12s,box-shadow .12s}
+#t15 .trk button.sg:hover{transform:translateY(-2px);box-shadow:0 3px 10px rgba(0,0,0,.15)}
+#t15 .trk button:focus-visible{outline:3px solid #c0562b;outline-offset:2px}
+#t15 .trk button.sg.cur{box-shadow:0 0 0 3px #c0562b;transform:translateY(-1px)}
+#t15 .frame{border-top:6px solid #B9562A}
+#t15 .frame h2{font-size:20px}
+#t15 .frame h3{font-size:16px;margin:16px 0 8px;color:#B9562A}
+#t15 .frame p{margin:0 0 12px}
+#t15 .frame p:last-child{margin-bottom:0}
+#t15 .frame p.ex{margin:0 0 4px;font-size:12.5px;font-weight:700;letter-spacing:.04em;text-transform:uppercase;color:#B9562A}
+#t15 p.small{font-size:13px;line-height:1.4;color:#6b4a3a}
+#t15 p.note{border:1.5px dashed #B9562A;border-radius:12px;padding:10px 14px;background:#fffaf6;font-size:14.5px;line-height:1.5}
+#t15 ol.lessons{margin:4px 0 12px;padding-left:1.4em}
+#t15 ol.lessons li{margin:0 0 10px;line-height:1.55}
+#t15 .chatbit{margin:4px 0 14px;display:flex;flex-direction:column;gap:8px}
+#t15 .chatnote{font-size:13px;line-height:1.4;color:#6b4a3a;margin:0}
+#t15 .line{max-width:92%;display:flex;flex-direction:column;gap:3px}
+#t15 .line.king{align-self:flex-end;align-items:flex-end}
+#t15 .line.bot{align-self:flex-start;align-items:flex-start}
+#t15 .line .nm{font-size:11px;font-weight:700;letter-spacing:.03em;color:#8a6558}
+#t15 .line .bub{border-radius:16px;padding:10px 14px;font-size:15px;line-height:1.45}
+#t15 .line.king .bub{background:#B9562A;color:#fff}
+#t15 .line.bot .bub{background:#f2f2f2;color:#141414}
+#t15 figure.shot{margin:14px 0}
+#t15 figure.shot img{max-width:100%;max-height:min(560px,70vh);width:auto;height:auto;display:block;margin-left:auto;margin-right:auto;border-radius:10px;border:0;box-shadow:inset 0 0 0 1px #e3c4b6;background:#fff}
+#t15 figure.shot a{display:block}
+#t15 figure.shot figcaption,#t15 figure.vid figcaption{font-size:13px;line-height:1.4;color:#6b4a3a;margin-top:6px}
+#t15 figure.vid{margin:14px 0}
+#t15 figure.vid video{display:block;max-width:100%;max-height:min(560px,70vh);width:auto;height:auto;margin:0 auto;border-radius:10px;background:#111}
+#t15 .outs{margin-top:4px}
+#t15 a.out{font:700 15px NS,sans-serif;display:inline-block;margin:0 8px 8px 0;border:1.5px solid #B9562A;background:#fff;color:#B9562A;border-radius:999px;padding:9px 16px;text-decoration:none;cursor:pointer}
+#t15 a.out:hover{background:#B9562A;color:#fff}
+#t15 a.out:focus-visible{outline:3px solid #c0562b;outline-offset:2px}
+@media(min-width:601px){#t15{top:0;left:240px}}
+
 </style></head><body><div id="stage"><div id="cap"></div><div id="phone"><div id="screen">
 <div id="view"><div id="chat"></div></div>
 <div id="hdr"><div class="time">11:30</div><div class="batt"></div><div class="circ" style="left:30px">&#x2039;</div><div class="pill"><div class="av"></div><span id="who">Promi</span></div><div class="circ" style="right:30px;font-size:30px">•••</div></div>
 <div id="bar"><div id="plus">+</div><div id="inp" class="ph"><span>Ask Promi</span></div><div id="mic"></div><div id="voice">|ıl|ı</div></div>
 </div></div><div id="end"><div>Refining our practices<br>together</div></div></div>
-<div id="tabs" role="tablist"><button id="tb1" class="on" role="tab" aria-selected="true">1 &middot; <span class="lg">Refining practices</span><span class="sh">Practices</span></button><button id="tb2" role="tab" aria-selected="false">2 &middot; <span class="lg">Tech support tickets</span><span class="sh">Tickets</span></button><button id="tb3" role="tab" aria-selected="false">3 &middot; <span class="lg">PPT to PDF cleanup</span><span class="sh">Cleanup</span></button><button id="tb4" role="tab" aria-selected="false">4 &middot; <span class="lg">Search Console setup</span><span class="sh">Search</span></button><button id="tb5" role="tab" aria-selected="false">5 &middot; <span class="lg">Meeting note-taker</span><span class="sh">Notes</span></button><button id="tb6" role="tab" aria-selected="false">6 &middot; <span class="lg">Retiring a room</span><span class="sh">Room</span></button><button id="tb7" role="tab" aria-selected="false">7 &middot; <span class="lg">Write to us</span><span class="sh">Write</span></button><button id="tb8" role="tab" aria-selected="false">8 &middot; <span class="lg">One Day</span><span class="sh">One Day</span></button><button id="tb9" role="tab" aria-selected="false">9 &middot; <span class="lg">Spam into strategy</span><span class="sh">Spam</span></button><button id="tb10" role="tab" aria-selected="false">10 &middot; <span class="lg">Write, don’t just collect</span><span class="sh">Distil</span></button><button id="tb11" role="tab" aria-selected="false">11 &middot; <span class="lg">Expand our lenses</span><span class="sh">Lenses</span></button><button id="tb12" role="tab" aria-selected="false">12 &middot; <span class="lg">The idea, remembered</span><span class="sh">Remembered</span></button><button id="tb13" role="tab" aria-selected="false">13 &middot; <span class="lg">Downloading 10 years of CPF statements</span><span class="sh">CPF</span></button><button id="tb14" role="tab" aria-selected="false">14 &middot; <span class="lg">Finding Shakespeare in a haystack</span><span class="sh">Shakespeare</span></button></div>
+<div id="tabs" role="tablist"><button id="tb1" class="on" role="tab" aria-selected="true">1 &middot; <span class="lg">Refining practices</span><span class="sh">Practices</span></button><button id="tb2" role="tab" aria-selected="false">2 &middot; <span class="lg">Tech support tickets</span><span class="sh">Tickets</span></button><button id="tb3" role="tab" aria-selected="false">3 &middot; <span class="lg">PPT to PDF cleanup</span><span class="sh">Cleanup</span></button><button id="tb4" role="tab" aria-selected="false">4 &middot; <span class="lg">Search Console setup</span><span class="sh">Search</span></button><button id="tb5" role="tab" aria-selected="false">5 &middot; <span class="lg">Meeting note-taker</span><span class="sh">Notes</span></button><button id="tb6" role="tab" aria-selected="false">6 &middot; <span class="lg">Retiring a room</span><span class="sh">Room</span></button><button id="tb7" role="tab" aria-selected="false">7 &middot; <span class="lg">Write to us</span><span class="sh">Write</span></button><button id="tb8" role="tab" aria-selected="false">8 &middot; <span class="lg">One Day</span><span class="sh">One Day</span></button><button id="tb9" role="tab" aria-selected="false">9 &middot; <span class="lg">Spam into strategy</span><span class="sh">Spam</span></button><button id="tb10" role="tab" aria-selected="false">10 &middot; <span class="lg">Write, don’t just collect</span><span class="sh">Distil</span></button><button id="tb11" role="tab" aria-selected="false">11 &middot; <span class="lg">Expand our lenses</span><span class="sh">Lenses</span></button><button id="tb12" role="tab" aria-selected="false">12 &middot; <span class="lg">The idea, remembered</span><span class="sh">Remembered</span></button><button id="tb13" role="tab" aria-selected="false">13 &middot; <span class="lg">Downloading 10 years of CPF statements</span><span class="sh">CPF</span></button><button id="tb14" role="tab" aria-selected="false">14 &middot; <span class="lg">Finding Shakespeare in a haystack</span><span class="sh">Shakespeare</span></button><button id="tb15" role="tab" aria-selected="false">15 &middot; <span class="lg">Messy memory in, one clear picture out</span><span class="sh">Dividends</span></button></div>
 <div id="t3"><div id="t2in"><div id="t3list"></div></div></div>
 <div id="t4"><div id="t4in"><div id="t4list"></div></div></div>
 <div id="t5"><div id="t5in"><div id="t5list"></div></div></div>
@@ -570,6 +617,7 @@ body.tab14 #ctl button:hover{background:#B9562A;color:#fff}
 <div id="t12"><div id="t12in"><div id="t12list"></div></div></div>
 <div id="t13"><div id="t13in"><div id="t13list"></div></div></div>
 <div id="t14"><div id="t14in"><div id="t14list"></div></div></div>
+<div id="t15"><div id="t15in"><div id="t15list"></div></div></div>
 <div id="t2"><div id="t2in"><div id="t2pick" role="toolbar" aria-label="Choose a ticket example"></div><div id="t2list"></div></div></div>
 <div id="ctl"><button id="bR" title="Restart (Home / R)">&#8634; Restart</button><button id="bB" title="Back (Left)">&#8249; Back</button><span id="cnt"></span><button id="bN" title="Next (Right / Space)">Next &#8250;</button></div>
 <script>
@@ -1414,7 +1462,7 @@ function t13flow(flow){let html='';(flow||[]).forEach(b=>{
   else if(b.k==='video')html+=t13video();
 });return html}
 function t13go(n){t13s=n;const S=T13[n];
- t13l.innerHTML='<h1>Downloading 10 years of CPF statements</h1><p class="sub">'+e2(T13SUB)+'</p>'+trk13(n)+'<div class="frame fresh">'+(S.ex?'<p class="ex">'+e2(S.ex)+'</p>':'')+'<h2>'+e2(S.h)+'</h2>'+t13flow(S.flow)+'</div>';
+ t13l.innerHTML='<h1>Downloading 10 years of CPF statements</h1><p class="sub">'+e2(T13SUB)+'</p><p class="companion">Companion example: <button type="button" class="opentab" data-open="15">15 · Messy memory in, one clear picture out</button></p>'+trk13(n)+'<div class="frame fresh">'+(S.ex?'<p class="ex">'+e2(S.ex)+'</p>':'')+'<h2>'+e2(S.h)+'</h2>'+t13flow(S.flow)+'</div>';
  document.getElementById('cnt').textContent=(n+1)+' of '+T13.length;
  document.getElementById('t13').scrollTop=0}
 t13l.addEventListener('click',e=>{const b=e.target.closest('[data-j]');if(b)t13go(+b.dataset.j)});
@@ -1522,4 +1570,137 @@ document.getElementById('tb14').onclick=()=>setTab(14);
  bN.onclick=e=>TAB==14?t14next():n13(e);bB.onclick=e=>TAB==14?t14prev():b13(e);bR.onclick=e=>TAB==14?t14go(0):r13(e)}
 document.getElementById('t14').addEventListener('click',e=>e.stopPropagation());
 addEventListener('keydown',e=>{if(e.shiftKey||e.ctrlKey||e.metaKey||e.altKey)return;if(TAB!=14)return;e.stopImmediatePropagation();t14key(e)},true);
+
+/* ===== TAB 15: Messy memory in, one clear picture out =====
+   Eight steps from the workshop demo write-up, Friday 25 Dec 2026. The participant and the conversation are made up; the DBS figures are real.
+   Same tracker, frame, chat bubbles, video player and controls as tab 13. Companion example of tab 13. */
+const T15SUB = "A participant answers from memory. The bot checks what it can, labels the estimates, and ends on one clear picture.";
+const T15COMP = '<p class="companion">Companion example: <button type="button" class="opentab" data-open="13">13 · Downloading 10 years of CPF statements</button></p>';
+const T15CAP = {
+  s01:"Title card: Messy memory in, one clear picture out. King asks the room about dividends.",
+  s02:"A participant answers from memory. The details sit as scattered notes around the quote.",
+  s03:"King types the participant’s words into Invest Thor, as they were said.",
+  s04:"Invest Thor sorts what it heard into known, estimated and missing. The side panel fills in with those badges.",
+  s05:"The DBS dividend table fills in year by year, 2016 to 2025. The research is labelled as sped up 8 times, with a clock showing real time.",
+  s06:"A trap in the records: DBS’s page shows S$1.30 for 2017, adjusted for the 2024 bonus. S$1.43 was actually paid.",
+  s07:"Four things a simple total would miss: the 2024 bonus issue, the 2020 MAS dividend cap, the move from twice a year to quarterly, and the extra dividends.",
+  s08:"Invest Thor asks one short question. The participant answers from memory, and the bot states what it will assume.",
+  s09:"Dividends paid on these shares, 2016 to 2025, as a low, middle and high range.",
+  s10:"Yield on cost, middle case: this year’s dividends compared with what was paid. The prices are estimates.",
+  s11:"One clear picture: about how much was paid, what is estimated, what is missing, and what would tighten the range."
+};
+const T15L = {
+  dbs:{href:"https://www.dbs.com/investors/financials/dividend-information", label:"DBS dividend information"},
+  mas:{href:"https://www.mas.gov.sg/news/media-releases/2020/mas-calls-on-local-banks-to-moderate-fy2020-dividends", label:"MAS release, 29 Jul 2020"},
+  sgx:{href:"https://links.sgx.com/1.0.0/corporate-announcements/MB7JJLVGBACMNWW6/798952_Announcement_Listing%20on%2026Apr2024.pdf", label:"SGX filing, bonus issue, 27 Apr 2024"},
+  q2019:{href:"https://www.dbs.com/newsroom/DBS_first_quarter_net_profit_up_9pct_to_record_SGD_1_65_billion_return_on_equity_at_14pct", label:"DBS newsroom, 29 Apr 2019"},
+  fy2025:{href:"https://www.dbs.com/newsroom/Full_year_profit_before_tax_at_record_SGD_13_1_billion_net_profit_at_SGD_11_0_billion_with_ROE_at_16_2pc", label:"DBS newsroom, FY2025 results"}
+};
+const T15 = [
+  {ex:"A workshop demo · Friday 25 Dec 2026 (Singapore time) · 0:00 to 0:06", track:"King asks", h:"1. King asks the room", flow:[
+    {k:"p", t:"King, Invest Thor (King’s investing bot, a Grok Bot), and a made-up workshop participant. The participant and the conversation are made up. The DBS figures are real. Not financial advice."},
+    {k:"p", t:"DBS is one of Singapore’s three big local banks. CDP, the Central Depository, holds shares for Singapore investors and records the dividends paid on them. A scrip dividend is a dividend paid in new shares instead of cash."},
+    {k:"p", t:"In a workshop, King asks the room which stock someone holds and whether they know how much it has paid them in dividends. The title card reads “Messy memory in, one clear picture out”."},
+    {k:"p", t:"The point for the workshop: a bank form or planning website wants clean numbers in neat boxes. Here the starting point is messy and uncertain, and the bot checks what it can, fills the gaps with labelled estimates, and turns it into one clear picture, quickly."},
+    {k:"shots", ids:["01-title-messy-memory-in.png:s01:Title card reading Messy memory in, one clear picture out, with the line King asks the room about dividends, and a Not financial advice badge."]},
+    {k:"video"}
+  ]},
+  {ex:"0:06 to 0:18", track:"From memory", h:"2. A participant answers from memory", flow:[
+    {k:"chat", note:"The participant speaks out loud. King then types it into Invest Thor as it was said.", bot:"Invest Thor", lines:[
+      {who:"part", t:"I’ve got DBS. Bought maybe 1,000 shares around 2016, topped up some during COVID, maybe 500? I reinvest sometimes. No idea what I’ve been paid."},
+      {who:"king", t:"I’ve got DBS. Bought maybe 1,000 shares around 2016, topped up some during COVID, maybe 500? I reinvest sometimes. No idea what I’ve been paid."}
+    ]},
+    {k:"p", t:"The details appear as scattered sticky notes around the quote. King types it into Invest Thor exactly as it was said. The bot does not ask for clean numbers."},
+    {k:"shots", ids:["02-participant-messy-answer.png:s02:A participant’s messy answer in a quote card, with sticky notes for DBS, dividends paid, bought around 2016, COVID top-up and reinvest.","03-king-types-it-as-said.png:s03:The same quote, and below it King’s typed line into Invest Thor, word for word as the participant said it."]}
+  ]},
+  {ex:"0:18 to 0:31", track:"Sort the mess", h:"3. The bot sorts the mess", flow:[
+    {k:"chat", note:"Invest Thor’s reply, as shown in the demo.", bot:"Invest Thor", lines:[
+      {who:"bot", t:"Checked: here is what is known, estimated and missing. Known: DBS. Estimated: about 1,000 shares around 2016, about 500 more in COVID. Missing: exact dates and counts, and what “reinvest” meant."}
+    ]},
+    {k:"p", t:"What happened: the side panel “What we know so far” fills in with Known, Estimated and Missing badges."},
+    {k:"shots", ids:["04-sorted-known-estimated-missing.png:s04:Chat with King and Invest Thor, and a side panel What we know so far with Known, Estimated and Missing badges."]}
+  ]},
+  {ex:"0:31 to 0:44", track:"Check records", h:"4. Checking DBS’s own records, sped up", flow:[
+    {k:"p", t:"The badge reads “Research, sped up ×8”, and the clock shows real time running eight times faster than the video. The table of DBS dividends per share fills in year by year, 2016 to 2025, with the source line “DBS dividend information, dbs.com, read 25 Dec 2026”. A side list ticks off the DBS dividend page, DBS results releases, the SGX filing for the bonus issue and the MAS release."},
+    {k:"p", t:"Then the bot shows a trap: DBS’s page shows S$1.30 for 2017, adjusted for the 2024 bonus, but S$1.43 was actually paid. The bot uses the amounts actually paid."},
+    {k:"shots", ids:["05-dbs-dividend-table-checked.png:s05:Table of DBS dividends per share by financial year, 2016 to 2025, with a Checked against list for the DBS dividend page, results releases, the SGX filing and the MAS release.","06-bonus-adjusted-vs-as-paid.png:s06:Two cards: DBS page 2017 total S$1.30, adjusted for the 1-for-10 bonus, beside Actually paid in 2017 S$1.43."]}
+  ]},
+  {ex:"0:44 to 0:53", track:"Four things", h:"5. Four things a simple total would miss", flow:[
+    {k:"ol", items:[
+      "Bonus issue, 2024: 1 new share for every 10 held, issued 26 Apr 2024. 1,500 shares became 1,650. (SGX filing, 27 Apr 2024)",
+      "MAS dividend cap, 2020: MAS asked local banks to cap FY2020 dividends at 60% of FY2019. DBS cut to 18c. (MAS release, 29 Jul 2020)",
+      "Twice a year, then quarterly: paid twice a year up to 2018, four times a year from 2019. (DBS release, 29 Apr 2019)",
+      "Extras on top: special dividends of 50c for 2017 and 50c for 2022; Capital Return dividend of 15c a quarter in 2025. (DBS dividend page)"
+    ]},
+    {k:"shots", ids:["07-four-things-records-show.png:s07:Four cards titled Bonus issue 2024, MAS dividend cap 2020, Twice a year then quarterly, and Extras on top, each with a source line."]}
+  ]},
+  {ex:"0:53 to 1:06", track:"One question", h:"6. One short question", flow:[
+    {k:"chat", note:"Invest Thor asks one question. The participant answers out loud.", bot:"Invest Thor", lines:[
+      {who:"bot", t:"One question to narrow it down: roughly when in 2020 did you top up, and did you take any dividends as shares through the scrip scheme?"},
+      {who:"part", nm:"The participant, out loud", t:"Maybe March or April, when it dropped. Scrip? I don’t think so, I got cash."}
+    ]},
+    {k:"p", t:"So the bot assumes: top-up around Apr 2020, all dividends paid in cash, extra shares only from the 2024 bonus."},
+    {k:"shots", ids:["08-one-question-vague-answer.png:s08:Invest Thor asks one question about the 2020 top-up and scrip. The participant answers Maybe March or April, and that they got cash. Three assumption pills sit below."]}
+  ]},
+  {ex:"1:06 to 1:18", track:"A range", h:"7. A range, not a single number", flow:[
+    {k:"p", t:"The badge reads “Calculation, sped up ×4”. Three bars show the dividends paid on these shares for 2016 to 2025:"},
+    {k:"ol", items:[
+      "Low, S$16,200: 800 shares late 2016, 300 more late 2020.",
+      "Middle, S$22,200: 1,000 shares mid 2016, 500 more about Apr 2020.",
+      "High, S$28,400: 1,200 shares early 2016, 700 more before Apr 2020."
+    ]},
+    {k:"p", t:"Then a yield-on-cost card (this year’s dividends compared with what was paid): estimated cost about S$25,400, 2025 dividends about S$5,050, so about 20% a year on cost, middle case. The prices are estimates."},
+    {k:"shots", ids:["09-low-middle-high-range.png:s09:Three bars for dividends paid, 2016 to 2025: Low S$16,200, Middle S$22,200, High S$28,400, each with the share counts and dates assumed.","10-yield-on-cost.png:s10:Yield on cost card: estimated cost about S$25,400, 2025 dividends about S$5,050, about 20% a year on cost, middle case. A note says the prices are estimates."]}
+  ]},
+  {ex:"1:18 to 1:30", track:"One picture", h:"8. One clear picture", flow:[
+    {k:"chat", note:"The closing card, as shown in the demo.", bot:"Invest Thor", lines:[
+      {who:"bot", t:"A participant’s DBS dividends. Paid in dividends, 2016 to 2025: about S$22,200, likely between S$16,200 and S$28,400. Known: holds DBS. Estimated: about 1,650 shares now, after the 2024 bonus; yield on cost about 20% (middle case). Missing: exact dates and share counts. What would tighten the range: check your CDP statement, which lists every dividend paid and your share count on each date."}
+    ]},
+    {k:"shots", ids:["11-one-clear-picture.png:s11:Closing card: about S$22,200 paid in dividends, likely between S$16,200 and S$28,400, with Known, Estimated and Missing labels, and a note to check the CDP statement."]},
+    {k:"h3", t:"What this shows"},
+    {k:"ol", items:[
+      "Take the mess as it comes. The bot starts from half-remembered details, not clean inputs.",
+      "Sort into known, estimated and missing, and label each one, so nobody mistakes an estimate for a fact.",
+      "Check against primary sources, DBS’s own dividend record, DBS releases, SGX filings and MAS, and catch traps such as bonus-adjusted figures.",
+      "Ask one short question that narrows the biggest gap, instead of a long questionnaire.",
+      "Give a range when the inputs are unsure, and say what would tighten it.",
+      "End on one clear picture, with no buy or sell call."
+    ]},
+    {k:"h3", t:"Sources"},
+    {k:"p", t:"All sources read on Friday 25 Dec 2026 (Singapore time). The main source is DBS’s dividend information page. Older figures on that page are adjusted for the 2024 1-for-10 bonus, so they are not what a holder was actually paid at the time. The bot used the amounts actually paid, and checked each yearly total against a DBS results release or financial statement."},
+    {k:"links", items:["dbs","mas","sgx","q2019","fy2025"]},
+    {k:"p", t:"The participant, the share counts and the dates are made up for the demo. The DBS figures are real. The COVID top-up price of about S$20, and the 2016 purchase price using that year’s average, are estimates. Not financial advice."},
+    {k:"p", t:"This tab went live in PR #PRNUM."}
+  ]}
+];
+let t15s=0;const t15l=document.getElementById('t15list');
+function trk15(n){return '<div class="trk">'+T15.map((s,i)=>{const done=i<n,cur=i===n;const cls=done?'d':cur?'r cur':'pd';return '<button type="button" class="sg '+cls+'" data-j="'+i+'" aria-label="'+e2('Jump to '+s.h)+'"'+(cur?' aria-current="step"':'')+'><div class="sn">'+(done?'&#10003;':i+1)+'</div><div class="sl"><b>'+e2(s.track)+'</b><span>'+(done?'Done':cur?'In progress':'Pending')+'</span></div></button>'}).join('<div class="sa">&rarr;</div>')+'</div>'}
+function t15chat(b){const lines=(b.lines||[]).map(l=>{const side=l.who==='king'?'king':'bot';const nm=(l.who==='king'?'King':l.who==='part'?(l.nm||'A participant, out loud'):(b.bot||'Grok Bot'))+(l.at?' · '+l.at:'');return '<div class="line '+side+'"><div class="nm">'+e2(nm)+'</div><div class="bub">'+e2(l.t)+'</div></div>'}).join('');return '<div class="chatbit"><p class="chatnote">'+e2(b.note||'')+'</p>'+lines+'</div>'}
+function t15shots(ids){return (ids||[]).map(x=>{const a=x.split(':');const f='tab15/'+a[0],cap=T15CAP[a[1]],alt=a.slice(2).join(':');return '<figure class="shot"><a href="'+f+'" target="_blank" rel="noopener" title="Open full size"><img src="'+f+'" alt="'+e2(alt)+'" loading="lazy"></a><figcaption>'+e2(cap)+' Tap or click the image to see it full size.</figcaption></figure>'}).join('')}
+function t15video(){return '<figure class="vid"><video id="t15v" controls playsinline preload="metadata" poster="tab15/01-title-messy-memory-in.png" src="tab15/dividend-demo.mp4" aria-label="90-second workshop demo: messy memory in, one clear picture out. A staged reconstruction, with music and sound effects. A Not financial advice badge stays on screen."></video><figcaption>90 seconds. A staged reconstruction of how the exchange would go, not a recording of a real workshop. Music and sound effects are original. The research part is labelled “Research, sped up ×8” and the calculation part “Calculation, sped up ×4”, each with a real-time clock. The clock is illustrative, not a stopwatch of a real session. A “Not financial advice” badge stays on screen throughout. The participant is made up. The DBS figures are real.</figcaption></figure>'}
+function t15a(key){const L=T15L[key];return '<a class="out" href="'+L.href+'" target="_blank" rel="noopener">'+e2(L.label)+'</a>'}
+function t15flow(flow){let html='';(flow||[]).forEach(b=>{
+  if(b.k==='p')html+='<p'+(b.c?' class="'+b.c+'"':'')+'>'+e2(b.t)+'</p>';
+  else if(b.k==='h3')html+='<h3>'+e2(b.t)+'</h3>';
+  else if(b.k==='ol')html+='<ol class="lessons">'+b.items.map(t=>'<li>'+e2(t)+'</li>').join('')+'</ol>';
+  else if(b.k==='chat')html+=t15chat(b);
+  else if(b.k==='shots')html+=t15shots(b.ids);
+  else if(b.k==='video')html+=t15video();
+  else if(b.k==='links')html+='<p class="outs">'+b.items.map(t15a).join('')+'</p>';
+});return html}
+function t15go(n){t15s=n;const S=T15[n];
+ t15l.innerHTML='<h1>Messy memory in, one clear picture out</h1><p class="sub">'+e2(T15SUB)+'</p>'+T15COMP+trk15(n)+'<div class="frame fresh">'+(S.ex?'<p class="ex">'+e2(S.ex)+'</p>':'')+'<h2>'+e2(S.h)+'</h2>'+t15flow(S.flow)+'</div>';
+ document.getElementById('cnt').textContent=(n+1)+' of '+T15.length;
+ document.getElementById('t15').scrollTop=0}
+t15l.addEventListener('click',e=>{const b=e.target.closest('[data-j]');if(b)t15go(+b.dataset.j)});
+function t15next(){if(t15s<T15.length-1)t15go(t15s+1)}function t15prev(){if(t15s>0)t15go(t15s-1)}
+function t15key(e){const k=e.key;if((k=='Enter'||k==' ')&&e.target.closest&&e.target.closest('button,a,video'))return;if(k=='ArrowRight'||k==' '||k=='PageDown'||k=='Enter'){e.preventDefault();t15next()}else if(k=='ArrowLeft'||k=='PageUp'||k=='Backspace'){e.preventDefault();t15prev()}else if(k=='Home'||k=='r'||k=='R'){e.preventDefault();t15go(0)}}
+const setTab14=setTab;setTab=function(n){document.body.classList.toggle('tab15',n==15);const b15=document.getElementById('tb15');b15.classList.toggle('on',n==15);b15.setAttribute('aria-selected',n==15);if(n!=15){const v=document.getElementById('t15v');if(v)v.pause()}setTab14(n);if(n==15)t15go(t15s);t15fit()};
+function t15fit(){const el=document.getElementById('t15');const t9=document.getElementById('t9');if(el&&t9)el.style.top=t9.style.top}
+addEventListener('resize',t15fit);
+document.getElementById('tb15').onclick=()=>setTab(15);
+{const bN=document.getElementById('bN'),bB=document.getElementById('bB'),bR=document.getElementById('bR');const n14=bN.onclick,b14=bB.onclick,r14=bR.onclick;
+ bN.onclick=e=>TAB==15?t15next():n14(e);bB.onclick=e=>TAB==15?t15prev():b14(e);bR.onclick=e=>TAB==15?t15go(0):r14(e)}
+document.getElementById('t15').addEventListener('click',e=>e.stopPropagation());
+addEventListener('keydown',e=>{if(e.shiftKey||e.ctrlKey||e.metaKey||e.altKey)return;if(TAB!=15)return;e.stopImmediatePropagation();if(/^[1-9]$/.test(e.key)){e.preventDefault();setTab(+e.key)}else t15key(e)},true);
 </script></body></html>
